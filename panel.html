@@ -1,0 +1,1072 @@
+<style>
+    .bw-hud {
+      /* 夜灯主题（深煤烟与做旧黄铜） */
+      --bg: #101318;
+      --panel: #161a22;
+      --card: #1b202a;
+      --raised: #242b37;
+      --tube: #090b10;
+      --line: rgba(226, 194, 134, .14);
+      --line-2: rgba(226, 194, 134, .32);
+      --brass: #c8a25e;
+      --brass-hi: #eed394;
+      --brass-lo: #7a633b;
+      --aether: #5ec4f5;
+      --abyss: #7ce8cf;
+      --crimson: #df6862;
+      --amber: #e69d45;
+      --slate: #8c96a6;
+      --text: #ebe3d3;
+      --text-2: #bdb4a3;
+      --text-3: #8e887b;
+      --t1: #c97e57; --t2: #c9d4e0; --t3: #f0be59; --t4: #ffe89e; --t5: #5ec4f5; --t6: #7ce8cf;
+      --seg: #262d39;
+      --seg-az: #192532;
+      --lamp: rgba(232, 180, 96, .16);
+      --mist: rgba(116, 172, 206, .10);
+      --shadow: 0 10px 28px rgba(0, 0, 0, .55);
+      --shadow-sm: inset 0 1px 3px rgba(0, 0, 0, .55);
+      --grime: .05;
+      --sanity-a: #3574a8; --sanity-b: #74ccf7;
+      --body-a: #9e4842; --body-b: #e28863;
+
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      --font-num: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+      --r-lg: 5px; --r-md: 4px; --r-sm: 3px;
+
+      position: relative;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 480px;
+      margin: 8px auto;
+      padding: 14px 13px 11px;
+      color: var(--text);
+      font: 13.5px/1.5 var(--font-sans);
+      background:
+        radial-gradient(95% 55% at 12% 0%, var(--lamp) 0%, transparent 62%),
+        radial-gradient(115% 55% at 90% 100%, var(--mist) 0%, transparent 60%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0px, rgba(255,255,255,.012) 1px, transparent 1px, transparent 5px),
+        linear-gradient(180deg, var(--panel) 0%, var(--bg) 52%);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      box-shadow:
+        inset 0 0 0 1px rgba(238, 211, 148, .12),
+        var(--shadow);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    /* 晨雾主题（浅色旧羊皮纸与暗古铜） */
+    .bw-hud[data-theme="day"] {
+      --bg: #eae1ce;
+      --panel: #f3ecdc;
+      --card: #faf5e8;
+      --raised: #fffdf7;
+      --tube: #dfd4be;
+      --line: rgba(104, 78, 38, .15);
+      --line-2: rgba(104, 78, 38, .34);
+      --brass: #8a682c;
+      --brass-hi: #634714;
+      --brass-lo: #b09564;
+      --aether: #2276a8;
+      --abyss: #17826e;
+      --crimson: #b33b34;
+      --amber: #b06b15;
+      --slate: #697382;
+      --text: #2a241d;
+      --text-2: #595042;
+      --text-3: #756b5b;
+      --t1: #9c532e; --t2: #5d6c7d; --t3: #9e6d12; --t4: #7d4e00; --t5: #2276a8; --t6: #17826e;
+      --seg: #dbd0b8;
+      --seg-az: #cbd6dc;
+      --lamp: rgba(238, 186, 90, .28);
+      --mist: rgba(116, 168, 198, .18);
+      --shadow: 0 10px 28px rgba(68, 50, 20, .18);
+      --shadow-sm: inset 0 1px 2px rgba(68, 50, 20, .12);
+      --grime: .06;
+      --sanity-a: #387eb5; --sanity-b: #52aee0;
+      --body-a: #b5524a; --body-b: #d97a57;
+    }
+
+    /* 纸面煤灰颗粒层 */
+    .bw-hud::before {
+      content: "";
+      position: absolute; inset: 0;
+      pointer-events: none;
+      opacity: var(--grime);
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* 四角黄铜铆钉 */
+    .bw-rivets {
+      position: absolute; inset: 5px;
+      pointer-events: none; z-index: 2;
+    }
+    .bw-rivets::before, .bw-rivets::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 4px;
+      background-image:
+        radial-gradient(circle, var(--brass-hi) 1px, var(--brass-lo) 2.2px, transparent 2.6px),
+        radial-gradient(circle, var(--brass-hi) 1px, var(--brass-lo) 2.2px, transparent 2.6px);
+      background-position: left center, right center;
+      background-repeat: no-repeat;
+      opacity: .75;
+    }
+    .bw-rivets::before { top: 0; }
+    .bw-rivets::after { bottom: 0; }
+
+    /* 右上机芯透视暗纹 */
+    .bw-watermark {
+      position: absolute; right: -28px; top: -24px;
+      width: 120px; height: 120px;
+      opacity: .05; pointer-events: none; z-index: 0;
+    }
+
+    .bw-hud * { box-sizing: border-box; }
+    .bw-hud > *:not(.bw-rivets):not(.bw-watermark):not(.bw-defs):not(.bw-waiting) { position: relative; z-index: 1; }
+    .bw-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .bw-hud h1, .bw-hud h2, .bw-hud p { margin: 0; }
+    .bw-num { font-family: var(--font-num); font-variant-numeric: tabular-nums lining-nums; font-weight: 700; }
+
+    /* 启动三态覆盖层（状态面板未启动 / 正在读取酒馆变量 / 读不到变量） */
+    .bw-waiting {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, var(--panel), var(--bg));
+      font: 12px var(--font-serif); letter-spacing: .12em; color: var(--text-3);
+    }
+    .bw-waiting[hidden] { display: none; }
+
+    /* 抬头：时序地标 + 30格月度账期圆表盘 */
+    .bw-mast { display: flex; align-items: center; gap: 10px; }
+    .bw-mast-main { flex: 1; min-width: 0; }
+    .bw-date {
+      font-size: 11.5px; letter-spacing: .04em; color: var(--text-3);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bw-date b { font-family: var(--font-num); font-weight: 700; color: var(--brass); margin: 0 .1em; }
+    .bw-date-sep { color: var(--brass); margin: 0 5px; font-size: 9px; }
+    .bw-loc {
+      margin: 3px 0 6px;
+      font: 600 17.5px/1.25 var(--font-serif);
+      letter-spacing: .03em; color: var(--text);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+    }
+    .bw-loc-layer {
+      font: 600 10.5px/1.55 var(--font-sans);
+      letter-spacing: .1em; color: var(--brass-hi);
+      padding: 0 6px;
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-sm);
+      background: rgba(200, 162, 94, .12);
+    }
+    .bw-spot { display: flex; align-items: center; gap: 4px; margin: -2px 0 6px; font-size: 12px; color: var(--text-2); }
+    .bw-spot:empty { display: none; }
+    .bw-spot svg { width: 12px; height: 12px; flex: none; fill: none; stroke: var(--brass); stroke-width: 1.8; }
+    .bw-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .bw-chip {
+      max-width: 100%; font-size: 10.5px; line-height: 1.65;
+      color: var(--text-2); padding: 0 7px;
+      border-radius: var(--r-sm);
+      background: rgba(128, 128, 128, .10);
+      border: 1px solid var(--line);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bw-chip.is-era { color: var(--brass); border-color: var(--line-2); background: rgba(200, 162, 94, .09); }
+
+    .bw-dial { position: relative; flex: none; width: 68px; height: 68px; }
+    .bw-dial svg { width: 100%; height: 100%; display: block; }
+    .bw-dial-ticks { fill: none; stroke: var(--brass-lo); stroke-width: 2.3; opacity: .55; }
+    .bw-dial-track { fill: none; stroke: var(--line-2); stroke-width: 2.8; }
+    .bw-dial-arc { fill: none; stroke: var(--brass); stroke-width: 2.8; stroke-linecap: round; transition: stroke-dashoffset .45s ease; }
+    .bw-dial-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+    .bw-dial-n { font-size: 20px; color: var(--brass-hi); }
+    .bw-dial-n small { font: 600 9.5px var(--font-sans); margin-left: 1px; color: var(--text-3); }
+    .bw-dial-l { margin-top: 3px; font-size: 9px; letter-spacing: .1em; color: var(--text-3); }
+    .bw-dial.is-warn .bw-dial-arc { stroke: var(--amber); }
+    .bw-dial.is-warn .bw-dial-n { color: var(--amber); }
+    .bw-dial.is-due .bw-dial-arc { stroke: var(--crimson); }
+    .bw-dial.is-due .bw-dial-n { color: var(--crimson); font-size: 16px; }
+    .bw-dial.is-due .bw-dial-c { animation: bw-pulse 1.6s ease-in-out infinite; }
+    @keyframes bw-pulse { 50% { opacity: .52; } }
+
+    .bw-rule { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    .bw-rule::before, .bw-rule::after { content: ""; flex: 1; height: 1px; }
+    .bw-rule::before { background: linear-gradient(90deg, transparent, var(--line-2)); }
+    .bw-rule::after { background: linear-gradient(270deg, transparent, var(--line-2)); }
+    .bw-rule i { width: 5px; height: 5px; background: var(--brass); transform: rotate(45deg); opacity: .85; }
+
+    /* 生存双玻璃气压管 + 零横滑读数格 */
+    .bw-vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .bw-vital {
+      padding: 7px 10px 8px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+    }
+    .bw-vital-head { display: flex; align-items: baseline; gap: 5px; margin-bottom: 6px; white-space: nowrap; }
+    .bw-vital-name { font: 600 12.5px var(--font-serif); letter-spacing: .1em; color: var(--text); }
+    .bw-vital-state { font-size: 10.5px; color: var(--text-3); }
+    .bw-vital-num { margin-left: auto; font-size: 16px; line-height: 1; color: var(--text); }
+    .bw-vital.is-low .bw-vital-state { color: var(--amber); }
+    .bw-vital.is-crit .bw-vital-state, .bw-vital.is-crit .bw-vital-num { color: var(--crimson); }
+    .bw-tube {
+      position: relative; height: 7px;
+      background: var(--tube); border: 1px solid var(--line);
+      border-radius: 2px; overflow: hidden;
+    }
+    .bw-tube i {
+      display: block; height: 100%;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+      transition: width .4s ease;
+    }
+    .bw-vital[data-kind="sanity"] .bw-tube i { background: linear-gradient(90deg, var(--sanity-a), var(--sanity-b)); }
+    .bw-vital[data-kind="body"] .bw-tube i { background: linear-gradient(90deg, var(--body-a), var(--body-b)); }
+    .bw-tube::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(0,0,0,.42) calc(10% - 1px), rgba(0,0,0,.42) 10%);
+    }
+    .bw-hud[data-theme="day"] .bw-tube::after {
+      background: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgba(255,255,255,.55) calc(10% - 1px), rgba(255,255,255,.55) 10%);
+    }
+
+    .bw-read { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 7px; }
+    .bw-purse {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 6px 10px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+    }
+    .bw-label { font-size: 10.5px; letter-spacing: .12em; color: var(--text-3); white-space: nowrap; }
+    .bw-coins { display: flex; align-items: center; gap: 10px; }
+    .bw-coin { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--text); white-space: nowrap; }
+    .bw-coin small { font: 400 10.5px var(--font-sans); color: var(--text-3); }
+    .bw-coin.is-zero { opacity: .35; }
+    .bw-coin-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); }
+    .bw-coin-dot.gold { background: radial-gradient(circle at 34% 30%, #fff3b8, #d8a53c 62%, #9a6d1c); }
+    .bw-coin-dot.silver { background: radial-gradient(circle at 34% 30%, #ffffff, #aab4c0 62%, #6c7784); }
+    .bw-coin-dot.copper { background: radial-gradient(circle at 34% 30%, #ffc3a0, #c46a3e 62%, #7d3c1e); }
+    .bw-purse-sum { margin-left: auto; font-size: 10.5px; color: var(--text-3); white-space: nowrap; }
+    .bw-purse-sum b { font-family: var(--font-num); color: var(--text-2); }
+
+    .bw-tile {
+      min-width: 0; padding: 6px 9px 7px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+    }
+    .bw-tile-v { margin-top: 2px; display: flex; align-items: center; gap: 5px; height: 19px; font-size: 13px; white-space: nowrap; overflow: hidden; }
+    .bw-pips { display: inline-flex; gap: 4px; }
+    .bw-pips i { width: 7px; height: 7px; transform: rotate(45deg); border-radius: 1px; background: var(--seg); }
+    .bw-pips i.on { background: var(--abyss); box-shadow: 0 0 5px rgba(124,232,207,.45); }
+    .bw-tile[data-erosion="2"] .bw-pips i.on, .bw-tile[data-erosion="3"] .bw-pips i.on { background: var(--crimson); box-shadow: 0 0 5px rgba(223,104,98,.5); }
+    .bw-tile small { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; color: var(--text-3); }
+    .bw-star { width: 13px; height: 13px; flex: none; fill: var(--aether); }
+    .bw-tile[data-star="微弱"] .bw-star { fill: var(--slate); }
+    .bw-tile[data-star="沉睡"] .bw-star { fill: var(--seg); }
+
+    /* 机械黄铜滑块切页条 */
+    .bw-tabs {
+      position: relative;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin: 11px 0 9px; padding: 3px;
+      background: var(--tube);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-md);
+    }
+    .bw-glider {
+      position: absolute; top: 3px; bottom: 3px; left: 3px;
+      width: calc((100% - 6px) / 3);
+      transform: translateX(calc(var(--i, 0) * 100%));
+      background: linear-gradient(180deg, var(--raised), var(--card));
+      border: 1px solid var(--brass);
+      border-radius: var(--r-sm);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform .26s cubic-bezier(.3, .8, .3, 1);
+    }
+    .bw-tab {
+      position: relative; z-index: 1;
+      appearance: none; border: 0; background: none; margin: 0;
+      padding: 7px 2px;
+      font: 600 12.5px/1.2 var(--font-serif);
+      letter-spacing: .05em; color: var(--text-3);
+      cursor: pointer; transition: color .2s;
+    }
+    .bw-tab.is-active { color: var(--brass-hi); }
+    .bw-panel[hidden] { display: none; }
+    .bw-panel { animation: bw-in .22s ease both; }
+    @keyframes bw-in { from { opacity: 0; transform: translateY(3px); } }
+
+    /* 带微型棘轮的小节铭牌抬头 */
+    .bw-sec { display: flex; align-items: center; gap: 6px; margin: 12px 1px 7px; }
+    .bw-sec:first-child { margin-top: 2px; }
+    .bw-sec-cog { width: 11px; height: 11px; flex: none; fill: var(--brass); opacity: .9; }
+    .bw-sec h2 { font: 600 12.5px var(--font-serif); letter-spacing: .12em; color: var(--brass-hi); white-space: nowrap; }
+    .bw-sec small { font-size: 10px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bw-sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
+
+    .bw-id {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px;
+      padding: 7px 10px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md);
+    }
+    .bw-id-name { font: 600 14.5px var(--font-serif); letter-spacing: .04em; }
+    .bw-id-role { font-size: 11.5px; color: var(--brass); }
+    .bw-id-meta { margin-left: auto; font-size: 11px; color: var(--text-3); white-space: nowrap; }
+
+    /* 六边形星盘（紧凑高度 + 中心齿轮轴芯 + 极壁10虚线） */
+    .bw-radar { display: block; width: 100%; max-width: 236px; margin: 0 auto 2px; overflow: visible; }
+    .bw-radar .ring { fill: none; stroke: var(--line); stroke-width: .85; }
+    .bw-radar .ring.is-wall { stroke: var(--brass); stroke-width: 1.15; stroke-dasharray: 3 2.5; opacity: .9; }
+    .bw-radar .axis { stroke: var(--line); stroke-width: .8; }
+    .bw-radar .shape { fill: var(--brass); fill-opacity: .22; stroke: var(--brass-hi); stroke-width: 1.5; stroke-linejoin: round; }
+    .bw-radar .dot { stroke: var(--bg); stroke-width: 1.2; fill: var(--brass-hi); }
+    .bw-radar .dot.is-az { fill: var(--aether); }
+    .bw-radar .dot.is-az2 { fill: var(--abyss); }
+    .bw-radar text { font-family: var(--font-serif); font-size: 10.5px; fill: var(--text-2); }
+    .bw-radar text .v { font-family: var(--font-num); font-size: 12.5px; font-weight: 700; }
+    .bw-radar text.t1 .v { fill: var(--t1); } .bw-radar text.t2 .v { fill: var(--t2); } .bw-radar text.t3 .v { fill: var(--t3); }
+    .bw-radar text.t4 .v { fill: var(--t4); } .bw-radar text.t5 .v { fill: var(--t5); } .bw-radar text.t6 .v { fill: var(--t6); }
+    .bw-radar .wall-label { font-size: 7.5px; fill: var(--brass); letter-spacing: .08em; }
+
+    /* 六维刻度行 + 铜单轮/银双轮/金三轮啮合齿轮徽章 */
+    .bw-attrs {
+      margin-top: 3px; padding: 3px 10px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md);
+    }
+    .bw-attr {
+      display: grid; grid-template-columns: 4.9em 1fr 5.2em; align-items: center; gap: 8px;
+      padding: 6px 0; border-top: 1px dashed var(--line);
+    }
+    .bw-attr:first-child { border-top: 0; }
+    .bw-attr-head { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .bw-insignia { width: 24px; height: 17px; flex: none; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+    .bw-attr-name { font: 600 12.5px var(--font-serif); letter-spacing: .06em; color: var(--text); }
+    .bw-attr-v { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; white-space: nowrap; }
+    .bw-attr-v b { font-size: 15px; line-height: 1; }
+    .bw-tier { font-size: 10px; color: var(--text-3); min-width: 3.2em; text-align: right; }
+    .bw-segs { display: grid; grid-template-columns: repeat(10, 1fr) 3px repeat(10, 1fr); gap: 1.5px; align-items: center; height: 8px; }
+    .bw-segs i { height: 4.5px; border-radius: 1px; background: var(--seg); }
+    .bw-segs i.az { background: var(--seg-az); }
+    .bw-segs i.wall { height: 8px; width: 1.5px; justify-self: center; background: var(--brass-lo); }
+    .bw-attr.t1 .bw-attr-v b { color: var(--t1); } .bw-attr.t1 .bw-segs i.on { background: var(--t1); }
+    .bw-attr.t2 .bw-attr-v b { color: var(--t2); } .bw-attr.t2 .bw-segs i.on { background: var(--t2); }
+    .bw-attr.t3 .bw-attr-v b { color: var(--t3); } .bw-attr.t3 .bw-segs i.on { background: var(--t3); }
+    .bw-attr.t4 .bw-attr-v b { color: var(--t4); } .bw-attr.t4 .bw-segs i.on { background: var(--t4); }
+    .bw-attr.t4 .bw-segs i.wall { background: var(--t4); }
+    .bw-attr.t4 .bw-tier, .bw-attr.t5 .bw-tier, .bw-attr.t6 .bw-tier { color: var(--brass-hi); font-weight: 600; }
+    .bw-attr.t5 .bw-attr-v b { color: var(--t5); } .bw-attr.t5 .bw-segs i.on { background: var(--t3); } .bw-attr.t5 .bw-segs i.az.on { background: var(--t5); }
+    .bw-attr.t6 .bw-attr-v b { color: var(--t6); } .bw-attr.t6 .bw-segs i.on { background: var(--t3); } .bw-attr.t6 .bw-segs i.az.on { background: var(--t6); }
+
+    /* 高密度折叠卡片（义体 / 行囊 / 任务 / NPC） */
+    .bw-list { display: flex; flex-direction: column; gap: 5px; }
+    .bw-fold {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md); overflow: hidden;
+    }
+    .bw-fold[open] { border-color: var(--line-2); }
+    .bw-fold > summary {
+      list-style: none; display: flex; align-items: center; gap: 7px;
+      min-height: 36px; padding: 6px 10px; cursor: pointer; user-select: none;
+    }
+    .bw-fold > summary::-webkit-details-marker { display: none; }
+    .bw-fold > summary::after {
+      content: ""; flex: none; margin-left: auto;
+      width: 5.5px; height: 5.5px;
+      border-right: 1.5px solid var(--brass); border-bottom: 1.5px solid var(--brass);
+      transform: rotate(45deg) translate(-1px, -1px); transition: transform .18s ease;
+    }
+    .bw-fold[open] > summary::after { transform: rotate(225deg) translate(-1px, -1px); }
+    .bw-fold-l { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .bw-fold-name { font: 600 13px var(--font-serif); color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bw-fold-qty { font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+    .bw-slot {
+      flex: none; font-size: 10px; line-height: 1.65;
+      color: var(--brass-hi); padding: 0 6px;
+      border-radius: var(--r-sm);
+      background: rgba(200, 162, 94, .13); border: 1px solid var(--line-2);
+      white-space: nowrap;
+    }
+    .bw-pill {
+      flex: none; font-size: 10px; line-height: 1.7;
+      color: var(--text-2); padding: 0 7px;
+      border-radius: var(--r-sm);
+      background: rgba(128, 128, 128, .12); border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .bw-pill.good { color: var(--abyss); background: rgba(124,232,207,.11); border-color: rgba(124,232,207,.35); }
+    .bw-pill.warn { color: var(--amber); background: rgba(230,157,69,.12); border-color: rgba(230,157,69,.38); }
+    .bw-pill.bad { color: var(--crimson); background: rgba(223,104,98,.12); border-color: rgba(223,104,98,.4); }
+    .bw-fold-body {
+      padding: 7px 11px 9px 13px;
+      font-size: 12px; line-height: 1.62; color: var(--text-2);
+      background: rgba(0, 0, 0, .14);
+      border-top: 1px dashed var(--line);
+      border-left: 2px solid var(--brass);
+      overflow-wrap: anywhere;
+    }
+    .bw-hud[data-theme="day"] .bw-fold-body { background: rgba(104, 78, 38, .05); }
+    .bw-fold-body p + p { margin-top: 3px; }
+    .bw-fold-body em { font-style: normal; color: var(--text-3); margin-right: 6px; }
+    .bw-empty {
+      padding: 11px; text-align: center; font-size: 11.5px; color: var(--text-3);
+      border: 1px dashed var(--line); border-radius: var(--r-md);
+    }
+
+    /* 记忆时间线 */
+    .bw-memo { position: relative; margin: 0; padding: 2px 0 2px 16px; list-style: none; }
+    .bw-memo::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--brass), var(--line)); }
+    .bw-memo li { position: relative; padding: 4px 0; font-size: 12px; line-height: 1.6; color: var(--text-2); }
+    .bw-memo li::before { content: ""; position: absolute; left: -15px; top: 10px; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--brass); }
+    .bw-memo li:first-child::before { background: var(--brass-hi); }
+    .bw-memo b { display: block; font: 600 10.5px var(--font-sans); color: var(--brass); }
+
+    /* 世界钟四只指针表盘 */
+    .bw-clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .bw-clock {
+      --c: var(--slate);
+      padding: 8px 9px 9px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--r-md); box-shadow: var(--shadow-sm);
+    }
+    .bw-clock[data-state="酝酿"] { --c: var(--aether); }
+    .bw-clock[data-state="暗涌"] { --c: var(--brass); }
+    .bw-clock[data-state="逼近"] { --c: var(--amber); }
+    .bw-clock[data-state="已爆发"] { --c: var(--crimson); border-color: rgba(223,104,98,.42); }
+    .bw-clock-head { display: flex; align-items: center; gap: 8px; }
+    .bw-cdial { flex: none; width: 36px; height: 36px; }
+    .bw-cdial .tr { fill: none; stroke: var(--line-2); stroke-width: 3; }
+    .bw-cdial .ar { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; }
+    .bw-cdial .hd { stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; }
+    .bw-cdial .hb { fill: var(--text); }
+    .bw-clock-t { min-width: 0; }
+    .bw-clock-name { font: 600 12.5px/1.25 var(--font-serif); color: var(--text); }
+    .bw-clock-n { margin-top: 2px; font-size: 10.5px; color: var(--text-3); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .bw-clock-n b { font-size: 12px; color: var(--c); }
+    .bw-clock-state { color: var(--c); border-color: var(--line-2); }
+    .bw-clock-note { margin-top: 6px; font-size: 11px; line-height: 1.55; color: var(--text-2); }
+
+    /* 势力六档节点刻度尺 */
+    .bw-facs { padding: 3px 11px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+    .bw-fac { --c: var(--text-3); display: grid; grid-template-columns: 4em 1fr 2.5em; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+    .bw-fac:first-child { border-top: 0; }
+    .bw-fac-name { font: 600 12.5px var(--font-serif); letter-spacing: .06em; white-space: nowrap; }
+    .bw-fac-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: 13px; }
+    .bw-fac-track::before { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 1px; background: var(--line-2); }
+    .bw-fac-track i { position: relative; width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--seg); box-shadow: 0 0 0 2px var(--card); }
+    .bw-fac-track i.on { width: 10px; height: 10px; background: var(--c); box-shadow: 0 0 0 2px var(--card), 0 0 7px var(--c); }
+    .bw-fac-label { font-size: 11px; text-align: right; color: var(--c); white-space: nowrap; }
+    .bw-fac[data-level="0"], .bw-fac[data-level="1"] { --c: var(--crimson); }
+    .bw-fac[data-level="2"] { --c: var(--amber); }
+    .bw-fac[data-level="4"], .bw-fac[data-level="5"] { --c: var(--abyss); }
+
+    /* 名册双向好感条 */
+    .bw-npc > summary { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; }
+    .bw-npc > summary::after { grid-column: 3; grid-row: 1; }
+    .bw-npc-r { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .bw-npc-r b { font-size: 12.5px; color: var(--text-2); }
+    .bw-npc-meter { grid-column: 1 / -1; position: relative; height: 3.5px; border-radius: 2px; background: var(--seg); }
+    .bw-npc-meter::before { content: ""; position: absolute; left: 50%; top: -2.5px; bottom: -2.5px; width: 1px; background: var(--brass-lo); }
+    .bw-npc-meter i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--brass); }
+    .bw-npc-meter i.neg { background: var(--crimson); }
+
+    /* 页脚与夜灯/晨雾切换钮 */
+    .bw-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; padding: 8px 2px 0; border-top: 1px solid var(--line); }
+    .bw-foot span { font: 10.5px var(--font-serif); letter-spacing: .16em; color: var(--text-3); white-space: nowrap; }
+    .bw-theme {
+      appearance: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      font: 11px var(--font-sans); letter-spacing: .08em; color: var(--text-2);
+      padding: 4px 10px; background: var(--card);
+      border: 1px solid var(--line-2); border-radius: var(--r-sm);
+    }
+    .bw-theme svg { width: 12px; height: 12px; fill: none; stroke: var(--brass); stroke-width: 1.7; stroke-linecap: round; }
+
+    @media (max-width: 345px) {
+      .bw-hud { padding: 12px 10px 9px; font-size: 13px; }
+      .bw-loc { font-size: 16px; }
+      .bw-dial { width: 60px; height: 60px; }
+      .bw-attr { grid-template-columns: 4.6em 1fr 4.8em; gap: 6px; }
+      .bw-tile-v small { display: none; }
+    }
+</style>
+
+<div class="bw-hud" data-theme="night">
+  <i class="bw-rivets" aria-hidden="true"></i>
+
+  <svg class="bw-defs" aria-hidden="true">
+    <defs>
+      <g id="bw-cog-unit">
+        <rect x="-9.8" y="-1.75" width="19.6" height="3.5" rx="0.65"/>
+        <rect x="-9.8" y="-1.75" width="19.6" height="3.5" rx="0.65" transform="rotate(45)"/>
+        <rect x="-9.8" y="-1.75" width="19.6" height="3.5" rx="0.65" transform="rotate(90)"/>
+        <rect x="-9.8" y="-1.75" width="19.6" height="3.5" rx="0.65" transform="rotate(135)"/>
+        <circle r="7.1"/>
+        <circle r="3.5" fill="var(--tube)"/>
+        <circle r="1.4" fill="rgba(255,255,255,.45)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <svg class="bw-watermark" viewBox="-12 -12 24 24" aria-hidden="true">
+    <use href="#bw-cog-unit" fill="var(--brass)"/>
+    <circle r="9.2" fill="none" stroke="var(--brass)" stroke-width="0.5" stroke-dasharray="1.5 1.5"/>
+  </svg>
+
+  <header class="bw-mast">
+    <div class="bw-mast-main">
+      <div class="bw-date" data-slot="date"></div>
+      <h1 class="bw-loc" data-slot="loc"></h1>
+      <div class="bw-spot" data-slot="spot"></div>
+      <div class="bw-chips" data-slot="chips"></div>
+    </div>
+    <div class="bw-dial" data-slot="dial" title="每月 30 日结算月度账单"></div>
+  </header>
+
+  <div class="bw-rule"><i></i></div>
+
+  <section class="bw-vitals" data-slot="vitals"></section>
+  <section class="bw-read" data-slot="read"></section>
+
+  <nav class="bw-tabs" data-slot="tabs" role="tablist">
+    <i class="bw-glider" aria-hidden="true"></i>
+    <button class="bw-tab is-active" role="tab" aria-selected="true" type="button">身躯与禀赋</button>
+    <button class="bw-tab" role="tab" aria-selected="false" type="button">行囊与记事</button>
+    <button class="bw-tab" role="tab" aria-selected="false" type="button">暗流与名册</button>
+  </nav>
+
+  <div class="bw-panel" data-slot="p0" role="tabpanel"></div>
+  <div class="bw-panel" data-slot="p1" role="tabpanel" hidden></div>
+  <div class="bw-panel" data-slot="p2" role="tabpanel" hidden></div>
+
+  <footer class="bw-foot">
+    <span>白帷云洋 — 雾都纪元</span>
+    <button class="bw-theme" data-slot="theme" type="button" aria-label="切换夜灯与晨雾主题"></button>
+  </footer>
+
+  <div class="bw-waiting" data-slot="waiting">状态面板未启动</div>
+
+  <script type="module">
+  (function () {
+    /* 主流程兜错：任何启动期异常写入等待条（正式文案），错误详情仅进控制台，面板其余部分照常尝试 */
+    var __bwFatal = function (err) {
+      try {
+        var w = document.querySelector('[data-slot=waiting]');
+        if (w) { w.hidden = false; w.textContent = '面板启动受阻，请刷新页面重试'; }
+      } catch (_) {}
+      try { console.error('[whiteveil] panel boot error', err); } catch (_) {}
+    };
+    try {
+    /* 严格锁定当前楼层容器，彻底杜绝酒馆多楼层 ID 撞车白屏 */
+    const scriptEl = document.currentScript;
+    const root = scriptEl ? scriptEl.closest('.bw-hud') : document.querySelector('.bw-hud:not([data-ready])');
+    if (!root || root.hasAttribute('data-ready')) return;
+    root.setAttribute('data-ready', '1');
+
+    const q = (slot) => root.querySelector('[data-slot="' + slot + '"]');
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = (v) => Number(v) || 0;
+    const sign = (v) => { const n = num(v); return (n > 0 ? '+' : '') + n; };
+    const entries = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.entries(v) : []);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
+    const SEC_COG = '<svg class="bw-sec-cog" viewBox="-11 -11 22 22" aria-hidden="true"><use href="#bw-cog-unit"/></svg>';
+    const ATTRS = ['体魄', '机敏', '巧艺', '博识', '风度', '灵视'];
+    const FACTIONS = ['守灯派', '审问派', '秘研派', '财阀', '工会', '黑市', '雾母会'];
+    const LEVELS = ['死敌', '通缉', '警惕', '中立', '友好', '盟友'];
+    const EROSION = ['无', '滴答', '脉络', '结晶'];
+    /* 六阶（主人 V2 钦定口径）：外行 1~3 / 常人 4~6 / 行家 7~9 / 极壁 10 / 超凡 11~14 / 传奇 15~20 */
+    const TIERS = [[3, '外行'], [6, '常人'], [9, '行家'], [10, '极壁'], [14, '超凡'], [20, '传奇']];
+    const tierOf = (n) => {
+      const i = TIERS.findIndex(([m]) => n <= m);
+      const k = i < 0 ? 5 : i;
+      return { i: k, name: TIERS[k][1] };
+    };
+
+    /* 六阶铜单轮 / 银双轮 / 金三轮 / 极壁金环 / 以太核 / 裂变星盘 SVG 生成器 */
+    function gearInsignia(tierIdx) {
+      const c1 = 'var(--t1)', c2 = 'var(--t2)', c3 = 'var(--t3)', c4 = 'var(--t4)', c5 = 'var(--t5)', c6 = 'var(--t6)';
+      let inner = '';
+      if (tierIdx === 0) {
+        inner = '<use href="#bw-cog-unit" transform="translate(14,10) scale(.84)" fill="' + c1 + '"/>';
+      } else if (tierIdx === 1) {
+        inner = '<use href="#bw-cog-unit" transform="translate(9.6,11.3) scale(.72)" fill="' + c2 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(19.2,7.3) scale(.56) rotate(22.5)" fill="' + c2 + '"/>';
+      } else if (tierIdx === 2) {
+        inner = '<use href="#bw-cog-unit" transform="translate(8.5,10.2) scale(.68)" fill="' + c3 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(18.0,5.5) scale(.49) rotate(20)" fill="' + c3 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(18.3,14.8) scale(.49) rotate(-18)" fill="' + c3 + '"/>';
+      } else if (tierIdx === 3) {
+        inner = '<circle cx="8.5" cy="10.2" r="8.6" fill="none" stroke="' + c4 + '" stroke-width=".95" stroke-dasharray="2.2 1.4"/>' +
+                '<use href="#bw-cog-unit" transform="translate(8.5,10.2) scale(.68)" fill="' + c4 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(18.2,5.5) scale(.49) rotate(20)" fill="' + c4 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(18.5,14.8) scale(.49) rotate(-18)" fill="' + c4 + '"/>';
+      } else if (tierIdx === 4) {
+        inner = '<use href="#bw-cog-unit" transform="translate(8.5,10.2) scale(.68)" fill="' + c3 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(18.0,5.5) scale(.49) rotate(20)" fill="' + c5 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(18.3,14.8) scale(.49) rotate(-18)" fill="' + c5 + '"/>' +
+                '<polygon points="8.5,5.2 10.2,10.2 8.5,15.2 6.8,10.2" fill="' + c5 + '"/>' +
+                '<polygon points="3.5,10.2 8.5,8.5 13.5,10.2 8.5,11.9" fill="' + c5 + '"/>';
+      } else {
+        inner = '<use href="#bw-cog-unit" transform="translate(8.2,10.0) scale(.68)" fill="' + c6 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(17.6,5.2) scale(.47) rotate(22.5)" fill="' + c6 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(17.6,14.8) scale(.47) rotate(22.5)" fill="' + c6 + '"/>' +
+                '<use href="#bw-cog-unit" transform="translate(23.6,10.0) scale(.38)" fill="' + c4 + '"/>';
+      }
+      return '<svg class="bw-insignia" viewBox="0 0 28 20" aria-hidden="true">' + inner + '</svg>';
+    }
+
+    function renderMast(w, loc) {
+      const date = String(w['日期'] || '');
+      const m = date.match(/^(.*?)(\d+)(.*?)(\d+)(.*?)(\d+)(.*)$/);
+      q('date').innerHTML = (m
+        ? esc(m[1]) + '<b>' + esc(m[2]) + '</b>' + esc(m[3]) + '<b>' + esc(m[4]) + '</b>' + esc(m[5]) + '<b>' + esc(m[6]) + '</b>' + esc(m[7])
+        : esc(date)) + (w['时刻'] ? '<span class="bw-date-sep">❖</span>' + esc(w['时刻']) : '');
+
+      const parts = [loc['层'], loc['区域'], loc['地点']].filter((x, i, a) => x && a.indexOf(x) === i);
+      const rest = parts.slice(1).join(' — ');
+      q('loc').innerHTML = parts.length
+        ? '<span class="bw-loc-layer">' + esc(parts[0]) + '</span>' + (rest ? '<span>' + esc(rest) + '</span>' : '')
+        : '<span>雾都</span>';
+      q('spot').innerHTML = '';
+
+      const chips = [];
+      const wt = String(w['天气'] || '').trim(), fg = String(w['雾况'] || '').trim();
+      if (wt) chips.push('<span class="bw-chip">' + esc(wt) + '</span>');
+      if (fg && fg !== wt && fg.indexOf(wt) !== 0) chips.push('<span class="bw-chip">' + esc(fg) + '</span>');
+      if (w['时代背景']) chips.push('<span class="bw-chip is-era">' + esc(w['时代背景']) + '</span>');
+      q('chips').innerHTML = chips.join('');
+
+      const C = 2 * Math.PI * 25;
+      const dm = date.match(/(\d+)\s*日/g) || [];
+      const day = Number(dm.map((s0) => s0.replace(/\D/g, '')).pop() || 0);
+      const left = 30 - day;
+      const dial = q('dial');
+      const tick = 2 * Math.PI * 31 / 30;
+      let cls = 'bw-dial', mid, lab;
+      if (day >= 30) { cls += ' is-due'; mid = '今'; lab = '结算日'; }
+      else if (left <= 5) { cls += ' is-warn'; mid = left + '<small>日</small>'; lab = '账单逼近'; }
+      else { mid = left + '<small>日</small>'; lab = '距结算'; }
+      dial.className = cls;
+      dial.hidden = !dm.length;
+      dial.innerHTML =
+        '<svg viewBox="0 0 68 68" aria-hidden="true">' +
+        '<circle class="bw-dial-ticks" cx="34" cy="34" r="31" stroke-dasharray="' + (tick * .22).toFixed(2) + ' ' + (tick * .78).toFixed(2) + '"/>' +
+        '<circle class="bw-dial-track" cx="34" cy="34" r="25"/>' +
+        '<circle class="bw-dial-arc" cx="34" cy="34" r="25" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - clamp(day / 30, 0, 1))).toFixed(1) + '" transform="rotate(-90 34 34)"/>' +
+        '</svg><div class="bw-dial-c"><span class="bw-dial-n bw-num">' + mid + '</span><span class="bw-dial-l">' + lab + '</span></div>';
+    }
+
+    function vital(kind, name, v, words) {
+      const n = clamp(Math.round(num(v)), 0, 100);
+      const word = words.find(([min]) => n >= min);
+      const cls = 'bw-vital' + (n < 20 ? ' is-crit' : n < 40 ? ' is-low' : '');
+      return '<div class="' + cls + '" data-kind="' + kind + '">' +
+        '<div class="bw-vital-head"><span class="bw-vital-name">' + name + '</span><span class="bw-vital-state">' + word[1] + '</span><span class="bw-vital-num bw-num">' + n + '</span></div>' +
+        '<div class="bw-tube"><i style="width:' + n + '%"></i></div></div>';
+    }
+
+    function renderRead(p, star) {
+      const n = Math.max(0, Math.floor(num(p['铜铆'])));
+      const g = Math.floor(n / 100), s0 = Math.floor((n % 100) / 10), c = n % 10;
+      const coin = (k, v, label) => '<span class="bw-coin' + (v ? '' : ' is-zero') + '"><i class="bw-coin-dot ' + k + '"></i><b class="bw-num">' + v + '</b><small>' + label + '</small></span>';
+      const er = clamp(Math.floor(num(p['蚀痕'])), 0, 3);
+      const rep = num(p['声望']);
+      const starIcon = '<svg class="bw-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 8.1L22.5 12l-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>';
+      q('read').innerHTML =
+        '<div class="bw-purse"><span class="bw-label">钱袋</span><span class="bw-coins">' + coin('gold', g, '金轮') + coin('silver', s0, '银齿') + coin('copper', c, '铜铆') + '</span>' +
+        '<span class="bw-purse-sum">共 <b>' + n + '</b> 铜铆</span></div>' +
+        '<div class="bw-tile" data-erosion="' + er + '"><span class="bw-label">蚀痕</span><div class="bw-tile-v"><span class="bw-pips">' + [0, 1, 2].map((i) => '<i class="' + (i < er ? 'on' : '') + '"></i>').join('') + '</span><small>' + EROSION[er] + '</small></div></div>' +
+        '<div class="bw-tile"><span class="bw-label">声望</span><div class="bw-tile-v"><b class="bw-num" style="font-size:15px;color:' + (rep > 0 ? 'var(--abyss)' : rep < 0 ? 'var(--crimson)' : 'var(--text)') + '">' + sign(rep) + '</b><small>' + (rep >= 70 ? '名震全城' : rep >= 20 ? '小有名气' : rep > -40 ? '街坊耳闻' : '恶名昭彰') + '</small></div></div>' +
+        '<div class="bw-tile" data-star="' + esc(star || '') + '"><span class="bw-label">星神</span><div class="bw-tile-v">' + (star ? starIcon + '<span>' + esc(star) + '</span>' : '<small>无回声</small>') + '</div></div>';
+    }
+
+    function radar(a) {
+      const cx = 120, cy = 98, R = 66;
+      const pt = (i, v) => { const ang = -Math.PI / 2 + i * Math.PI / 3, r = R * v / 20; return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]; };
+      const poly = (v) => ATTRS.map((_, i) => pt(i, typeof v === 'function' ? v(i) : v).map((n) => n.toFixed(1)).join(',')).join(' ');
+      let s = '<svg class="bw-radar" viewBox="0 0 240 196" role="img" aria-label="六维禀赋星盘">';
+      [5, 10, 15, 20].forEach((v) => { s += '<polygon class="ring' + (v === 10 ? ' is-wall' : '') + '" points="' + poly(v) + '"/>'; });
+      ATTRS.forEach((_, i) => { const [x, y] = pt(i, 20); s += '<line class="axis" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>'; });
+      s += '<use href="#bw-cog-unit" transform="translate(' + cx + ',' + cy + ') scale(.55)" fill="var(--brass)" opacity=".35"/>';
+      const [wx, wy] = pt(1, 10);
+      s += '<text class="wall-label" x="' + (wx + 3).toFixed(1) + '" y="' + (wy - 3).toFixed(1) + '">极壁 10</text>';
+      const vals = ATTRS.map((k) => clamp(num(a[k]), 0, 20));
+      s += '<polygon class="shape" points="' + poly((i) => vals[i]) + '"/>';
+      ATTRS.forEach((k, i) => {
+        const v = vals[i], t = tierOf(v), [x, y] = pt(i, v);
+        s += '<circle class="dot' + (v > 13 ? ' is-az2' : v > 10 ? ' is-az' : '') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3"/>';
+        const [lx, ly] = pt(i, 20), cos = Math.cos(-Math.PI / 2 + i * Math.PI / 3);
+        const anchor = cos > .2 ? 'start' : cos < -.2 ? 'end' : 'middle';
+        const tx = lx + (cos > .2 ? 7 : cos < -.2 ? -7 : 0);
+        const ty = ly + (i === 0 ? -8 : i === 3 ? 16 : 4);
+        s += '<text class="t' + (t.i + 1) + '" text-anchor="' + anchor + '" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '">' + k + '<tspan class="v" dx="3.5">' + v + '</tspan></text>';
+      });
+      return s + '</svg>';
+    }
+
+    function attrRow(name, v) {
+      const n = clamp(Math.round(num(v)), 0, 20), t = tierOf(n);
+      let segs = '';
+      for (let i = 0; i < 20; i++) segs += '<i class="' + (i < n ? 'on ' : '') + (i >= 10 ? 'az' : '') + '"></i>' + (i === 9 ? '<i class="wall"></i>' : '');
+      return '<div class="bw-attr t' + (t.i + 1) + '">' +
+        '<span class="bw-attr-head">' + gearInsignia(t.i) + '<span class="bw-attr-name">' + name + '</span></span>' +
+        '<div class="bw-segs">' + segs + '</div>' +
+        '<span class="bw-attr-v"><b class="bw-num">' + n + '</b><span class="bw-tier">' + t.name + '</span></span></div>';
+    }
+
+    const statePill = (s0) => /崩|毁|危险|死敌|敌视|已爆发/.test(s0) ? 'bad' : /损|过载|裂|私改|违禁|废|警惕|冷淡|漏|濒|重|负伤|垂危/.test(s0) ? 'warn' : /完好|正常|热络|友善|盟友|友好|清明|无恙/.test(s0) ? 'good' : '';
+    const fold = (left, pill, body, cls, open) =>
+      '<details class="bw-fold' + (cls ? ' ' + cls : '') + '"' + (open ? ' open' : '') + '><summary><span class="bw-fold-l">' + left + '</span>' + (pill || '') + '</summary><div class="bw-fold-body">' + body + '</div></details>';
+
+    function renderP0(p) {
+      const a = p['属性'] || {};
+      const meta = [p['性别'], p['年龄'] ? p['年龄'] + ' 岁' : '', p['出身层'] ? '出身' + p['出身层'] : ''].filter(Boolean).join(' / ');
+      const implants = entries(p['义体']).map(([name, it], i) => {
+        it = it || {}; const st = it['状态'] || '完好';
+        return fold('<span class="bw-slot">' + esc(it['部位'] || '未知部位') + '</span><span class="bw-fold-name">' + esc(name) + '</span>',
+          '<span class="bw-pill ' + statePill(st) + '">' + esc(st) + '</span>', '<p>' + esc(it['描述'] || '（无记录）') + '</p>', '', i === 0);
+      }).join('');
+      q('p0').innerHTML =
+        '<div class="bw-sec">' + SEC_COG + '<h2>角色档案</h2></div>' +
+        '<div class="bw-id"><span class="bw-id-name">' + esc(p['姓名'] || '无名氏') + '</span><span class="bw-id-role">' + esc(p['身份'] || '自由身') + '</span><span class="bw-id-meta">' + esc(meta) + '</span></div>' +
+        '<div class="bw-sec">' + SEC_COG + '<h2>六维禀赋</h2><small>10 为凡人极壁</small></div>' +
+        radar(a) +
+        '<div class="bw-attrs">' + ATTRS.map((k) => attrRow(k, a[k])).join('') + '</div>' +
+        '<div class="bw-sec">' + SEC_COG + '<h2>殖装义体</h2><small>合法只复功能 / 超凡必蚀理智</small></div>' +
+        '<div class="bw-list">' + (implants || '<div class="bw-empty">尚未殖装机械义体</div>') + '</div>';
+    }
+
+    function renderP1(p, notes) {
+      const bag = entries(p['行囊']).map(([name, it]) => {
+        it = it || {};
+        return fold('<span class="bw-fold-name">' + esc(name) + '</span><span class="bw-fold-qty">× ' + esc(it['数量'] == null ? 1 : it['数量']) + '</span>', '', '<p>' + esc(it['描述'] || '（无记录）') + '</p>');
+      }).join('');
+      const tasks = entries(notes['任务']).filter(([, v]) => !/(完成|失败|取消|结束)/.test(((v || {})['状态']) || '')).map(([name, it]) => {
+        it = it || {}; const st = it['状态'] || '进行中';
+        return fold('<span class="bw-fold-name">' + esc(name) + '</span>', '<span class="bw-pill ' + statePill(st) + '">' + esc(st) + '</span>', '<p>' + esc(it['备注'] || '（无备注）') + '</p>');
+      }).join('');
+      const rawMemos = Array.isArray(notes['记忆']) ? notes['记忆'] : [];
+      const memos = rawMemos.slice(-6).reverse().map((x) => {
+        const s0 = String(x), k = s0.indexOf('：');
+        return '<li>' + (k > 0 ? '<b>' + esc(s0.slice(0, k)) + '</b>' + esc(s0.slice(k + 1)) : esc(s0)) + '</li>';
+      }).join('');
+      q('p1').innerHTML =
+        '<div class="bw-sec">' + SEC_COG + '<h2>随身行囊</h2><small>1 金轮 = 10 银齿 = 100 铜铆</small></div>' +
+        '<div class="bw-list">' + (bag || '<div class="bw-empty">两手空空</div>') + '</div>' +
+        '<div class="bw-sec">' + SEC_COG + '<h2>在办之事</h2></div>' +
+        '<div class="bw-list">' + (tasks || '<div class="bw-empty">暂无在办之事</div>') + '</div>' +
+        (memos ? '<div class="bw-sec">' + SEC_COG + '<h2>记忆与线索</h2><small>近 ' + Math.min(6, rawMemos.length) + ' 条</small></div><ul class="bw-memo">' + memos + '</ul>' : '');
+    }
+
+    function renderP2(sd) {
+      const C = 2 * Math.PI * 15;
+      const clocks = entries(sd['世界钟']).map(([name, it]) => {
+        it = it || {}; const pr = clamp(num(it['进度']), 0, 99), max = Math.max(1, num(it['上限'])), st = it['状态'] || '暗涌';
+        const frac = clamp(pr / max, 0, 1);
+        return '<div class="bw-clock" data-state="' + esc(st) + '"><div class="bw-clock-head">' +
+          '<svg class="bw-cdial" viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15"/>' +
+          '<circle class="ar" cx="18" cy="18" r="15" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(1) + '" transform="rotate(-90 18 18)"/>' +
+          '<line class="hd" x1="18" y1="18" x2="18" y2="7.5" transform="rotate(' + (frac * 360).toFixed(1) + ' 18 18)"/><circle class="hb" cx="18" cy="18" r="1.8"/></svg>' +
+          '<div class="bw-clock-t"><div class="bw-clock-name">' + esc(name) + '</div>' +
+          '<div class="bw-clock-n"><span class="bw-pill bw-clock-state">' + esc(st) + '</span><span><b class="bw-num">' + pr + '</b> / ' + max + '</span></div></div></div>' +
+          '<p class="bw-clock-note">' + esc(it['动向'] || '') + '</p></div>';
+      }).join('');
+
+      const f = sd['势力关系'] || {};
+      const facs = FACTIONS.map((name) => {
+        const v = LEVELS.includes(f[name]) ? f[name] : '中立', lv = LEVELS.indexOf(v);
+        return '<div class="bw-fac" data-level="' + lv + '"><span class="bw-fac-name">' + name + '</span><span class="bw-fac-track">' +
+          LEVELS.map((_, i) => '<i class="' + (i === lv ? 'on' : '') + '"></i>').join('') + '</span><span class="bw-fac-label">' + v + '</span></div>';
+      }).join('');
+
+      const npcs = entries(sd['人物']).map(([name, it]) => {
+        it = it || {}; const n = clamp(Math.round(num(it['好感'])), -100, 100);
+        const att = n > 60 ? '热络' : n >= 20 ? '友善' : n >= 0 ? '平淡' : n > -40 ? '冷淡' : '敌视';
+        const bar = '<i class="' + (n < 0 ? 'neg' : '') + '" style="' + (n < 0 ? 'right' : 'left') + ':50%;width:' + (Math.abs(n) / 2) + '%"></i>';
+        const body = ['关系', '印象', '备注'].map((k) => it[k] ? '<p><em>' + k + '</em>' + esc(it[k]) + '</p>' : '').join('') || '<p>（无记录）</p>';
+        return '<details class="bw-fold bw-npc"><summary><span class="bw-fold-l"><span class="bw-fold-name">' + esc(name) + '</span></span>' +
+          '<span class="bw-npc-r"><b class="bw-num">' + sign(n) + '</b><span class="bw-pill ' + statePill(att) + '">' + att + '</span></span>' +
+          '<span class="bw-npc-meter">' + bar + '</span></summary><div class="bw-fold-body">' + body + '</div></details>';
+      }).join('');
+
+      q('p2').innerHTML =
+        '<div class="bw-sec">' + SEC_COG + '<h2>世界钟</h2><small>走满即变天</small></div>' +
+        '<div class="bw-clocks">' + (clocks || '<div class="bw-empty" style="grid-column:1/-1">暂无局势暗流</div>') + '</div>' +
+        '<div class="bw-sec">' + SEC_COG + '<h2>势力关系</h2><small>死敌 / 通缉 / 警惕 / 中立 / 友好 / 盟友</small></div>' +
+        '<div class="bw-facs">' + facs + '</div>' +
+        '<div class="bw-sec">' + SEC_COG + '<h2>相识名册</h2></div>' +
+        '<div class="bw-list">' + (npcs || '<div class="bw-empty">尚未结识重要人物</div>') + '</div>';
+    }
+
+    function render(sd) {
+      sd = sd || {};
+      const w = sd['世界'] || {}, p = sd['主角'] || {}, loc = sd['位置'] || {}, notes = sd['记事'] || {};
+      renderMast(w, loc);
+      q('vitals').innerHTML =
+        vital('sanity', '理智', p['理智'], [[80, '清明'], [60, '动摇'], [40, '恍惚'], [20, '濒溃'], [0, '崩溃']]) +
+        vital('body', '身体', p['身体'], [[80, '无恙'], [60, '疲惫'], [40, '负伤'], [20, '重伤'], [0, '垂危']]);
+      renderRead(p, sd['星神']);
+      renderP0(p); renderP1(p, notes); renderP2(sd);
+      const waiting = q('waiting');
+      if (waiting) waiting.hidden = true;
+    }
+
+    /* Tab 切页交互 */
+    const tabsWrap = q('tabs'), tabs = Array.from(tabsWrap.querySelectorAll('.bw-tab'));
+    const panels = [q('p0'), q('p1'), q('p2')];
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      tabs.forEach((x, n) => { x.classList.toggle('is-active', n === i); x.setAttribute('aria-selected', String(n === i)); });
+      panels.forEach((x, n) => { x.hidden = n !== i; });
+      tabsWrap.style.setProperty('--i', i);
+    }));
+
+    /* 夜灯 / 晨雾 双主题切换（全楼层同步换肤） */
+    const ICON = {
+      day: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7l1.7-1.7M17 7l1.7-1.7"/></svg>',
+      night: '<svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>'
+    };
+    const btn = q('theme');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      btn.innerHTML = t === 'day' ? ICON.night + '夜灯' : ICON.day + '晨雾';
+    }
+    let savedTheme = 'night';
+    try { if (localStorage.getItem('bw-theme') === 'day') savedTheme = 'day'; } catch (e) {}
+    applyTheme(savedTheme);
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'day' ? 'night' : 'day';
+      try { localStorage.setItem('bw-theme', next); } catch (e) {}
+      document.querySelectorAll('.bw-hud').forEach((el) => {
+        el.setAttribute('data-theme', next);
+        const b = el.querySelector('[data-slot="theme"]');
+        if (b) b.innerHTML = next === 'day' ? ICON.night + '夜灯' : ICON.day + '晨雾';
+      });
+    });
+
+    /* 卖家秀预览钩子：带 data-preview 的实例直接渲染页面注入的示例存档，不进酒馆数据链 */
+    if (root.dataset.preview && window.BW_PREVIEW && window.BW_PREVIEW[root.dataset.preview]) {
+      try { render(window.BW_PREVIEW[root.dataset.preview]); } catch (e) { console.error('[showcase]', e); }
+      return;
+    }
+
+    /* ═══════════ 以下为酒馆 MVU 数据链（四级降级 / 按本楼当前 swipe 取数），与渲染层解耦 ═══════════ */
+    function safe(fn) { try { return fn(); } catch (_) { return undefined; } }
+    const prop = (obj, key) => safe(() => (obj != null) ? obj[key] : undefined);
+    const call = (obj, key, ...args) => safe(() => { var f = (obj != null) ? obj[key] : null; return (f != null) ? f.apply(null, args) : undefined; });
+    const isRecord = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+    function index(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : undefined;
+    }
+    function pickStatData(v, swipe, depth = 0) {
+      if (depth > 6 || !isRecord(v) && !Array.isArray(v)) return undefined;
+      if (isRecord(v)) {
+        if (isRecord(v.stat_data)) {
+          const sd = v.stat_data;
+          if (isRecord(sd) && (sd['主角'] || sd['世界'] || sd['世界钟'])) {
+            const sv = safe(() => v.swipe_id);
+            if (swipe == null || sv == null || Number(sv) === Number(swipe)) return sd;
+          }
+        }
+        for (const key of Object.keys(v)) {
+          const data = safe(() => pickStatData(v[key], swipe, depth + 1));
+          if (data) return data;
+        }
+        return undefined;
+      }
+      for (let i = Array.isArray(v) ? v.length - 1 : 0; i >= 0; i--) {
+        const data = safe(() => pickStatData(v[i], swipe, depth + 1));
+        if (data) return data;
+      }
+      return undefined;
+    }
+    function scanChat(contexts, swipeAt) {
+      for (const ctx of contexts) {
+        const chat = prop(ctx, 'chat');
+        if (!safe(() => Array.isArray(chat))) continue;
+        for (let i = chat.length - 1; i >= 0 && i >= chat.length - 12; i--) {
+          const message = chat[i];
+          const data = safe(() => pickStatData(prop(message, 'variables'), swipeAt(i)))
+            || safe(() => pickStatData(message, swipeAt(i)));
+          if (data) return data;
+        }
+      }
+      return undefined;
+    }
+    function swipeOf(message) {
+      const sv = safe(() => message.swipe_id);
+      if (sv == null) return undefined;
+      return Number(sv);
+    }
+    function sources() {
+      const w = window;
+      const list = [];
+      const mvu = prop(w, 'Mvu') || prop(prop(w, 'parent'), 'Mvu');
+      const helper = prop(w, 'TavernHelper') || prop(prop(w, 'parent'), 'TavernHelper');
+      const st = prop(w, 'SillyTavern') || prop(prop(w, 'parent'), 'SillyTavern');
+      if (w) list.push({ w, mvu: prop(mvu, ''), helper: prop(helper, ''), st: prop(st, ''), raw: { mvu, helper, st } });
+      return list.map(({ w: ww, raw }) => ({ w: ww, mvu: raw.mvu, helper: raw.helper, st: raw.st }));
+    }
+    function noteApi(name, error) {}
+    function fromApis(hosts, options, swipe) {
+      for (const host of hosts) {
+        const { w, mvu, helper, st } = host;
+        for (const [obj, key] of [[mvu, 'getMvuData'], [w, 'getVariables'], [helper, 'getVariables']]) {
+          if (!safe(() => typeof ((obj != null) ? obj[key] : null) === 'function')) continue;
+          triedApis.push((obj === w ? 'window.' : '') + key);
+          let data;
+          try { data = obj[key](options); } catch (e) { noteApi(key, e); continue; }
+          data = pickStatData(data, swipe);
+          if (data) return data;
+        }
+        const contexts = hosts.map(({ st: s1 }) => call(s1, 'getContext') || s1);
+        const chats = [...new Set(contexts.map(ctx => prop(ctx, 'chat')).filter(chat => safe(() => Array.isArray(chat))))];
+        const latest = Math.max(-1, ...chats.map(chat => (function(){ var _v = index(prop(chat, 'length')); return (_v != null) ? _v : 0; })() - 1));
+        const swipeAt = id => {
+          const chat = chats.find(c0 => safe(() => c0[id] != null));
+          const message = chat ? chat[id] : undefined;
+          return (function(){ var _s = swipeOf(message); if (_s != null) return _s; return (prop(message, 'swipe_id') == null) ? undefined : Number(prop(message, 'swipe_id')); })();
+        };
+        const meta = prop(prop(contexts[0], 'chatMetadata'), 'variables');
+        const data = safe(() => pickStatData(prop(meta, '')));
+        if (data) return data;
+        const scanned = safe(() => scanChat(contexts, swipeAt));
+        if (scanned) return scanned;
+      }
+      return undefined;
+    }
+    function getStatData(hosts) {
+      triedApis = []; apiErrors = [];
+      const contexts = hosts.map(({ st }) => call(st, 'getContext') || st);
+      const chats = [...new Set(contexts.map(ctx => prop(ctx, 'chat')).filter(chat => safe(() => Array.isArray(chat))))];
+      const latest = Math.max(-1, ...chats.map(chat => (function(){ var _v = index(prop(chat, 'length')); return (_v != null) ? _v : 0; })() - 1));
+      const swipeAt = id => {
+        const chat = chats.find(c0 => safe(() => c0[id] != null));
+        const message = chat ? chat[id] : undefined;
+        return swipeOf(message);
+      };
+      const data = safe(() => fromApis(hosts, { type: 'message', message_id: latest }, swipeAt(latest)));
+      if (data) return data;
+      const meta = prop(prop(contexts[0], 'chatMetadata'), 'variables');
+      const data2 = safe(() => pickStatData(prop(meta, 'variables')));
+      if (data2) return data2;
+      const scanned = safe(() => scanChat(contexts, swipeAt));
+      if (scanned) return scanned;
+    }
+
+    /* 启动三态 + 快照去重 + 主循环 */
+    let rendered = false, everRendered = false, lastSnapshot;
+    let missingSince = Date.now(), refreshing = false, listening = false;
+    let triedApis = [], apiErrors = [];
+    const readingText = '正在读取酒馆变量……';
+    const noDataText = '读不到变量（本楼无存档）';
+    function showWaiting(text) {
+      const w0 = q('waiting');
+      if (!w0) return;
+      w0.hidden = false;
+      w0.textContent = text;
+    }
+    function blankAll() {
+      ['date', 'loc', 'spot', 'chips', 'vitals', 'read', 'p0', 'p1', 'p2'].forEach((k) => {
+        const el = q(k); if (el) el.innerHTML = '';
+      });
+      const d = q('dial'); if (d) { d.hidden = true; d.innerHTML = ''; }
+    }
+    function showMissing() {
+      if (rendered) {
+        blankAll();
+        missingSince = Date.now();
+      }
+      rendered = false;
+      lastSnapshot = undefined;
+      showWaiting(Date.now() - missingSince < 3000 ? readingText : noDataText);
+    }
+    function registerUpdates(hosts) {
+      if (listening) return;
+      const event = hosts.map(({ mvu }) => prop(prop(mvu, 'events'), 'VARIABLE_UPDATE_ENDED')).find(v => v != null);
+      if (event == null) return;
+      for (const { w, helper } of hosts) {
+        for (const obj of [w, helper]) {
+          if (safe(() => {
+            if (typeof ((obj != null) ? obj.eventOn : null) !== 'function') return false;
+            obj.eventOn(event, refresh);
+            return true;
+          })) { listening = true; return; }
+        }
+      }
+    }
+    function refresh() {
+      if (refreshing) return;
+      refreshing = true;
+      try {
+        const hosts = sources();
+        const data = safe(() => getStatData(hosts));
+        if (data) {
+          const snapshot = safe(() => JSON.stringify(data));
+          if (rendered && snapshot !== undefined && snapshot === lastSnapshot) return;
+          rendered = true;
+          if (safe(() => { render(data); return true; })) {
+            lastSnapshot = snapshot;
+            everRendered = true;
+            return;
+          }
+        }
+        showMissing();
+      } finally { refreshing = false; }
+    }
+    const startedAt = Date.now();
+    function poll() {
+      try {
+        refresh();
+        registerUpdates(sources());
+      } finally {
+        setTimeout(poll, everRendered || Date.now() - startedAt >= 29500 ? 3000 : 500);
+      }
+    }
+
+    /* 无酒馆环境（浏览器直接打开预览）时展示示例存档；酒馆内永远走三态，绝不拿假数据骗人 */
+    const FALLBACK = {
+      世界: { 日期: '白帷纪217年4月1日', 时刻: '晨', 天气: '薄雾', 雾况: '灰白薄雾，能见度尚可', 时代背景: '承平暗涌' },
+      主角: {
+        姓名: '埃德加', 性别: '男', 年龄: 24, 身份: '钟表学徒', 出身层: '雾都',
+        属性: { 体魄: 3, 机敏: 6, 巧艺: 8, 博识: 10, 风度: 12, 灵视: 19 },
+        铜铆: 160, 理智: 78, 身体: 92, 声望: 12, 蚀痕: 1,
+        义体: { '黑市改装气压义腕': { 部位: '右前臂', 状态: '私改 / 微漏气', 描述: '锈水港地下工坊拼装的二手黄铜气缸腕，未敲教廷红蜡印章，爆发抓握力惊人，但阴雨天骨钉隐隐作痛。' } },
+        行囊: { '旧黄铜怀表': { 数量: 1, 描述: '贴身多年的旧黄铜怀表，表盖内侧刻着一行小字。' }, '开锁钳组': { 数量: 1, 描述: '十二件一套，最细的一根能捅进老式弹簧锁的心子。' } }
+      },
+      位置: { 层: '雾都', 区域: '煤气灯街市', 地点: '芬奇义体铺门前' },
+      人物: { '赛拉斯': { 好感: 45, 关系: '义体改装师', 印象: '手艺精，报价从不留情', 备注: '替你瞒着私改义腕' }, '玛戈': { 好感: -22, 关系: '码头发货人', 印象: '嗓门大，心眼也不少', 备注: '欠她一箱封铅货' } },
+      势力关系: { 守灯派: '中立', 审问派: '警惕', 秘研派: '中立', 财阀: '友好', 工会: '盟友', 黑市: '友好', 雾母会: '死敌' },
+      记事: { 任务: { '月底房租与点灯税': { 状态: '进行中', 备注: '还差四十铜铆。' } }, 记忆: ['白帷纪217年3月31日 深夜：钟声慢了半拍'] },
+      世界钟: {
+        大钟井慢摆: { 进度: 2, 上限: 7, 状态: '暗涌', 动向: '午夜钟摆慢半拍，三号货笼屡传异响' },
+        点灯税加征: { 进度: 1, 上限: 5, 状态: '酝酿', 动向: '守灯派拟再涨五铜铆，雾巷怨气沸腾' },
+        铸烟商艇压境: { 进度: 2, 上限: 10, 状态: '逼近', 动向: '铁甲艇现身外海航道' },
+        琉璃密箱启封: { 进度: 1, 上限: 8, 状态: '潜伏', 动向: '红蜡铅铜箱秘密运抵垂笼栈道' }
+      },
+      星神: '充盈'
+    };
+    function hasTavern() {
+      const { w, mvu, helper, st } = sources()[0] || {};
+      return safe(() => typeof ((mvu != null) ? mvu.getMvuData : null) === 'function' || typeof ((w != null) ? w.getVariables : null) === 'function' || typeof ((helper != null) ? helper.getVariables : null) === 'function' || typeof ((st != null) ? st.getContext : null) === 'function') || false;
+    }
+    let tries = 0;
+    (function pollMvu() {
+      try {
+        if (hasTavern()) {
+          poll();
+          return;
+        }
+      } catch (e) {}
+      if (++tries <= 10) setTimeout(pollMvu, 450);
+      else render(FALLBACK);
+    })();
+    } catch (e) { __bwFatal(e); }
+  })();
+  </script>
+</div>

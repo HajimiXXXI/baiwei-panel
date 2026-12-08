@@ -1,0 +1,2212 @@
+<style>
+.bw-viewport,
+.bw-viewport * {
+  box-sizing: border-box;
+}
+
+.bw-viewport {
+  --bw-bg: #141619;
+  --bw-bg2: #1d2026;
+  --bw-surface: #232730;
+  --bw-surface-hi: #2a2f3a;
+  --bw-brass: #c8a055;
+  --bw-brass-hi: #e0b86a;
+  --bw-brass-line: rgba(200, 160, 85, 0.34);
+  --bw-brass-soft: rgba(200, 160, 85, 0.14);
+  --bw-ink: #e8e0d0;
+  --bw-ink-dim: rgba(232, 224, 208, 0.62);
+  --bw-ink-faint: rgba(232, 224, 208, 0.36);
+  --bw-amber: #e8a84c;
+  --bw-amber-glow: rgba(232, 168, 76, 0.35);
+  --bw-aether: #5cc8dc;
+  --bw-aether-soft: rgba(92, 200, 220, 0.22);
+  --bw-wax: #a83232;
+  --bw-dark-ink: #151310;
+
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 15px 0;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--bw-ink);
+  background: linear-gradient(165deg, var(--bw-bg) 0%, var(--bw-bg2) 58%, var(--bw-bg) 100%);
+  border: 1.5px solid var(--bw-brass);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 184, 106, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.55);
+  overflow-x: hidden;
+}
+
+.bw-guide {
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  background:
+    radial-gradient(circle at 7px 7px, var(--bw-brass-hi) 0 2px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 7px) 7px, var(--bw-brass-hi) 0 2px, transparent 2.8px),
+    radial-gradient(circle at 7px calc(100% - 7px), var(--bw-brass-hi) 0 2px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--bw-brass-hi) 0 2px, transparent 2.8px),
+    linear-gradient(145deg, rgba(200, 160, 85, 0.12), rgba(0, 0, 0, 0));
+  border: 1px solid var(--bw-brass);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 3px var(--bw-brass-soft);
+}
+
+.bw-guide h2 {
+  margin: 0;
+  color: var(--bw-brass-hi);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.bw-guide p { margin: 0 0 8px; }
+.bw-guide ol { margin: 0 0 8px; padding-left: 1.5em; }
+.bw-guide li { padding-left: 2px; margin: 3px 0; }
+.bw-guide li::marker { color: var(--bw-brass-hi); font-weight: 700; }
+.bw-guide .bw-guide-tip { margin-bottom: 0; color: var(--bw-ink-dim); font-size: 12.5px; }
+
+.bw-guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.bw-guide-toggle { border: 0; background: transparent; color: var(--bw-ink-dim); font: inherit; font-size: 12px; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+.bw-guide-toggle:hover { color: var(--bw-brass-hi); }
+.bw-guide-list li::marker { color: var(--bw-brass-hi); font-weight: 700; }
+.bw-guide-layer { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--bw-brass-line); color: var(--bw-ink-faint); font-size: 12px; line-height: 1.5; }
+.bw-guide.folded .bw-guide-body { display: none; }
+
+.bw-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px 10px;
+  margin-bottom: 12px;
+  background:
+    radial-gradient(circle at 7px 7px, var(--bw-brass-hi) 0 2px, var(--bw-brass) 2.5px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 7px) 7px, var(--bw-brass-hi) 0 2px, var(--bw-brass) 2.5px, transparent 3.4px),
+    radial-gradient(circle at 7px calc(100% - 7px), var(--bw-brass-hi) 0 2px, var(--bw-brass) 2.5px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--bw-brass-hi) 0 2px, var(--bw-brass) 2.5px, transparent 3.4px),
+    linear-gradient(180deg, var(--bw-surface-hi) 0%, var(--bw-bg2) 100%);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 9px;
+}
+
+.bw-head-text { min-width: 0; flex: 1; }
+
+.bw-kicker {
+  display: inline-block;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--bw-brass-hi);
+}
+
+.bw-title {
+  position: relative;
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: clamp(16px, 4.3vw, 18.5px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--bw-ink);
+  border-bottom: 1px solid var(--bw-brass-line);
+}
+
+.bw-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 2px;
+  background: var(--bw-brass-hi);
+}
+
+.bw-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--bw-ink-dim);
+}
+
+.bw-gauge {
+  position: relative;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--bw-bg) 0 56%, transparent 57%),
+    conic-gradient(
+      from 215deg,
+      var(--bw-brass) 0deg 175deg,
+      var(--bw-amber) 175deg 240deg,
+      var(--bw-aether) 240deg 290deg,
+      transparent 290deg 360deg
+    );
+  border: 2px solid var(--bw-brass);
+  box-shadow:
+    inset 0 0 6px rgba(0, 0, 0, 0.75),
+    0 0 8px rgba(200, 160, 85, 0.22);
+}
+
+.bw-gauge::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed var(--bw-brass-line);
+}
+
+.bw-gauge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--bw-brass-hi);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.bw-gauge-needle {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: linear-gradient(180deg, var(--bw-amber) 0%, var(--bw-brass-hi) 100%);
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  transform: rotate(-68deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bw-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 12px;
+  padding: 6px 2px 4px;
+}
+
+.bw-steps::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--bw-brass-line);
+  z-index: 0;
+}
+
+.bw-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bw-step-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bw-bg);
+  border: 1.5px solid var(--bw-ink-faint);
+  transition: all 0.2s ease;
+}
+
+.bw-step-label {
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--bw-ink-dim);
+  letter-spacing: 0.02em;
+}
+
+.bw-step.done .bw-step-dot { background: var(--bw-brass); border-color: var(--bw-brass-hi); }
+.bw-step.done .bw-step-label { color: var(--bw-ink); }
+
+.bw-step.on .bw-step-dot {
+  background: var(--bw-amber);
+  border-color: var(--bw-brass-hi);
+  box-shadow:
+    0 0 0 3px rgba(232, 168, 76, 0.2),
+    0 0 12px var(--bw-amber);
+}
+
+.bw-step.on .bw-step-label { color: var(--bw-brass-hi); font-weight: 700; }
+
+.bw-pane { position: relative; padding-bottom: 6px; }
+.bw-pane[hidden] { display: none !important; }
+.bw-pane.locked .bw-lockable { opacity: 0.36; pointer-events: none; filter: grayscale(0.35); }
+
+.bw-lock-banner {
+  display: none;
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  color: var(--bw-brass-hi);
+  background: var(--bw-brass-soft);
+  border: 1px solid var(--bw-brass);
+  border-radius: 8px;
+}
+
+.bw-pane.locked .bw-lock-banner { display: block; }
+
+.bw-birth-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 8px;
+}
+
+.bw-birth-meta { min-width: 0; }
+.bw-birth-title { font-size: 13px; font-weight: 700; color: var(--bw-ink); }
+.bw-birth-hint { font-size: 11.5px; color: var(--bw-ink-dim); }
+
+.bw-switch {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  background: var(--bw-bg);
+  border: 1.5px solid var(--bw-brass-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bw-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--bw-ink-dim);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.bw-switch.on {
+  background: var(--bw-brass-soft);
+  border-color: var(--bw-brass-hi);
+  box-shadow: 0 0 10px var(--bw-amber-glow);
+}
+
+.bw-switch.on .bw-switch-knob { transform: translateX(20px); background: var(--bw-brass-hi); }
+
+.bw-sec {
+  margin: 12px 0 7px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--bw-brass-hi);
+  background: linear-gradient(90deg, var(--bw-brass-soft) 0%, transparent 90%);
+  border-left: 3px solid var(--bw-brass);
+  border-bottom: 1px solid var(--bw-brass-line);
+  border-radius: 0 6px 6px 0;
+}
+
+.bw-group-label {
+  margin: 9px 0 5px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--bw-ink-dim);
+}
+
+.bw-layer-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 10px; }
+
+.bw-layer-card {
+  position: relative;
+  padding: 11px 13px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 9px;
+  color: var(--bw-ink);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.bw-layer-card:hover { border-color: var(--bw-brass); }
+
+.bw-layer-card.on {
+  background: var(--bw-surface-hi);
+  border-color: var(--bw-brass-hi);
+  box-shadow: 0 0 0 1px var(--bw-brass-hi), 0 0 12px rgba(232, 168, 76, 0.35);
+}
+
+.bw-layer-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+
+.bw-layer-name { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--bw-ink); }
+.bw-layer-card.on .bw-layer-name { color: var(--bw-brass-hi); }
+
+.bw-layer-tag { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: var(--bw-brass-soft); color: var(--bw-ink-dim); white-space: nowrap; }
+
+.bw-layer-desc { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--bw-ink-dim); }
+
+.bw-layer-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 11.5px; color: var(--bw-ink-faint); }
+.bw-layer-meta span { white-space: nowrap; }
+
+.bw-hint { margin: 5px 0 8px; font-size: 11px; line-height: 1.5; color: var(--bw-ink-faint); }
+
+.bw-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+
+.bw-row label {
+  flex: 0 0 62px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--bw-ink-dim);
+  white-space: nowrap;
+}
+
+.bw-row input[type="text"],
+.bw-row input[type="number"],
+.bw-row select,
+.bw-custom-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 7px;
+  background: var(--bw-bg);
+  color: var(--bw-ink);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bw-row select option { background: var(--bw-bg2); color: var(--bw-ink); }
+
+.bw-row input:focus,
+.bw-row select:focus,
+.bw-custom-input:focus,
+.bw-custom-scene:focus {
+  border-color: var(--bw-brass-hi);
+  box-shadow: 0 0 0 1px var(--bw-brass-hi), 0 0 10px var(--bw-amber-glow);
+}
+
+.bw-age-input { flex: 0 0 76px !important; text-align: center; margin-left: auto; }
+
+.bw-name-btn {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid var(--bw-brass);
+  border-radius: 7px;
+  background: var(--bw-surface);
+  color: var(--bw-brass-hi);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.bw-name-btn:hover { border-color: var(--bw-brass-hi); box-shadow: 0 0 8px var(--bw-amber-glow); }
+
+.bw-name-mode { margin: 2px 0 4px; font-size: 11px; color: var(--bw-ink-faint); }
+.bw-mode-link { cursor: pointer; padding: 1px 4px; border-radius: 4px; }
+.bw-mode-link.on { color: var(--bw-brass-hi); background: var(--bw-brass-soft); }
+
+.bw-etym {
+  margin: 2px 0 6px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--bw-brass-hi);
+  background: rgba(200, 160, 85, 0.08);
+  border: 1px dashed var(--bw-brass-line);
+  border-radius: 7px;
+}
+
+.bw-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin: 6px 0 8px; }
+.bw-chips-inline { flex: 1; margin: 0; }
+
+.bw-chip {
+  position: relative;
+  padding: 7px 11px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 7px;
+  color: var(--bw-ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; overflow-wrap: anywhere; line-height: 1.25; min-height: 52px;
+}
+.bw-chip-name { display: block; }
+.bw-chip-sub { display: block; font-size: 10px; letter-spacing: 0; font-weight: 400; opacity: .66; line-height: 1.2; }
+.bw-chip.on .bw-chip-sub { opacity: .84; }
+
+.bw-chip:hover { border-color: var(--bw-brass); }
+
+.bw-chip.on,
+.bw-card.on,
+.bw-era-pill.on {
+  background: var(--bw-surface-hi);
+  border-color: var(--bw-brass-hi);
+  color: var(--bw-brass-hi);
+  font-weight: 700;
+  box-shadow:
+    0 0 0 1px var(--bw-brass-hi),
+    0 0 12px rgba(232, 168, 76, 0.35);
+}
+
+.bw-desc {
+  margin: 4px 0 8px;
+  padding: 7px 10px;
+  min-height: 1.4em;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--bw-ink-dim);
+  background: rgba(20, 22, 25, 0.65);
+  border: 1px dashed var(--bw-brass-line);
+  border-radius: 7px;
+}
+
+.bw-attr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 8px;
+  padding: 6px 10px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 8px;
+}
+
+.bw-foot-info { font-size: 13px; color: var(--bw-ink-dim); white-space: nowrap; }
+.bw-foot-info strong { margin-left: 4px; font-size: 16px; font-weight: 700; color: var(--bw-brass-hi); }
+
+.bw-reset-btn {
+  padding: 5px 10px;
+  background: var(--bw-bg);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 6px;
+  color: var(--bw-ink);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bw-reset-btn:hover { border-color: var(--bw-brass-hi); color: var(--bw-brass-hi); }
+
+.bw-attr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+
+.bw-attr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 8px;
+}
+
+.bw-attr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.bw-attr-name { font-size: 13px; font-weight: 700; color: var(--bw-ink); white-space: nowrap; }
+.bw-attr-val { font-size: 19px; font-weight: 700; line-height: 1; color: var(--bw-brass-hi); font-variant-numeric: tabular-nums; }
+.bw-attr-val.is-aether { color: var(--bw-aether); text-shadow: 0 0 8px var(--bw-aether-soft); }
+
+.bw-attr-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, rgba(200, 160, 85, 0.16) 0 50%, transparent 50% 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(92, 200, 220, 0.16) 0 3px,
+      rgba(20, 22, 25, 0.85) 3px 6px
+    );
+  border: 1px solid var(--bw-brass-line);
+  overflow: hidden;
+}
+
+.bw-attr-bar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--bw-brass-hi);
+  opacity: 0.7;
+}
+
+.bw-attr-fill {
+  position: relative;
+  height: 100%;
+  width: 25%;
+  max-width: 100%;
+  background: linear-gradient(90deg, var(--bw-brass) 0%, var(--bw-amber) 50%, var(--bw-aether) 100%);
+  border-right: 2px solid var(--bw-ink);
+  transition: width 0.18s ease;
+}
+
+.bw-attr-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.bw-attr-tier { font-size: 11.5px; color: var(--bw-ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bw-attr-ctrl { display: flex; gap: 4px; flex-shrink: 0; }
+
+.bw-attr-minus,
+.bw-attr-plus {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bw-bg);
+  border: 1px solid var(--bw-brass);
+  border-radius: 6px;
+  color: var(--bw-brass-hi);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bw-attr-minus:active, .bw-attr-plus:active { background: var(--bw-brass-soft); }
+.bw-attr-minus[disabled], .bw-attr-plus[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+.bw-card-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+
+.bw-card {
+  position: relative;
+  padding: 9px 11px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 8px;
+  color: var(--bw-ink);
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.bw-card:hover { border-color: var(--bw-brass); }
+
+.bw-card-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; padding-right: 54px; }
+
+.bw-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bw-brass);
+  color: var(--bw-dark-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.bw-badge.aether { background: var(--bw-aether); }
+
+.bw-card-title { font-size: 13.5px; font-weight: 700; color: var(--bw-ink); }
+.bw-card.on .bw-card-title { color: var(--bw-brass-hi); }
+
+.bw-card-hook {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--bw-ink-dim);
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bw-seal {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--bw-wax);
+  color: var(--bw-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-8deg);
+  box-shadow:
+    inset 0 0 0 2px var(--bw-wax),
+    inset 0 0 0 3px rgba(232, 224, 208, 0.72),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.bw-seal.loc { transform: rotate(-6deg); }
+
+.bw-custom-scene {
+  display: none;
+  width: 100%;
+  min-height: 96px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: var(--bw-bg);
+  border: 1px solid var(--bw-brass);
+  border-radius: 7px;
+  color: var(--bw-ink);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+.bw-card.on .bw-custom-scene { display: block; }
+
+.bw-era-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 6px 0 10px; }
+
+.bw-era-pill {
+  padding: 7px 6px;
+  background: var(--bw-surface);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 999px;
+  color: var(--bw-ink);
+  font: inherit;
+  font-size: clamp(12px, 3.1vw, 13px);
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.bw-summary {
+  padding: 9px 11px;
+  margin-bottom: 6px;
+  background: var(--bw-bg);
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.bw-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(200, 160, 85, 0.16);
+}
+
+.bw-summary-row:last-child { border-bottom: none; }
+.bw-summary-key { color: var(--bw-ink-dim); white-space: nowrap; }
+
+.bw-summary-val {
+  color: var(--bw-ink);
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bw-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  margin: 10px -15px 0;
+  padding: 10px 15px 10px;
+  background: linear-gradient(180deg, rgba(20, 22, 25, 0.96) 0%, var(--bw-bg) 100%);
+  border-top: 1px solid var(--bw-brass);
+  box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.bw-foot .bw-foot-info { margin-bottom: 7px; text-align: center; }
+.bw-foot .bw-foot-info[hidden] { display: none !important; }
+
+.bw-actions { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; margin: 0; padding: 0; border-top: none; }
+
+.bw-btn {
+  min-width: 0;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: clamp(13px, 3.4vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.bw-prev { background: var(--bw-surface); border: 1.5px solid var(--bw-brass-line); color: var(--bw-ink); }
+.bw-prev[disabled] { opacity: 0.38; cursor: not-allowed; }
+.bw-roll { background: var(--bw-surface-hi); border: 1.5px solid var(--bw-brass); color: var(--bw-brass-hi); }
+.bw-go {
+  background: linear-gradient(180deg, var(--bw-brass-hi) 0%, var(--bw-brass) 100%);
+  border: 1.5px solid var(--bw-brass-hi);
+  color: var(--bw-dark-ink);
+  box-shadow: 0 2px 10px rgba(200, 160, 85, 0.28);
+}
+
+.bw-btn:active:not([disabled]) { transform: translateY(1px); }
+
+.bw-status { padding: 6px 0 10px; min-height: 1.2em; font-size: 12px; text-align: center; color: var(--bw-amber); }
+
+@media (max-width: 420px) {
+  .bw-viewport { padding: 12px 10px 0; font-size: 12.5px; }
+  .bw-head { padding: 9px 11px; gap: 8px; }
+  .bw-gauge { flex: 0 0 40px; width: 40px; height: 40px; }
+  .bw-gauge-needle { height: 13px; }
+  .bw-row label { flex: 0 0 54px; font-size: 12px; }
+  .bw-chip { padding: 7px 6px; font-size: 12px; min-height: 50px; }
+  .bw-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .bw-chip-sub { font-size: 9px; }
+  .bw-attr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .bw-attr-card { padding: 8px 8px; }
+  .bw-attr-name, .bw-era-pill { font-size: 12px; }
+  .bw-foot { margin: 8px -10px 0; padding: 8px 10px; }
+  .bw-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .bw-btn { padding: 9px 4px; font-size: 12px; letter-spacing: 0.01em; }
+}
+
+/* 启幕剧目：窄屏分类、卡片与收尾区 */
+.bw-tab-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 0 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.bw-tab-bar::-webkit-scrollbar { display: none; }
+.bw-tab-bar::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  flex: 0 0 16px;
+  margin-left: -16px;
+  background: linear-gradient(90deg, transparent, var(--bw-bg));
+  pointer-events: none;
+}
+.bw-tab-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 4px;
+  background: var(--bw-bg);
+  color: var(--bw-ink-dim);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bw-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #141619;
+  color: var(--bw-brass-hi);
+  font-size: 10px;
+}
+.bw-tab-btn.on {
+  border-color: var(--bw-brass-hi);
+  color: var(--bw-brass-hi);
+  box-shadow: inset 0 0 5px var(--bw-brass-soft), 0 0 5px var(--bw-brass-soft);
+}
+.bw-scene-scroll {
+  position: relative;
+  max-width: 100%;
+  max-height: 290px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #695637 transparent;
+}
+.bw-scene-scroll::-webkit-scrollbar { width: 2px; }
+.bw-scene-scroll::-webkit-scrollbar-thumb { background: #695637; border-radius: 2px; }
+.bw-scene-scroll::after {
+  content: '';
+  position: sticky;
+  bottom: 0;
+  flex: 0 0 14px;
+  margin-top: -14px;
+  background: linear-gradient(transparent, var(--bw-bg));
+  pointer-events: none;
+}
+.bw-scene-scroll .bw-card { flex: 0 0 auto; min-width: 0; }
+.bw-scene-scroll .bw-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.bw-scene-scroll .bw-card-title { color: #f0e5cf; font-weight: 700; overflow-wrap: anywhere; }
+.bw-scene-scroll .bw-card-hook {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.bw-scene-scroll .bw-card.on .bw-card-hook {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.bw-scene-badge-generic, .bw-scene-badge-role, .bw-scene-badge-loc {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid var(--bw-brass);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bw-scene-badge-generic { color: var(--bw-brass-hi); background: #352d20; }
+.bw-scene-badge-role {
+  color: #f0ccc0;
+  background: radial-gradient(ellipse at top, #8a3934, #481f23);
+  border-color: #aa6250;
+  box-shadow: inset 0 0 0 1px #512024, 0 1px 2px #141619;
+}
+.bw-scene-badge-loc { color: var(--bw-dark-ink); background: var(--bw-aether); border-color: var(--bw-aether); }
+.bw-scene-scroll .bw-card.on {
+  padding-top: 25px;
+  border-color: var(--bw-brass-hi);
+  box-shadow: inset 0 0 0 1px rgba(224, 184, 106, 0.18), 0 0 9px rgba(232, 168, 76, 0.27);
+}
+.bw-card-pinned {
+  position: absolute;
+  top: 5px;
+  right: 9px;
+  color: var(--bw-brass-hi);
+  font-size: 10px;
+  font-weight: 400;
+  pointer-events: none;
+}
+.bw-card-pinned::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--bw-brass-hi);
+  box-shadow: inset -1px -1px 1px #695637;
+  vertical-align: middle;
+}
+.bw-tab-custom-panel { background: rgba(14, 16, 19, 0.85); }
+.bw-tab-custom-panel .bw-custom-scene {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  border: 3px double var(--bw-brass);
+  border-radius: 4px;
+}
+.bw-tab-tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.bw-tag-chip {
+  max-width: 100%;
+  padding: 3px 6px;
+  border: 1px solid var(--bw-brass-line);
+  border-radius: 3px;
+  background: var(--bw-brass-soft);
+  color: var(--bw-brass-hi);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.bw-scene-empty { margin: 4px 0; color: var(--bw-ink-dim); font-size: 12px; }
+.bw-scene-footer { display: flex; flex-wrap: nowrap; gap: 7px; overflow: hidden; margin-bottom: 10px; }
+.bw-scene-summary { display: flex; flex: 1 1 0; flex-wrap: nowrap; align-items: center; min-width: 0; overflow: hidden; }
+.bw-scene-summary-item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 4px;
+  color: var(--bw-ink-dim);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bw-scene-summary-item + .bw-scene-summary-item { border-left: 1px solid var(--bw-brass-line); padding-left: 4px; }
+.bw-scene-launch { flex: 0 0 auto; padding: 7px 9px; border-radius: 5px; font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.bw-tab-btn:focus-visible, .bw-tag-chip:focus-visible, .bw-scene-scroll .bw-card:focus-visible, .bw-scene-launch:focus-visible { outline: 2px solid var(--bw-brass-hi); outline-offset: -2px; }
+
+
+  /* ── 三重天剖面图（第 2 步落脚之地顶部，与层级大卡双向联动） ── */
+  .bw-map-box {
+    --bg-sky: #131720;
+    --bg-abyss: #080b10;
+    --brass-dim: rgba(200, 162, 94, .28);
+    --brass-line: #b89352;
+    --brass-hi: #eed394;
+    --rock-fill: #1a1f29;
+    --bldg-fill: #202632;
+    --lamp: #f0ad4e;
+    --aether: #4fc3f7;
+    --abyss-glow: #3ad6b8;
+    --text-main: #ebe3d3;
+    --text-muted: #948d80;
+    max-width: none;
+    margin: 0 0 10px;
+    padding: 8px 9px 7px;
+    background: linear-gradient(180deg, #171b24 0%, #0f1218 100%);
+    border: 1px solid var(--brass-dim);
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgba(238, 211, 148, .08), 0 6px 18px rgba(0, 0, 0, .5);
+    color: var(--text-main);
+    font-family: "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    box-sizing: border-box;
+  }
+  .bw-map-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(200, 162, 94, .2);
+  }
+  .bw-map-title { font-size: 12.5px; font-weight: 600; color: var(--brass-hi); letter-spacing: .08em; }
+  .bw-map-alt { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+  .bw-scene { margin: 0; position: relative; }
+  .bw-scene svg { display: block; width: 100%; height: auto; border-radius: 2px; border: 1px solid rgba(200, 162, 94, .18); }
+  .bw-scene .isle { fill: #232a37; stroke: var(--brass-line); stroke-width: .65; stroke-linejoin: round; }
+  .bw-scene .cliff { fill: var(--rock-fill); stroke: #6e5b3b; stroke-width: .7; stroke-linejoin: round; }
+  .bw-scene .bldg { fill: var(--bldg-fill); stroke: #8c7143; stroke-width: .55; stroke-linejoin: round; }
+  .bw-scene .landmark { fill: #293040; stroke: var(--brass-hi); stroke-width: .7; stroke-linejoin: round; }
+  .bw-scene .line-main { fill: none; stroke: var(--brass-line); stroke-width: .65; stroke-linecap: round; }
+  .bw-scene .line-sub { fill: none; stroke: #6f7887; stroke-width: .5; stroke-linecap: round; }
+  .bw-scene .cable { fill: none; stroke: var(--brass-hi); stroke-width: .55; stroke-dasharray: 1.8 1.6; opacity: .7; }
+  .bw-scene .mist-wave { fill: none; stroke: #6aa8b8; stroke-width: .75; stroke-linecap: round; }
+  .bw-scene .ruin { fill: #0d131c; stroke: #2b4c59; stroke-width: .55; opacity: .75; }
+  .bw-scene .lamp-glow { fill: var(--lamp); opacity: .28; }
+  .bw-scene .lamp-core { fill: #ffe6a3; }
+  .bw-scene .abyss-glow { fill: var(--abyss-glow); opacity: .22; }
+  .bw-scene .abyss-core { fill: #9efce9; opacity: .85; }
+  .bw-scene .label-tag { font-size: 7.5px; fill: var(--brass-hi); letter-spacing: .06em; pointer-events: none; }
+  .bw-scene .label-sub { font-size: 6.8px; fill: #8fa3b0; pointer-events: none; }
+  .bw-scene .pin-ring {
+    fill: none; stroke: var(--brass-hi); stroke-width: 1.1;
+    transform-box: fill-box; transform-origin: center;
+    animation: bw-ping 2.4s ease-out infinite;
+  }
+  .bw-scene .pin-glow { fill: var(--lamp); opacity: .32; }
+  .bw-scene .pin-dot { fill: var(--brass-hi); stroke: #101318; stroke-width: 1.1; }
+  .bw-scene .pin-dot.is-abyss { fill: var(--abyss-glow); }
+  @keyframes bw-ping { from { transform: scale(.45); opacity: .9; } to { transform: scale(1.85); opacity: 0; } }
+  .bw-layer-bar { display: none; }
+  .bw-scene .hit-zone { fill: transparent; cursor: pointer; }
+
+</style>
+
+<div class="bw-viewport" data-step="1">
+  <section class="bw-guide" id="bw-guide" aria-labelledby="bw-guide-title">
+    <div class="bw-guide-head">
+      <h2 id="bw-guide-title">30 秒懂这世界</h2>
+      <button type="button" class="bw-guide-toggle" id="bw-guide-toggle" aria-expanded="true" aria-controls="bw-guide-body">收起</button>
+    </div>
+    <div class="bw-guide-body" id="bw-guide-body">
+      <ol class="bw-guide-list">
+        <li><strong>这是哪：</strong>一座悬在云海与毒雾间的三层世界——顶层「白昼穹顶」住权贵，中层「雾都」是煤气灯与码头的市井，底层「渊薮」贴着致命毒雾。</li>
+        <li><strong>什么规矩：</strong>这里没有电、也没有挥魔杖的奇幻魔法，机器全靠蒸汽与发条驱动；人死了就死了，钱、伤和仇，这座城市都会记着。</li>
+        <li><strong>钱怎么算：</strong>1 金轮＝100 铜铆；一个黑面包约 2 铜铆，一枚银齿辅币值 10 铜铆——开局兜里的钱撑不了几天。</li>
+        <li><strong>怎么玩：</strong>像读小说一样对话即可，说什么、做什么由你决定；底部状态栏会自动记下你的处境。</li>
+      </ol>
+      <div class="bw-guide-layer" id="bw-guide-layer">选完落脚大层后，这里会告诉你那一层意味着什么。</div>
+    </div>
+  </section>
+  <header class="bw-head">
+    <div class="bw-head-text"><span class="bw-kicker">雾都户籍与登船总署</span><h1 class="bw-title">白帷云洋 雾都纪元</h1><p class="bw-sub">煤烟漫过黄铜齿轮，汽笛声里写下你的雾都户籍。</p></div>
+    <div class="bw-gauge" aria-hidden="true"><span class="bw-gauge-needle" id="bw-gauge-needle"></span></div>
+  </header>
+  <nav class="bw-steps">
+    <div class="bw-step on" data-step-target="1"><span class="bw-step-dot"></span><span class="bw-step-label">档案登记</span></div>
+    <div class="bw-step" data-step-target="2"><span class="bw-step-dot"></span><span class="bw-step-label">落脚之地</span></div>
+    <div class="bw-step" data-step-target="3"><span class="bw-step-dot"></span><span class="bw-step-label">体格与禀赋</span></div>
+    <div class="bw-step" data-step-target="4"><span class="bw-step-dot"></span><span class="bw-step-label">启幕剧情</span></div>
+  </nav>
+  <main>
+    <section class="bw-pane" data-pane="1">
+      <div class="bw-birth-bar"><div class="bw-birth-meta"><div class="bw-birth-title">从出生开始玩</div><div class="bw-birth-hint">从襁褓起步，属性与启幕交给家世与岁月</div></div><button type="button" class="bw-switch" id="bw-birth-switch" role="switch" aria-checked="false"><span class="bw-switch-knob"></span></button></div>
+      <div class="bw-sec">户籍基本栏</div>
+      <div class="bw-row"><label for="bw-name">姓名</label><input type="text" id="bw-name" placeholder="输入通行姓名" maxlength="24"><button type="button" class="bw-name-btn" id="bw-name-roll">🎲 随机取名</button></div>
+      <div class="bw-name-mode" id="bw-name-mode"><span class="bw-mode-link on" data-mode="full">名+姓（全名）</span> ｜ <span class="bw-mode-link" data-mode="single">仅单名</span></div>
+      <div class="bw-etym" id="bw-etym" hidden></div>
+      <div class="bw-row"><label for="bw-gender">性别</label><select id="bw-gender"><option value="">未定</option><option value="男">男</option><option value="女">女</option></select></div>
+      <div class="bw-row"><label for="bw-age">年龄</label><input type="number" id="bw-age" class="bw-age-input" min="1" max="99" value="22"></div>
+      <div class="bw-lockable" id="bw-role-block">
+        <div class="bw-sec">登记身份</div>
+        <div class="bw-chips" id="bw-role-chips"></div>
+        <div class="bw-row" id="bw-custom-role-row" hidden><label for="bw-custom-role">自拟</label><input type="text" id="bw-custom-role" class="bw-custom-input" placeholder="写下你的营生与头衔"></div>
+        <div class="bw-desc" id="bw-role-desc">选一个身份，雾都会照它待你。</div>
+      </div>
+    </section>
+    <section class="bw-pane" data-pane="2" hidden>
+      <div class="bw-map-box" id="bw-map-root">
+        <div class="bw-map-head">
+          <span class="bw-map-title" id="bw-map-title">中层雾都 — 齿轮与煤气灯都会</span>
+          <span class="bw-map-alt" id="bw-map-alt">海拔 1,210–1,600 米</span>
+        </div>
+        <figure class="bw-scene" id="bw-scene"></figure>
+        <div class="bw-layer-bar" id="bw-layer-bar" hidden>
+          <button type="button" class="bw-layer-btn" data-layer="dome">白昼穹顶</button>
+          <button type="button" class="bw-layer-btn is-active" data-layer="city">中层雾都</button>
+          <button type="button" class="bw-layer-btn" data-layer="abyss">渊薮边缘</button>
+        </div>
+      </div>
+      <div class="bw-sec">选择落脚之地</div>
+      <div class="bw-hint">先定大层——住在哪一层，雾都就拿哪一层的规矩待你。</div>
+      <div class="bw-layer-list" id="bw-layer-list"></div>
+      <div class="bw-row"><label for="bw-custom-loc">具体落脚处</label><input type="text" id="bw-custom-loc" class="bw-custom-input" placeholder="留空则由启幕剧情自动安排，也可自行输入街区／酒馆／工坊名"></div>
+      <div class="bw-hint">例：悬锚码头、煤气灯街市、汽笛与灰雀、雾语斋古董店……</div>
+      <div class="bw-desc" id="bw-loc-desc">住在哪一层，雾都就拿哪一层的规矩待你。</div>
+    </section>
+    <section class="bw-pane" data-pane="3" hidden>
+      <div class="bw-lock-banner">已开启「从出生开始玩」：体格与禀赋锁为幼年基准，随岁月长成。</div>
+      <div class="bw-lockable">
+        <div class="bw-attr-top"><div class="bw-foot-info" id="bw-attr-points-top">剩余点数 <strong data-points>10</strong></div><button type="button" class="bw-reset-btn" id="bw-attr-reset">重置配点</button></div>
+        <div class="bw-attr-grid" id="bw-attr-grid"></div>
+        <div class="bw-desc" id="bw-attr-bonus-desc"></div>
+      </div>
+    </section>
+    <section class="bw-pane" data-pane="4" hidden>
+      <div class="bw-lock-banner">已开启「从出生开始玩」：常规启幕封存，请选降生家世。</div>
+      <div id="bw-family-box" hidden><div class="bw-sec">降生家世</div><div class="bw-chips" id="bw-family-chips"></div></div>
+      <div class="bw-lockable" id="bw-scene-box">
+        <div class="bw-sec">启幕剧目</div>
+        <div class="bw-tab-bar" id="bw-scene-tabs" role="tablist" aria-label="启幕剧目分类"></div>
+        <div class="bw-card-list bw-scene-scroll" id="bw-scene-list" role="tabpanel"></div>
+        <div class="bw-scene-footer" id="bw-scene-footer"></div>
+      </div>
+      <div class="bw-sec">登船档案总览</div>
+      <div class="bw-summary" id="bw-summary"></div>
+    </section>
+  </main>
+  <footer class="bw-foot">
+    <div class="bw-foot-info" id="bw-foot-points" hidden>剩余点数 <strong data-points>10</strong></div>
+    <div class="bw-actions">
+      <button type="button" class="bw-btn bw-prev" id="bw-btn-prev" disabled>上一步</button>
+      <button type="button" class="bw-btn bw-roll" id="bw-btn-roll">随机生成角色</button>
+      <button type="button" class="bw-btn bw-go" id="bw-btn-next">下一步</button>
+    </div>
+  </footer>
+  <div class="bw-status" id="bw-status"></div>
+</div>
+<script>
+(function () {
+  const IDENTITIES = {
+    '空艇驾驶员': { rivet: 220, pos: ['雾都', '悬锚码头区', '「汽笛与灰雀」酒馆'], desc: '持照的云海跑船人，手握舵轮和机油壶，航线就是饭碗', sub: '开蒸汽飞艇的持照飞行员',
+      items: [['飞艇驾照', '盖过钢印的正照，边缘磨毛'], ['油布工装', '洗不净机油味的黄铜扣油布衣'], ['信号灯', '红黄双色的手提信号灯']] },
+    '义体工匠': { rivet: 150, pos: ['雾都', '工坊区', '工坊区后巷出租阁楼'], desc: '工坊里靠扳手吃饭的手艺人，听齿轮咬合声比听心跳还熟', sub: '靠一把扳手吃饭的手艺人',
+      items: [['工具卷', '缺了两件的黄铜工具卷'], ['黄铜样件', '自己车的义指原型件'], ['烫伤药膏', '用掉一半的油膏']] },
+    '点灯人学徒': { rivet: 75, pos: ['雾都', '圣焰灯塔区', '灯塔下学徒寮'], desc: '教廷底层提着火钳和油壶跑腿的学徒，每天守着塔顶那盏净雾灯', sub: '照看驱雾灯塔的教廷学徒',
+      items: [['长杆油壶', '点煤气灯的家伙什'], ['学徒徽章', '锡皮打的守灯派徽记'], ['祈祷书', '翻旧了的袖珍经本']] },
+    '审问官候补': { rivet: 300, pos: ['雾都', '圣焰灯塔区', '审问派哨所'], desc: '白披风下的年轻面孔，教廷执法机器里刚上紧发条的新齿轮', sub: '教廷执法机器里的新齿轮',
+      items: [['候补徽章', '白底银纹，烫手'], ['制式火铳', '未配发弹药的制式货'], ['教典抄本', '审判条例，页脚写满批注']] },
+    '雾都侦探': { rivet: 110, pos: ['雾都', '煤气灯街市', '煤气灯街市二楼事务所'], desc: '煤气灯下翻卷宗、查烂账的私家侦探，委托和欠条一样多', sub: '专查城中怪案的街头侦探',
+      items: [['侦探执照', '边缘盖着吊销警告红章'], ['黄铜放大镜', '柄上缠着旧皮绳'], ['旧案卷', '没结案的那宗']] },
+    '走私贩': { rivet: 180, pos: ['雾都', '悬锚码头区', '码头栈桥'], desc: '云海航线上专走违禁货的老手，报关舱单永远干干净净', sub: '专门偷运违禁货的老手',
+      items: [['假货清单', '两套账的舱单'], ['夜岩碎块', '不敢出手的渊薮货样'], ['黑市暗语册', '手抄的行话对照']] },
+    '没落贵族后裔': { rivet: 450, pos: ['雾都', '煤气灯街市', '街市旅馆房间'], desc: '从白昼穹顶摔下来的落魄体面人，兜里还揣着祖传怀表的当票', sub: '从顶层跌落的破产贵族',
+      items: [['家族怀表', '内盖刻着家徽，当票还夹在背盖里'], ['礼帽', '刷得干干净净的旧礼帽'], ['介绍信', '过期的穹顶社交引荐信']] },
+    '渊薮拾荒者': { rivet: 55, pos: ['雾都', '炉渣巷', '炉渣巷窝棚'], desc: '在深渊边缘扒拉值钱零件的深潜客，哪片雾能进、哪片要命全靠鼻子闻', sub: '在毒雾边捞旧物的亡命徒',
+      items: [['二手雾灯', '罩子有裂纹的渊薮灯'], ['麻绳', '浸过油的三十寻绳'], ['畸变兽骨', '不敢出手的下渊货']] },
+    '人偶师': { rivet: 130, pos: ['雾都', '工坊区', '工坊区窄巷阁楼'], desc: '靠以太调谐匣遥控发条人偶作战的匠师，搭档的体温要靠自己一枚枚拧紧', sub: '操控炼金发条人偶并肩作战的匠师',
+      items: [['以太调谐匣', '掌心大的黄铜匣，内嵌镀银谐振簧片'], ['上弦钥匙', '磨得发亮的黄铜钥匙，齿口只认自己那具人偶'], ['备用发条', '卷在油纸里的三根钟表发条']] }
+  };
+  const ROLE_BONUS = {
+    '空艇驾驶员': { 机敏: 2, 灵视: -1 }, '义体工匠': { 巧艺: 2, 风度: -1 },
+    '点灯人学徒': { 灵视: 2, 体魄: -1 }, '审问官候补': { 体魄: 1, 风度: 1, 机敏: -1 },
+    '雾都侦探': { 博识: 1, 灵视: 1, 体魄: -1 }, '走私贩': { 机敏: 1, 体魄: 1, 博识: -1 },
+    '没落贵族后裔': { 风度: 2, 体魄: -1 }, '渊薮拾荒者': { 灵视: 1, 机敏: 1, 风度: -1 },
+    '人偶师': { 巧艺: 2, 灵视: 1, 体魄: -1 }
+  };
+  const ATTRS = ['体魄', '机敏', '巧艺', '博识', '风度', '灵视'];
+  const LOCATIONS = [
+    { name: '浮岛航港', layer: '白昼穹顶', region: '浮岛航港', group: 'upper', desc: '贵族飞艇与云海商船的私泊位，风里全是香水与冷光' },
+    { name: '提纯塔广场', layer: '白昼穹顶', region: '浮岛航港', group: 'upper', desc: '圣蓝以太在此提纯装瓶，白袍执事往来不绝' },
+    { name: '钟楼观景台', layer: '白昼穹顶', region: '浮岛航港', group: 'upper', desc: '整座云海尽收眼底，谁都能看见，谁都不许久留' },
+    { name: '悬锚码头区', layer: '雾都', region: '悬锚码头区', group: 'mid', desc: '锈水与吊臂的地盘，全城活货都从这里落地' },
+    { name: '煤气灯街市', layer: '雾都', region: '煤气灯街市', group: 'mid', desc: '煤气钟楼底下最热闹的一条街，什么都买得到' },
+    { name: '雾巷黑市', layer: '雾都', region: '雾巷黑市', group: 'mid', desc: '雾最厚的三条巷子，问价先看手，不看脸' },
+    { name: '炉渣巷', layer: '雾都', region: '炉渣巷', group: 'lower', desc: '中层最底的一圈，厂票与黑面包养活半城人' },
+    { name: '下潜场', layer: '雾都', region: '下潜场', group: 'lower', desc: '往渊薮下去的泊台，绳索和名字都挂在这里' },
+    { name: '总坛石阶', layer: '白昼穹顶', region: '总坛石阶', group: 'upper', desc: '教廷最下的一道门，跪着的人和站着的人隔着一阶梯' }
+  ];
+  const FAMILIES = [
+    { id: 'boiler', name: '锅炉工斯托克家', layer: '雾都', pos: ['雾都', '炉渣巷', ''], desc: '炉渣巷煤灰浸墙的窄屋，父亲在七号高压锅炉房倒班，母亲缝补工装贴补家用，屋里常年暖和却满是煤烟味。' },
+    { id: 'scrap', name: '废件拣选工一家', layer: '雾都', pos: ['雾都', '炉渣巷', ''], desc: '靠分拣工坊倾倒的黄铜碎齿与废发条谋生，父母手脚麻利，墙角总堆着擦亮的零件与修好的旧茶壶。' },
+    { id: 'lighthouse', name: '灯塔守夜人一家', layer: '雾都', pos: ['雾都', '圣焰灯塔区', ''], desc: '世代看守净雾灯塔的燃素火盆，住在石塔半腰的值守室里，夜里能听见圣火呼啸与云海风声。' },
+    { id: 'watchmaker', name: '修表匠布伦家', layer: '雾都', pos: ['雾都', '煤气灯街市', ''], desc: '煤气灯街市转角的小铺面，楼下摆满放大镜与黄铜擒纵轮，楼上住人，手艺体面但欠着行会会费。' },
+    { id: 'sailor', name: '货运飞艇水手家', layer: '雾都', pos: ['雾都', '悬锚码头区', ''], desc: '悬锚码头旁的铁皮排屋，父亲常年随商船穿行云海，每次靠港都会带回外港的干果与航海见闻。' },
+    { id: 'sludge', name: '舱底清泥工夫妇', layer: '渊薮边缘', pos: ['雾都', '炉渣巷', ''], desc: '在排污总管与栈桥底部的潮湿棚屋落脚，靠清理含渣冷凝泥换取厂票，邻里抱团取暖，忌惮雾潮。' },
+    { id: 'culvert', name: '地下暗渠修补匠家', layer: '渊薮边缘', pos: ['雾都', '炉渣巷', ''], desc: '熟悉下层所有蒸汽泄压阀与旧铅铜管线，工具箱就是全部家当，常在暗处修补别人不敢碰的漏管。' },
+    { id: 'shipowner', name: '飞艇船主世家', layer: '白昼穹顶', pos: ['白昼穹顶', '浮岛航港', ''], desc: '坐拥两条云海货运航线与浮岛私泊位，温室玻璃滤过洁净阳光，家族账本与商战暗流自幼耳濡目染。' },
+    { id: 'treasurer', name: '提纯塔司库官邸', layer: '白昼穹顶', pos: ['白昼穹顶', '浮岛航港', ''], desc: '掌管圣蓝以太配额与红蜡印章账目的体面门第，礼仪森严，庭院里连发条仆佣都走得悄无声息。' }
+  ];
+  const SCENES_GENERIC = [
+    { title: '码头清晨', hook: '你揣着全部家当站在栈桥口，卖报童在雾里喊今天的头条' },
+    { title: '替你付账的人', hook: '酒馆角落有人替你付了一杯热麦酒，还留了个没署名的口信' },
+    { title: '雾里失窃', hook: '你撞见一桩刚发生的偷窃，被偷的人正朝你走过来' },
+    { title: '末班飞艇', hook: '你要赶的那班飞艇提前拔了缆，票钱还不退' }
+  ];
+  const SCENES_ROLE = [
+    { role: '空艇驾驶员', title: '最后一趟私活', hook: '油布工装上那股洗不净的机油味还没散，你把钢印磨毛的飞艇驾照塞回胸袋。吊销令明午生效，今夜是最后一次碰舵轮。你拧亮手提信号灯的黄光核对提单，灯晕扫过提单底端那枚火漆落款。那上面的姓氏，只该留在白昼穹顶三年前的讣告上。舷外浓雾泛起一股微甜，登艇梯传来不紧不慢的皮靴声。' },
+    { role: '义体工匠', title: '深夜三下敲门', hook: '后巷的湿雾刚漫过门槛，松木后门便响起三声短促的叩击，停了一拍，又急敲两下。你搁下黄铜游标卡尺，顺手扯过油布盖住案头那枚违禁的私改擒纵轮。门闩刚退开一线，带着煤灰味的冷风便卷着个披粗呢斗篷的女人挤了进来。她把怀里那只磨掉了行会钢印的黄铜义手搂得很紧，指节咬合缝正不断渗出冰冷的幽蓝冷凝液，在地板上滴出微弱的荧光。「炉渣巷口刚转进来两具白披风，」她嘴唇发青，嗓音压得极低，目光钉在你脸上，「阁下，这单私活你接不接？」' },
+    { role: '点灯人学徒', title: '灯暗了半刻', hook: '城中央那口大钟的主摆又拖慢半拍，头顶净雾灯的火舌跟着矮下去半截，雾墙立刻压近栏杆。你攥着铜钥匙和长杆油壶，回头只看见墙钉上空荡荡的师父挂钩。' },
+    { role: '审问官候补', title: '第一份名单', hook: '白底银纹的候补徽章别在领口，隔着衬衣也嫌烫手。未配弹药的制式火铳压着页脚写满批注的教典抄本，旁边是执事刚递来的第一份清剿名单，油墨还未干透。窗外哨所的煤气灯在雾里晕成一团昏黄，名单头一行写着你曾递过面包的邻家少年。' },
+    { role: '雾都侦探', title: '没人愿接的委托', hook: '20 枚铜铆在桌上码成一排，恰好压住你执照边缘那道吊销红章。来客只留下城中央那座巨型钟楼底下的三号货梯的夜班名册，这月丢的第七个工人便在其中。你翻开名册，七个名字里有两个是熟人，三个再也查不到户籍。' },
+    { role: '走私贩', title: '齿轮徽记', hook: '货棚里满是潮冷的煤烟味，你把两套对不上数的舱单分装进左右口袋，掀开油布验最后一箱货。榆木箱封铅完好，提单写着发往渊薮方向的垂笼栈道，可凑近了闻，箱缝里渗出的却不是煤油，是一股更冷、更甜的以太气息。' },
+    { role: '没落贵族后裔', title: '当票明天到期', hook: '当票夹在过期的白昼穹顶引荐信里，明晚落日便成死当。赎回那块内盖刻着家徽的怀表还差三枚金轮，你翻遍浆洗发白的礼服，只摸出四枚铜铆。楼下酒馆正有人打听谁愿替财阀少爷顶一桩丑事。' },
+    { role: '人偶师', title: '她的发条停了', hook: '阁楼里只剩半盏煤气灯还亮着，工作台上那具拼了三个月的人偶颈后钥匙孔还空着。她出厂时没配钥匙，师父只留下一句「她自己会挑主人」。你把以太调谐匣贴近她的心口，簧片嗡的一声轻颤，像谁在里面翻了个身。' },
+    { role: '渊薮拾荒者', title: '不该捞的东西', hook: '浸油麻绳把你吊回渊薮栈道时，二手雾灯的灯芯已快烧干。你怀里破毡布裹得严严实实，藏着件从长满幽蓝结晶的骸骨肋下抠出的物件，铁柱上贴满告示，赏金一行比一行高。' },
+  ];
+  const SCENES_LOC = [
+    { layer: '白昼穹顶', title: '航港封锁', hook: '航港临时封锁，所有飞艇原地待检，有人不想让你下船' },
+    { layer: '白昼穹顶', title: '广场堵满了人', hook: '配额削减的抗议堵满广场，白袍执事开始记脸' },
+    { layer: '白昼穹顶', title: '钟停了', hook: '钟楼停了，全城的时间跟着慢半拍，没人承认动过齿轮' },
+    { layer: '雾都', title: '钢缆断了', hook: '吊臂钢缆断了一根，砸下来的货箱里不是货' },
+    { layer: '雾都', title: '熄了一整排', hook: '巡夜的煤气灯灭了一整排，熄灭的只有单数门牌' },
+    { layer: '雾都', title: '提前开市', hook: '黑市今晚提前开市，摊子上多了一整排没人认得的旧货' },
+    { layer: '雾都', title: '厂票迟发', hook: '本月的厂票迟发了三天，巷子里的火气比锅炉还旺' },
+    { layer: '白昼穹顶', title: '跪着的人', hook: '总坛石阶下多了一个跪着不起来的人，教廷的人围着不说话' },
+    { layer: '渊薮边缘', title: '三倍出价', hook: '下渊队临时缺人，出价是平时的三倍，没人问为什么' },
+    { layer: '渊薮边缘', title: '垂笼夜降', hook: '垂笼栈道今晚要下一批笼子，名单上多了一个不该出现的名字' },
+    { layer: '渊薮边缘', title: '锈水涨潮', hook: '锈水管道的冷凝水倒灌，棚屋里浮起一件不属于你的旧物' }
+  ];
+  const goBtn = document.getElementById('bw-btn-next');
+const statusEl = document.getElementById('bw-status');
+const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: '', loc: '', locLayer: '', locArea: '', customLoc: '', era: '承平暗涌', birthMode: false, points: 10, alloc: {}, attrsTotal: null, sceneId: '', sceneTitle: '', customScene: '', family: '', attrsManual: {}, sceneTab: 'reco' };
+  ATTRS.forEach(a => { state.attrsManual[a] = 0; });
+
+  function $(s) { return document.querySelector(s); }
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  const NAME_POOL = {
+    m: [['莱昂','雄狮','Leon'],['弗林特','燧石','Flint'],['科尔乌斯','渡鸦','Corvus'],['奥森','幼熊','Orson'],['贾斯珀','碧玉','Jasper'],['科尔','煤块','Cole'],['费里斯','钢铁','Ferris'],['斯特林','纯银','Sterling'],['卡勒姆','白鸽','Callum'],['沃夫','狼','Wolf'],['霍克','鹰','Hawk'],['斯塔格','牡鹿','Stag'],['法尔肯','隼','Falcon'],['希思','石楠','Heath'],['里德','芦苇','Reed'],['福特','浅滩','Ford'],['斯蒂尔','钢','Steel'],['斯帕克','火花','Spark'],['安维尔','铁砧','Anvil'],['布拉斯','黄铜','Brass'],['里维特','铆钉','Rivet'],['安克尔','船锚','Anchor'],['斯托姆','风暴','Storm'],['桑德','雷鸣','Thunder'],['派恩','松木','Pine'],['索恩','荆棘','Thorn'],['默丘里','水银','Mercury'],['斯雷特','石板','Slate'],['津克','锌锭','Zinc']],
+    f: [['薇奥莱特','紫罗兰','Violet'],['艾莉丝','鸢尾','Iris'],['安珀','琥珀','Amber'],['塞莱斯特','苍穹','Celeste'],['黑兹尔','榛木','Hazel'],['艾薇','常春藤','Ivy'],['奥萝拉','极光','Aurora'],['伦恩','鹪鹩','Wren'],['欧泊','蛋白石','Opal'],['露比','红宝石','Ruby'],['珀尔','珍珠','Pearl'],['科拉尔','珊瑚','Coral'],['阿加特','玛瑙','Agate'],['加内特','石榴石','Garnet'],['露娜','新月','Luna'],['黛西','雏菊','Daisy'],['瓦因','藤蔓','Vine'],['拉文德','薰衣草','Lavender'],['奥利芙','橄榄','Olive'],['梅普尔','枫叶','Maple'],['薇洛','垂柳','Willow'],['斯旺','天鹅','Swan'],['达芙','白鸽','Dove'],['道恩','晨曦','Dawn'],['斯诺','初雪','Snow'],['黑尔','冰雹','Hail']],
+    n: [['瑞文','乌鸦','Raven'],['维斯帕','暮星','Vesper'],['阿什','灰烬','Ash'],['布莱尔','荆棘','Briar'],['辛德','余烬','Cinder'],['泽菲尔','西风','Zephyr'],['盖尔','狂风','Gale'],['拉克','云雀','Lark'],['塞奇','鼠尾草','Sage'],['格雷','铅灰','Grey'],['米斯特','雾霭','Mist'],['泰德','潮汐','Tide'],['里夫','礁石','Reef'],['肖尔','堤岸','Shore'],['皮克','峰顶','Peak'],['维尔','谷地','Vale'],['布莱兹','烈焰','Blaze'],['查尔','焦炭','Char'],['弗莱姆','火舌','Flame'],['阿克','虹弧','Arc'],['温德','阵风','Wind'],['谢德','阴影','Shade'],['斯塔','孤星','Star'],['斯通','顽石','Stone'],['达斯特','尘埃','Dust']],
+    s: [['韦恩','风向标','Vane'],['阿什伍德','灰烬林木','Ashwood'],['布莱克索恩','黑荆棘','Blackthorne'],['艾恩伍德','铁木','Ironwood'],['瑞文克罗夫特','鸦栖庄园','Ravencroft'],['弗罗斯特','寒霜','Frost'],['贝尔','钟铃','Bell'],['格拉斯','琉璃','Glass'],['莫斯','苔藓','Moss'],['洛克哈特','坚锁之心','Lockhart'],['库珀','铜桶匠','Cooper'],['艾森','寒铁','Eisen'],['格里姆肖','灰烟','Grimshaw'],['温特伯恩','冬泉','Winterbourne'],['霍桑','山楂','Hawthorne'],['温特斯','隆冬','Winters'],['斯特姆','风暴','Storm'],['阿什格罗夫','灰烬树丛','Ashgrove'],['科尔德韦','冷泉','Coldwell'],['伯奇','桦木','Birch'],['洛克伍德','锁木','Lockwood'],['格里姆','凛冽','Grim'],['阿姆斯特朗','钢臂','Armstrong'],['科格斯沃思','齿轮宅','Cogsworth'],['费尔恩赛德','蕨坡','Fearnside'],['惠特洛克','白锁','Whitlock'],['马洛里','不祥','Mallory'],['布莱克本','黑溪','Blackburn'],['班克罗夫特','豆田','Bancroft'],['温斯洛','胜利之丘','Winslow']]
+  };
+  let nameMode = 'full';
+  function showEtym(txt) {
+    const el2 = document.getElementById('bw-etym');
+    if (!el2) return;
+    el2.textContent = txt;
+    el2.hidden = false;
+  }
+  function hideEtym() {
+    const el2 = document.getElementById('bw-etym');
+    if (el2) el2.hidden = true;
+  }
+  function rollName(gender) {
+    let givens;
+    if (gender === '男') givens = NAME_POOL.m.concat(NAME_POOL.n);
+    else if (gender === '女') givens = NAME_POOL.f.concat(NAME_POOL.n);
+    else givens = NAME_POOL.m.concat(NAME_POOL.f, NAME_POOL.n);
+    const given = givens[Math.floor(Math.random() * givens.length)];
+    if (nameMode === 'single') {
+      return { text: given[0], etym: '词源：' + given[1] + '（' + given[2] + '）' };
+    }
+    const sur = NAME_POOL.s[Math.floor(Math.random() * NAME_POOL.s.length)];
+    return { text: given[0] + '·' + sur[0], etym: '词源：' + given[1] + '（' + given[2] + '） + ' + sur[1] + '（' + sur[2] + '）' };
+  }
+
+  function attrTier(v) {
+    if (v <= 3) return '孱弱外行';
+    if (v <= 6) return '雾都常人';
+    if (v <= 9) return '专精行家';
+    if (v === 10) return '凡人极壁';
+    if (v <= 14) return '超凡破限';
+    return '非人传奇';
+  }
+
+  function getFamily(v) { return FAMILIES.filter(function (f) { return f.id === v || f.name === v; })[0] || null; }
+
+  function updateGuideLayer() {
+    const box = document.getElementById('bw-guide-layer');
+    if (!box) return;
+    const MAP = {
+      '白昼穹顶': '你选的起点是顶层：阳光、香槟与大教廷——体面之下，全是刀。',
+      '雾都': '你选的起点是中层：煤气灯、码头与市井烟火——机会最多，扒手也多。',
+      '渊薮边缘': '你选的起点是底层：毒雾、废铁与亡命徒——穷得叮当响，但没人盘问来路。'
+    };
+    box.textContent = MAP[state.locLayer] || '选完落脚大层后，这里会告诉你那一层意味着什么。';
+  }
+
+  function initGuideCard() {
+    const card = document.getElementById('bw-guide');
+    const btn = document.getElementById('bw-guide-toggle');
+    if (!card || !btn) return;
+    let folded = false;
+    try { folded = localStorage.getItem('bw_guide_folded') === '1'; } catch (e) {}
+    function applyFold() {
+      card.classList.toggle('folded', folded);
+      btn.textContent = folded ? '展开' : '收起';
+      btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    }
+    applyFold();
+    btn.addEventListener('click', function () {
+      folded = !folded;
+      try { localStorage.setItem('bw_guide_folded', folded ? '1' : '0'); } catch (e) {}
+      applyFold();
+    });
+  }
+
+  function renderRoles() {
+    const box = $('#bw-role-chips');
+    box.innerHTML = '';
+    Object.keys(IDENTITIES).forEach(function (k) {
+      const b = el('button', 'bw-chip'); if (k === state.identity) b.classList.add('on');
+      b.type = 'button';
+      b.appendChild(el('span', 'bw-chip-name', k));
+      if (IDENTITIES[k].sub) b.appendChild(el('span', 'bw-chip-sub', IDENTITIES[k].sub));
+      b.addEventListener('click', function () {
+        box.querySelectorAll('.bw-chip').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        state.identity = k;
+        state.customRole = '';
+        $('#bw-custom-role').value = ''; document.getElementById('bw-custom-role-row').hidden = true; const capNow = 10; let usedM = ATTRS.reduce(function (s, kk) { return s + (state.attrsManual[kk] || 0); }, 0); while (usedM > capNow) { const maxK = ATTRS.reduce(function (m, kk) { return (state.attrsManual[kk] || 0) > (state.attrsManual[m] || 0) ? kk : m; }, ATTRS[0]); if ((state.attrsManual[maxK] || 0) <= 0) break; state.attrsManual[maxK] -= 1; usedM -= 1; } renderAttrs(); updatePoints();
+        const conf = IDENTITIES[k];
+        const bon = ROLE_BONUS[k] ? Object.keys(ROLE_BONUS[k]).map(function (kk) { return kk + (ROLE_BONUS[k][kk] > 0 ? '+' : '') + ROLE_BONUS[k][kk]; }).join(' ') : '';
+        $('#bw-role-desc').textContent = conf.desc + (bon ? '（' + bon + '）' : '') + '（初始 ' + conf.rivet + ' 铜铆）';
+        renderAttrs();
+        renderScenes();
+        renderSummary();
+      });
+      box.appendChild(b);
+    });
+    function addChip(k, d, s) {
+      const cb = el('button', 'bw-chip');
+      cb.type = 'button';
+      cb.appendChild(el('span', 'bw-chip-name', k));
+      if (s) cb.appendChild(el('span', 'bw-chip-sub', s));
+    cb.addEventListener('click', function () {
+      box.querySelectorAll('.bw-chip').forEach(function (x) { x.classList.remove('on'); });
+      cb.classList.add('on');
+      state.identity = ''; state.customRole = ($('#bw-custom-role').value || '').trim();
+      document.getElementById('bw-custom-role-row').hidden = false;
+      document.getElementById('bw-role-desc').textContent = d;
+      renderAttrs();
+      renderScenes();
+      renderSummary();
+    });
+    document.getElementById('bw-custom-role').addEventListener('input', function () {
+      state.customRole = this.value.trim(); renderSummary();
+    });
+    box.appendChild(cb);
+    }
+    addChip('自拟身份', '自拟身份：按你写下的营生与头衔编排开局。', '自己决定出身与行当');
+  }
+
+  const LAYERS = [
+    { id: '白昼穹顶', tag: '顶层', name: '白昼穹顶', varLayer: '白昼穹顶', desc: '烈日与无垠云海之上。浮岛航港、玻璃温室与大教廷总坛俱在，权贵与圣火的领地。', meta: ['光线：终年明亮', '阶层：权贵与教廷', '危险：体面之下的刀'] },
+    { id: '雾都', tag: '中层', name: '中层雾都', varLayer: '雾都', desc: '巨岩与钢铁支架叠建的潮湿核心都会。煤气灯、悬锚码头、工坊与黑市交错的齿轮迷宫。', meta: ['光线：煤气灯与雾', '阶层：工匠与商贩', '危险：巷口与暗渠'] },
+    { id: '渊薮边缘', tag: '底层', name: '渊薮边缘', varLayer: '雾都', desc: '贴近底层毒雾深渊的垂笼区与锈水管道带。灯塔微弱，法外之徒与打捞死士的栖身处。', meta: ['光线：灯塔残光', '阶层：法外与死士', '危险：雾与蚀痕'] }
+  ];
+
+  /* 三重天剖面图联动：英文图键与中文层卡的互查表 + 双向同步 */
+  const MAP_KEY = { '白昼穹顶': 'dome', '雾都': 'city', '渊薮边缘': 'abyss' };
+  const MAP_NAME = { dome: '白昼穹顶', city: '雾都', abyss: '渊薮边缘' };
+  function syncMapLayer(layerId) {
+    const k = MAP_KEY[layerId];
+    if (k && window.BWOpeningMap) {
+      try { window.BWOpeningMap.setLayer(k); } catch (e) {}
+    }
+  }
+  document.addEventListener('bw-layer-change', function (ev) {
+    const name = MAP_NAME[ev.detail && ev.detail.layer];
+    if (!name || state.locLayer === name) return;
+    const def = LAYERS.filter(function (L) { return L.id === name; })[0];
+    if (!def) return;
+    state.locLayer = name;
+    updateGuideLayer();
+    const desc = $('#bw-loc-desc');
+    if (desc) desc.textContent = def.name + '：' + def.desc;
+    renderLocations();
+    renderScenes();
+    renderSummary();
+  });
+
+  function renderLocations() {
+    const box = $('#bw-layer-list');
+    if (!box) return;
+    box.innerHTML = '';
+    LAYERS.forEach(function (L) {
+      const card = el('div', 'bw-layer-card');
+      if (state.locLayer === L.id) card.classList.add('on');
+      const head = el('div', 'bw-layer-head');
+      head.appendChild(el('span', 'bw-layer-name', L.name));
+      head.appendChild(el('span', 'bw-layer-tag', L.tag));
+      card.appendChild(head);
+      card.appendChild(el('p', 'bw-layer-desc', L.desc));
+      const meta = el('div', 'bw-layer-meta');
+      L.meta.forEach(function (t) { meta.appendChild(el('span', '', t)); });
+      card.appendChild(meta);
+      card.addEventListener('click', function () {
+        state.locLayer = L.id;
+        syncMapLayer(L.id);
+        updateGuideLayer();
+        $('#bw-loc-desc').textContent = L.name + '：' + L.desc;
+        renderLocations();
+        renderScenes();
+        renderSummary();
+      });
+      box.appendChild(card);
+    });
+  }
+
+  function tryAttr(k, d) {
+    const bonus = (state.identity && ROLE_BONUS[state.identity]) ? (ROLE_BONUS[state.identity][k] || 0) : 0;
+    const manual = state.attrsManual[k] || 0;
+    const next = manual + d;
+    if (next < -2 || next > 5) return;
+    const newTotal = 4 + next + bonus;
+    if (newTotal < 2 || newTotal > 10) return;
+    const used = ATTRS.reduce((a, kk) => a + (state.attrsManual[kk] || 0), 0) - (state.attrsManual[k] || 0) + next;
+    const cap = state.customRole ? 11 : 10;
+    if (used > cap) return;
+    state.attrsManual[k] = next;
+    renderAttrs();
+    updatePoints();
+  }
+
+  function renderAttrs() {
+    const grid = $('#bw-attr-grid');
+    const bonus = ROLE_BONUS[state.identity] || {};
+    grid.innerHTML = '';
+    ATTRS.forEach(function (a) {
+      const base = 4 + state.attrsManual[a] + (bonus[a] || 0);
+      const card = el('div', 'bw-attr-card');
+      const head = el('div', 'bw-attr-head');
+      head.appendChild(el('span', 'bw-attr-name', a));
+      const val = el('span', 'bw-attr-val', String(base));
+      if (base >= 11) val.classList.add('is-aether');
+      head.appendChild(val);
+      card.appendChild(head);
+      const bar = el('div', 'bw-attr-bar');
+      const fill = el('span', 'bw-attr-fill');
+      fill.style.width = Math.max(4, Math.min(100, base * 5)) + '%';
+      bar.appendChild(fill);
+      card.appendChild(bar);
+      const bottom = el('div', 'bw-attr-bottom');
+      bottom.appendChild(el('span', 'bw-attr-tier', attrTier(base)));
+      const ctrl = el('div', 'bw-attr-ctrl');
+      const minus = el('button', 'bw-attr-minus', '−');
+      minus.type = 'button';
+      minus.disabled = (state.attrsManual[a] || 0) <= -2;
+      const plus = el('button', 'bw-attr-plus', '+');
+      plus.type = 'button';
+      plus.disabled = ((state.attrsManual[a] || 0) >= 5) || (base >= 10);
+      minus.addEventListener('click', function () { tryAttr(a, -1); });
+      plus.addEventListener('click', function () { tryAttr(a, 1); });
+      ctrl.appendChild(minus);
+      ctrl.appendChild(plus);
+      bottom.appendChild(ctrl);
+      card.appendChild(bottom);
+      grid.appendChild(card);
+    });
+    grid.querySelectorAll('.bw-attr-minus').forEach(b => b.addEventListener('click', () => tryAttr(b.dataset.attr, -1)));
+    grid.querySelectorAll('.bw-attr-plus').forEach(b => b.addEventListener('click', () => tryAttr(b.dataset.attr, 1)));
+    const bonusText = Object.keys(bonus).map(function (k) {
+      return k + (bonus[k] > 0 ? ' +' : ' ') + bonus[k];
+    }).join('，');
+    $('#bw-attr-bonus-desc').textContent = bonusText
+      ? state.identity + ' 出身加成：' + bonusText + '；底分各 4，自由点数 ' + (state.customRole ? 11 : 10)
+      : '底分各 4，自由点数 ' + (state.customRole ? 11 : 10) + '；选身份后可看加成';
+    updatePoints();
+  }
+
+  function renderSceneTabs() {
+    const box = $('#bw-scene-tabs');
+    const roleCount = SCENES_ROLE.filter(function (s) { return s.role === state.identity; }).length;
+    const locCount = SCENES_LOC.filter(function (s) { return s.layer === state.locLayer; }).length;
+    const tabs = [
+      ['reco', '推荐 · 全部', roleCount + locCount + SCENES_GENERIC.length],
+      ['generic', '通用剧目', SCENES_GENERIC.length],
+      ['role', '身份专属', roleCount],
+      ['loc', '地界专属', locCount],
+      ['custom', '自定义执笔', null]
+    ];
+    const scrollLeft = box.scrollLeft;
+    box.innerHTML = '';
+    tabs.forEach(function (tab) {
+      const button = el('button', 'bw-tab-btn', tab[1]);
+      button.type = 'button';
+      button.id = 'bw-scene-tab-' + tab[0];
+      button.dataset.tab = tab[0];
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-controls', 'bw-scene-list');
+      button.setAttribute('aria-selected', String(state.sceneTab === tab[0]));
+      button.classList.toggle('on', state.sceneTab === tab[0]);
+      if (tab[2] !== null) button.appendChild(el('span', 'bw-tab-count', String(tab[2])));
+      button.addEventListener('click', function () {
+        state.sceneTab = tab[0];
+        renderScenes();
+        $('#bw-scene-list').scrollTop = 0;
+        document.getElementById(button.id).focus({ preventScroll: true });
+      });
+      box.appendChild(button);
+    });
+    box.scrollLeft = scrollLeft;
+    $('#bw-scene-list').setAttribute('aria-labelledby', 'bw-scene-tab-' + state.sceneTab);
+  }
+
+  function renderScenes() {
+    renderSceneTabs();
+    const box = $('#bw-scene-list');
+    box.innerHTML = '';
+    function markSelected(c) {
+      c.classList.add('on');
+      c.setAttribute('aria-pressed', 'true');
+      if (!c.querySelector('.bw-card-pinned')) c.appendChild(el('span', 'bw-card-pinned', '已选定'));
+    }
+    function card(s, type, sceneId) {
+      const c = el('div', 'bw-card');
+      c.dataset.sceneId = sceneId;
+      c.tabIndex = 0;
+      c.setAttribute('role', 'button');
+      c.setAttribute('aria-pressed', 'false');
+      const head = el('div', 'bw-card-head');
+      head.appendChild(el('span', 'bw-card-title', s.title));
+      const badgeText = { generic: '⚙ 通用', role: '身份', loc: '地界' };
+      head.appendChild(el('span', 'bw-scene-badge-' + type, badgeText[type]));
+      c.appendChild(head);
+      c.appendChild(el('p', 'bw-card-hook', s.hook));
+      if (state.sceneId === sceneId) markSelected(c);
+      c.addEventListener('click', function () {
+        state.sceneId = sceneId;
+        state.sceneTitle = s.title;
+        renderScenes();
+        box.querySelector('[data-scene-id="' + sceneId + '"]').focus({ preventScroll: true });
+      });
+      c.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
+      });
+      box.appendChild(c);
+    }
+    if (state.sceneTab === 'custom') {
+      const panel = el('div', 'bw-card bw-tab-custom-panel');
+      panel.appendChild(el('div', 'bw-card-title', '自定义开局'));
+      const ta = el('textarea', 'bw-custom-scene');
+      ta.rows = 4;
+      ta.setAttribute('aria-label', '自定义开局');
+      ta.placeholder = '写下开场情境、随身旧物与迎面撞上的第一桩麻烦';
+      ta.value = state.customScene || '';
+      function selectCustom() {
+        state.sceneId = 'custom';
+        state.sceneTitle = '自定义开局';
+        markSelected(panel);
+        renderSummary();
+      }
+      ta.addEventListener('input', function () { state.customScene = this.value; selectCustom(); });
+      ta.addEventListener('click', function (e) { e.stopPropagation(); selectCustom(); });
+      panel.addEventListener('click', selectCustom);
+      panel.appendChild(ta);
+      const tags = el('div', 'bw-tab-tag-row');
+      ['煤气灯在雾里晕成一团黄', '大钟的走时又慢了半拍', '口袋里只剩两枚铜铆', '头顶钢缆吱呀作响'].forEach(function (text) {
+        const tag = el('button', 'bw-tag-chip', text);
+        tag.type = 'button';
+        tag.addEventListener('click', function (e) {
+          e.stopPropagation();
+          ta.value += text + '，';
+          state.customScene = ta.value;
+          selectCustom();
+        });
+        tags.appendChild(tag);
+      });
+      panel.appendChild(tags);
+      if (state.sceneId === 'custom') markSelected(panel);
+      box.appendChild(panel);
+    } else {
+      if (state.sceneTab === 'reco' || state.sceneTab === 'role') {
+        SCENES_ROLE.forEach(function (s, i) {
+          if (s.role === state.identity) card(s, 'role', s.id || ('r' + i));
+        });
+      }
+      if (state.sceneTab === 'reco' || state.sceneTab === 'loc') {
+        SCENES_LOC.forEach(function (s, i) {
+          if (s.layer === state.locLayer) card(s, 'loc', s.id || ('l' + i));
+        });
+      }
+      if (state.sceneTab === 'reco' || state.sceneTab === 'generic') {
+        SCENES_GENERIC.forEach(function (s, i) { card(s, 'generic', s.id || ('g' + i)); });
+      }
+      if (!box.children.length) {
+        const hint = state.sceneTab === 'role'
+          ? '自拟身份没有专属剧目——去【通用剧目】或【自定义执笔】开工吧'
+          : '先在第 2 步选定落脚层，再来挑选地界专属剧目。';
+        box.appendChild(el('p', 'bw-scene-empty', hint));
+      }
+    }
+    renderSummary();
+  }
+
+  function renderSceneFooter() {
+    const box = $('#bw-scene-footer');
+    box.innerHTML = '';
+    const summary = el('div', 'bw-scene-summary');
+    const rows = [
+      ['姓名', ($('#bw-name') && $('#bw-name').value.trim()) || '未名者'],
+      ['身份', state.identity || state.customRole || '未选'],
+      ['落脚层', state.locLayer || '未选'],
+      ['已选剧目', state.sceneTitle || '未选']
+    ];
+    rows.forEach(function (row) {
+      const item = el('span', 'bw-scene-summary-item', row[0] + '=' + row[1]);
+      item.title = item.textContent;
+      summary.appendChild(item);
+    });
+    box.appendChild(summary);
+    const launch = el('button', 'bw-scene-launch bw-go', '拉响汽笛');
+    launch.id = 'bw-scene-launch';
+    launch.type = 'button';
+    launch.addEventListener('click', function () { goBtn.click(); });
+    box.appendChild(launch);
+  }
+
+  function renderFamilies() {
+    const box = $('#bw-family-chips');
+    box.innerHTML = '';
+    FAMILIES.forEach(function (f) {
+      const b = el('button', 'bw-chip', f.name); if (f.name === state.family || f.id === state.family) b.classList.add('on');
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        box.querySelectorAll('.bw-chip').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        state.family = f.name;
+        renderSummary();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderSummary() {
+    const box = $('#bw-summary');
+    if (!box) return;
+    box.innerHTML = '';
+    const conf = IDENTITIES[state.identity];
+    const layerDef = LAYERS.filter(function (L) { return L.id === state.locLayer; })[0];
+    const rows = [
+      ['姓名', ($('#bw-name') && $('#bw-name').value.trim()) || '未名者'],
+      ['性别', ($('#bw-gender') && $('#bw-gender').value) || '男'],
+      ['年龄', String(state.ageNum)],
+      ['身份', state.customRole || state.identity || '未登记'],
+      ['落脚之地', state.customLoc || (layerDef ? layerDef.name : '未选择')],
+      ['出身层', (state.birthMode && getFamily(state.family)) ? getFamily(state.family).layer : (layerDef ? layerDef.id : '未选择')],
+      ['初始铜铆', conf ? String(conf.rivet) : '未定'],
+      ['时代背景', state.era],
+      ['启幕模式', state.birthMode ? '出生线' : '常规开局'],
+      ['属性', ATTRS.map(function(k){ return k + (state.attrsTotal ? (state.attrsTotal[k] || 4) : 4); }).join(' ')]
+    ];
+    rows.forEach(function (r) {
+      const row = el('div', 'bw-summary-row');
+      row.appendChild(el('span', 'bw-summary-key', r[0]));
+      row.appendChild(el('span', 'bw-summary-val', r[1]));
+      box.appendChild(row);
+    });
+    if (state.birthMode) {
+      const famRow = el('div', 'bw-summary-row');
+      famRow.appendChild(el('span', 'bw-summary-key', '降生家世'));
+      famRow.appendChild(el('span', 'bw-summary-val', state.family || '未选'));
+      box.appendChild(famRow);
+      const ageRow = el('div', 'bw-summary-row');
+      ageRow.appendChild(el('span', 'bw-summary-key', '初始岁数'));
+      ageRow.appendChild(el('span', 'bw-summary-val', state.ageNum + ' 岁'));
+      box.appendChild(ageRow);
+    }
+    renderSceneFooter();
+  }
+
+  function updatePoints() {
+    const used = ATTRS.reduce(function (s, a) { return s + (state.attrsManual[a] || 0); }, 0);
+    const cap = state.customRole ? 11 : 10;
+    state.points = cap - used;
+    if (!state.attrsTotal) state.attrsTotal = {};
+    ATTRS.forEach(function (a) {
+      const bonus = (state.identity && ROLE_BONUS[state.identity]) ? (ROLE_BONUS[state.identity][a] || 0) : 0;
+      state.attrsTotal[a] = 4 + (state.attrsManual[a] || 0) + bonus;
+    });
+    document.querySelectorAll('[data-points]').forEach(function (n) { n.textContent = String(state.points); });
+    const foot = $('#bw-foot-points');
+    if (foot) foot.hidden = state.step !== 3;
+    const top = $('#bw-attr-points-top');
+    if (top) top.hidden = state.step !== 3;
+  }
+
+  function goStep(n) {
+    const step = Math.max(1, Math.min(4, n));
+    state.step = step;
+    const vp = document.querySelector('.bw-viewport');
+    if (vp) vp.dataset.step = String(step);
+    document.querySelectorAll('.bw-step').forEach(function (s) {
+      const t = Number(s.dataset.stepTarget);
+      s.classList.toggle('on', t === step);
+      s.classList.toggle('done', t < step);
+    });
+    document.querySelectorAll('.bw-pane').forEach(function (p) {
+      p.hidden = Number(p.dataset.pane) !== step;
+    });
+    const prev = $('#bw-btn-prev');
+    const next = $('#bw-btn-next');
+    if (prev) prev.disabled = step === 1;
+    if (next) next.textContent = step === 4 ? '拉响汽笛' : '下一步';
+    const needle = $('#bw-gauge-needle');
+    if (needle) needle.style.transform = 'rotate(' + (-60 + (step - 1) * 30) + 'deg)';
+    if (step === 3) renderAttrs();
+    if (step === 4) { renderFamilies(); renderScenes(); renderSummary(); }
+    updatePoints();
+    const showPts = (n === 3);
+    document.getElementById('bw-attr-points-top').hidden = !showPts;
+    document.getElementById('bw-foot-points').hidden = !showPts;
+    if (n === 4) { renderScenes(); renderSummary(); }
+  }
+
+  document.querySelectorAll('.bw-step').forEach(function (st) {
+    st.addEventListener('click', function () {
+      const t = parseInt(st.getAttribute('data-step-target'), 10);
+      if (t <= state.step + 1) goStep(t);
+    });
+  });
+
+  $('#bw-btn-prev').addEventListener('click', function () { goStep(state.step - 1); });
+  let openingPending = false;
+  $('#bw-btn-next').addEventListener('click', function () {
+    if (openingPending) return;
+    if (state.step < 4) { goStep(state.step + 1); return; }
+    function findRoot() {
+      let w = window;
+      try {
+        while (w.parent && w.parent !== w) {
+          const d = w.parent.document;
+          if (d && d.getElementById('send_textarea')) { w = w.parent; break; }
+          w = w.parent;
+        }
+      } catch (e) { }
+      const d = w.document;
+      return { ta: d.getElementById('send_textarea'), sendBtn: d.getElementById('send_but') };
+    }
+    async function waitForMvu() {
+      const probes = [
+        () => typeof Mvu === 'undefined' ? null : Mvu,
+        () => {
+          const parent = window.parent;
+          return parent && parent !== window && parent.document ? parent.Mvu : null;
+        }
+      ];
+      const deadline = performance.now() + 30000;
+      do {
+        for (const probe of probes) {
+          try {
+            const mvu = probe();
+            if (mvu && typeof mvu.getMvuData === 'function' && typeof mvu.replaceMvuData === 'function') return mvu;
+          } catch (e) { /* 两个窗口分别探测，单个不可访问不影响另一个。 */ }
+        }
+        const remaining = deadline - performance.now();
+        if (remaining <= 0) break;
+        await new Promise(resolve => setTimeout(resolve, Math.min(500, remaining)));
+      } while (performance.now() <= deadline);
+      return null;
+    }
+    function isRecord(v) {
+      return v !== null && typeof v === 'object' && !Array.isArray(v);
+    }
+    function copyRecord(v) {
+      return isRecord(v) ? { ...v } : {};
+    }
+    function openingData(raw, messageId, expectedSwipe) {
+      let swipe = null;
+      let full = raw;
+      const slots = Array.isArray(raw) ? raw : (isRecord(raw) && Array.isArray(raw.stat_data) ? raw.stat_data : null);
+      if (slots) {
+        const messages = typeof getChatMessages === 'function' ? getChatMessages(messageId) : null;
+        swipe = messages && messages[0] ? messages[0].swipe_id : undefined;
+        if (swipe == null && slots.length === 1) swipe = 0;
+        if (!Number.isInteger(swipe) || swipe < 0 || swipe >= slots.length) return null;
+        if (slots === raw) full = slots[swipe];
+      }
+      if (!isRecord(full) || (expectedSwipe !== undefined && swipe !== expectedSwipe)) return null;
+      const statSlots = Array.isArray(full.stat_data) ? full.stat_data : null;
+      if (statSlots && slots === raw) return null;
+      const stat = statSlots ? statSlots[swipe] : full.stat_data;
+      if ((statSlots || stat != null) && !isRecord(stat)) return null;
+      return { full, stat, statSlots, swipe };
+    }
+    function sameOpeningNumber(actual, expected) {
+      return (typeof actual === 'number' || (typeof actual === 'string' && actual.trim() !== '')) &&
+        Number.isFinite(Number(expected)) && Number(actual) === Number(expected);
+    }
+    function buildInitvarFallback(config) {
+      const isBirth = !!config.birthFallback;
+      const attrs = config.attrs || {};
+      const attrNames = Object.keys(attrs);
+      const lines = [];
+      lines.push('<UpdateVariable>');
+      lines.push('<initvar>');
+      lines.push('世界:');
+      lines.push('  日期: ' + (isBirth ? '白帷纪200年春' : '白帷纪217年4月1日'));
+      lines.push('  时刻: 晨');
+      lines.push('  天气: 薄雾');
+      lines.push('  雾况: 灰白薄雾，能见度尚可');
+      lines.push('  时代背景: ' + (config.era || '承平暗涌'));
+      lines.push('主角:');
+      lines.push('  姓名: ' + (config.name || ''));
+      lines.push('  性别: ' + (config.gender || ''));
+      lines.push('  年龄: ' + (config.ageNum != null ? config.ageNum : 22));
+      lines.push('  身份: ' + (config.identity || ''));
+      lines.push('  出身层: ' + (config.layer || '雾都'));
+      lines.push('  属性:');
+      if (attrNames.length) { attrNames.forEach(function (k) { lines.push('    ' + k + ': ' + attrs[k]); }); }
+      else { lines.push('    体魄: 4'); lines.push('    机敏: 4'); lines.push('    巧艺: 4'); lines.push('    博识: 4'); lines.push('    风度: 4'); lines.push('    灵视: 4'); }
+      lines.push('  铜铆: ' + (config.rivet != null ? config.rivet : 0));
+      lines.push('  理智: 100');
+      lines.push('  身体: 100');
+      lines.push('  声望: 0');
+      lines.push('  蚀痕: 0');
+      lines.push('  义体: {}');
+      const items = config.items || [];
+      if (items.length) {
+        lines.push('  行囊:');
+        items.forEach(function (it) { lines.push('    ' + it[0] + ':'); lines.push('      描述: ' + it[1]); lines.push('      数量: 1'); });
+      } else {
+        lines.push('  行囊: {}');
+      }
+      lines.push('势力关系:');
+      ['守灯派', '审问派', '秘研派', '财阀', '工会', '黑市', '雾母会'].forEach(function (k) { lines.push('  ' + k + ': 中立'); });
+      lines.push('位置:');
+      lines.push('  层: ' + ((config.pos && config.pos[0]) || '雾都'));
+      lines.push('  区域: ' + ((config.pos && config.pos[1]) || '悬锚码头区'));
+      lines.push('  地点: ' + ((config.pos && config.pos[2]) || ''));
+      lines.push('人物: {}');
+      lines.push('记事:');
+      lines.push('  任务: {}');
+      lines.push('  记忆: []');
+      const FROZEN = '休眠冻结：时局尚在白帷纪200年，主线暗流未启，白帷纪217年4月1日前不推进';
+      const CLOCKS = [
+        ['大钟井慢摆', 7, 2, '暗涌', '午夜钟摆已慢半拍，三号货笼屡传异响'],
+        ['点灯税加征', 5, 1, '酝酿', '守灯派借灯塔衰减拟于下月再加征两成点灯税'],
+        ['铸烟商艇压境', 10, 2, '逼近', '怀特莫尔重工削减阀门供应，铁甲艇现身外海'],
+        ['琉璃密箱启封', 8, 1, '潜伏', '带红蜡封条的铅铜箱已秘密运抵垂笼栈道']
+      ];
+      lines.push('世界钟:');
+      CLOCKS.forEach(function (c) {
+        lines.push('  ' + c[0] + ':');
+        lines.push('    进度: ' + (isBirth ? 0 : c[2]));
+        lines.push('    上限: ' + c[1]);
+        lines.push('    状态: ' + (isBirth ? '潜伏' : c[3]));
+        lines.push('    动向: ' + (isBirth ? FROZEN : c[4]));
+      });
+      lines.push('星神: ' + (config.star || ''));
+      lines.push('系统日志: []');
+      lines.push('</initvar>');
+      lines.push('</UpdateVariable>');
+      return lines.join('\n');
+    }
+    async function writeOpeningVariables(config) {
+      const messageId = typeof getCurrentMessageId === 'function' ? getCurrentMessageId() : null;
+      if (!Number.isInteger(messageId) || messageId < 0) return { ok: false, reason: '楼层不可用' };
+      const mvu = await waitForMvu();
+      if (!mvu) return { ok: false, reason: 'MVU 未就绪（30 秒）' };
+      if (getCurrentMessageId() !== messageId) return { ok: false, reason: '楼层已切换' };
+      const target = { type: 'message', message_id: messageId };
+      const snapshot = openingData(mvu.getMvuData(target), messageId);
+      if (!snapshot) return { ok: false, reason: '读不到当前楼层的数据' };
+      const stat = copyRecord(snapshot.stat);
+      const world = copyRecord(stat['世界']);
+      world['日期'] = config.birthFallback ? '白帷纪200年春' : '白帷纪217年4月1日'; world['时刻'] = '晨'; world['天气'] = '薄雾'; world['雾况'] = '灰白薄雾，能见度尚可'; world['时代背景'] = config.era;
+      stat['世界'] = world;
+      const pr = copyRecord(stat['主角']);
+      pr['姓名'] = config.name; pr['性别'] = config.gender; pr['年龄'] = config.ageNum; pr['身份'] = config.identity; pr['出身层'] = config.layer; pr['铜铆'] = config.rivet;
+      pr['理智'] = 100; pr['身体'] = 100; pr['声望'] = 0; pr['义体'] = {}; pr['行囊'] = {};
+      pr['蚀痕'] = 0;
+      (config.items || []).forEach(it => { pr['行囊'][it[0]] = { 描述: it[1], 数量: 1 }; });
+      pr['属性'] = { ...copyRecord(pr['属性']), ...config.attrs };
+      stat['主角'] = pr;
+      stat['位置'] = { ...copyRecord(stat['位置']), 层: config.pos[0], 区域: config.pos[1], 地点: config.pos[2] || '' };
+      stat['人物'] = {}; stat['记事'] = { ...copyRecord(stat['记事']), 任务: {}, 记忆: [] };
+      stat['势力关系'] = { ...copyRecord(stat['势力关系']), 守灯派: '中立', 审问派: '中立', 秘研派: '中立', 财阀: '中立', 工会: '中立', 黑市: '中立', 雾母会: '中立' };
+      const clocks = config.birthFallback ? { 大钟井慢摆: { 进度: 0, 上限: 7, 状态: '潜伏', 动向: '休眠冻结：时局尚在白帷纪200年，主线暗流未启，白帷纪217年4月1日前不推进' }, 点灯税加征: { 进度: 0, 上限: 5, 状态: '潜伏', 动向: '休眠冻结：时局尚在白帷纪200年，主线暗流未启，白帷纪217年4月1日前不推进' }, 铸烟商艇压境: { 进度: 0, 上限: 10, 状态: '潜伏', 动向: '休眠冻结：时局尚在白帷纪200年，主线暗流未启，白帷纪217年4月1日前不推进' }, 琉璃密箱启封: { 进度: 0, 上限: 8, 状态: '潜伏', 动向: '休眠冻结：时局尚在白帷纪200年，主线暗流未启，白帷纪217年4月1日前不推进' } } : { 大钟井慢摆: { 进度: 2, 上限: 7, 状态: '暗涌', 动向: '午夜钟摆已慢半拍，三号货笼屡传异响' }, 点灯税加征: { 进度: 1, 上限: 5, 状态: '酝酿', 动向: '守灯派借灯塔衰减拟于下月再加征两成点灯税' }, 铸烟商艇压境: { 进度: 2, 上限: 10, 状态: '逼近', 动向: '怀特莫尔重工削减阀门供应，铁甲艇现身外海' }, 琉璃密箱启封: { 进度: 1, 上限: 8, 状态: '潜伏', 动向: '带红蜡封条的铅铜箱已秘密运抵垂笼栈道' } };
+      const clockData = copyRecord(stat['世界钟']);
+      Object.keys(clocks).forEach(key => { clockData[key] = { ...copyRecord(clockData[key]), ...clocks[key] }; });
+      stat['世界钟'] = clockData;
+      stat['系统日志'] = [config.logLine];
+      const statData = snapshot.statSlots ? snapshot.statSlots.slice() : stat;
+      if (snapshot.statSlots) statData[snapshot.swipe] = stat;
+      const fullMvuData = { ...snapshot.full, stat_data: statData };
+      await mvu.replaceMvuData(fullMvuData, target);
+      const readBack = openingData(mvu.getMvuData(target), messageId, snapshot.swipe);
+      const current = readBack && readBack.stat;
+      const player = current && current['主角'];
+      const datesMatch = current && current['世界'] && current['世界']['日期'] === world['日期'];
+      const clocksMatch = !config.birthFallback || (current && current['世界钟'] && Object.keys(clocks).every(key => {
+        const actual = current['世界钟'][key];
+        return actual && actual['状态'] === '潜伏' && sameOpeningNumber(actual['进度'], 0);
+      }));
+      if (getCurrentMessageId() === messageId && datesMatch && clocksMatch && player &&
+          player['姓名'] === config.name && player['身份'] === config.identity && sameOpeningNumber(player['年龄'], config.ageNum) &&
+          sameOpeningNumber(player['铜铆'], config.rivet) && player['属性'] &&
+          sameOpeningNumber(player['属性']['体魄'], config.attrs['体魄'])) return { ok: true };
+      return { ok: false, reason: '写入后回读校验未通过' };
+    }
+    (async () => {
+      if (state.step !== 4) { goStep(state.step + 1); return; }
+      openingPending = true;
+      goBtn.disabled = true;
+      const birthMode = !!state.birthMode;
+      statusEl.textContent = birthMode ? '正在登记降生档案……' : '正在登记档案……';
+      try {
+        const root = findRoot();
+        if (!root || !root.ta || !root.sendBtn) throw new Error('找不到酒馆输入框');
+        const rawName = (document.getElementById('bw-name').value || '').trim(); if (!birthMode && !state.customRole && !state.identity) { const ks = Object.keys(IDENTITIES); state.identity = ks[Math.floor(Math.random() * ks.length)]; renderRoles(); }
+        const conf = birthMode ? buildBirthConfig(rawName) : buildOpeningConfig(rawName);
+        conf.birthFallback = birthMode;
+        conf.attrs = { ...conf.attrs };
+        let writeRes;
+        try {
+          writeRes = await writeOpeningVariables(conf);
+        } catch (e) {
+          writeRes = { ok: false, reason: '预写过程异常' };
+        }
+        if (!writeRes.ok) console.warn('[开局表单] ' + writeRes.reason);
+        const msg = buildOpeningMessage(conf, writeRes.ok);
+        const descriptor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(root.ta), 'value');
+        if (descriptor && descriptor.set) descriptor.set.call(root.ta, msg); else root.ta.value = msg;
+        root.ta.dispatchEvent(new Event('input', { bubbles: true }));
+        root.sendBtn.click();
+        statusEl.textContent = '汽笛已拉响，白帷云洋正在展开……';
+      } catch (e) {
+        console.warn('[开局表单] 未能发送开局配置');
+        statusEl.textContent = '这次没能拉响汽笛，登记内容还在，请再试一次。';
+        openingPending = false;
+        goBtn.disabled = false;
+      }
+    })();
+    function buildOpeningMessage(config, written) {
+      const parts = [config.msgHead];
+      if (config.birthFallback) {
+        parts.push(written
+          ? '开局变量已由登记面板写入。按出生协议从降生一幕演起，不重复初始化；若未定姓名，按长辈起名规则落名。'
+          : '本次登记未能预写变量。按出生协议用 JSONPatch 补齐或校正尚未就位的初始值，再从降生一幕演起；若未定姓名，按长辈起名规则落名。');
+        parts.push('起点为白帷纪200年春，主角为襁褓婴孩；四枚世界钟保持休眠冻结（进度 0、状态潜伏），到白帷纪217年4月1日才解冻。按四幕成长法演出：204~205年启蒙夜、210年停战汽笛、214年宪章雨夜、217年4月1日成人礼与钟响。');
+      } else {
+        parts.push(written
+          ? '开局变量已由登记面板写入。按开局协议演出，不重复初始化，正文后的变量照常随剧情更新。'
+          : '请按开局协议先用 JSONPatch 补齐或校正尚未就位的初始值，再按所选启幕开场；已经与配置一致的初始值不重复写入。');
+      }
+      if (!written) parts.push('以下为登记底稿，只供核对配置与初始数值，不在回复中复述。', buildInitvarFallback(config));
+      return parts.join('\n\n');
+    }
+    function buildOpeningConfig(rawName) {
+      if (!state.attrsTotal) { state.attrsTotal = {}; ATTRS.forEach(function (k) { var b = (state.identity && ROLE_BONUS[state.identity]) ? (ROLE_BONUS[state.identity][k] || 0) : 0; state.attrsTotal[k] = 4 + (state.attrsManual[k] || 0) + b; }); } if (!state.gender) { state.gender = ($('#bw-gender') && $('#bw-gender').value) || '男'; }
+      const name = rawName || '未名者';
+      const ident = state.customRole || state.identity || '未登记者';
+      const conf = state.customRole ? { rivet: 75, pos: ['雾都', '悬锚码头区', ''], items: [['旧怀表', '磨花的黄铜怀表，走时还准']] } : IDENTITIES[state.identity];
+      const layerDef2 = LAYERS.filter(function (L) { return L.id === state.locLayer; })[0];
+      const varLayer = layerDef2 ? layerDef2.varLayer : ((conf.pos && conf.pos[0]) || '雾都');
+      const layerAreaOf = function (L) { return L.id === '白昼穹顶' ? '浮岛航港' : (L.id === '渊薮边缘' ? '下潜场' : ((conf.pos && conf.pos[1]) || '悬锚码头区')); };
+      const pos = layerDef2 ? [varLayer, layerAreaOf(layerDef2), state.customLoc || ''] : conf.pos.slice();
+      const items = conf.items.map(it => '【' + it[0] + '】' + it[1]).join('；');
+      const attrsLine = ATTRS.map(k => k + (state.attrsTotal[k] || 4)).join(' ');
+      const scene = state.sceneId === 'custom' ? ('自定义启幕：' + (state.customScene || '（玩家未填写，按身份与地点自由编排）')) : (state.sceneTitle || '码头清晨');
+      const head = ['【开局配置】', '<OpeningConfig>', '姓名: ' + name, '性别: ' + state.gender, '年龄: ' + state.ageNum, '身份: ' + ident, '出身层: ' + varLayer, '时代背景: ' + state.era, '初始铜铆: ' + conf.rivet, '初始位置: ' + pos[0] + '、' + pos[1] + (pos[2] ? '、' + pos[2] : ''), '初始行囊: ' + items, '属性: ' + attrsLine, '启幕剧情: ' + scene, '</OpeningConfig>', '', '注：属性为 20 分制，5 为雾都常人，10 为凡人极限，11 以上属超凡凤毛麟角。'].join('\n');
+      return { name: name, gender: state.gender, ageNum: state.ageNum, identity: ident, layer: varLayer, rivet: conf.rivet, pos: pos, attrs: state.attrsTotal, items: conf.items, era: state.era, logLine: '登记系统：开局写入完成——' + name + '，' + ident + '，' + varLayer + '，时代' + state.era, msgHead: head };
+    }
+    function buildBirthConfig(rawName) {
+      const fam = getFamily(state.family) || FAMILIES[0];
+      const name = rawName;
+      const ageNum = Math.max(0, parseInt(document.getElementById('bw-age').value, 10) || 0);
+      const head = ['【出生配置】', '<BirthConfig>', '姓名: ' + (rawName || '未定（由家中长辈起名）'), '性别: ' + state.gender, '出生家庭: ' + fam.name + ' —— ' + fam.desc, '初始岁数: ' + ageNum + '岁', '出身层: ' + fam.layer, '时代背景: ' + state.era, '</BirthConfig>'].join('\n');
+      return { name: name, gender: state.gender, ageNum: ageNum, identity: '无（幼年）', layer: fam.layer, rivet: 0, pos: fam.pos.slice(), attrs: { 体魄: 4, 机敏: 4, 巧艺: 4, 博识: 4, 风度: 4, 灵视: 4 }, items: [], era: state.era, logLine: '登记系统：出生登记完成——' + (name || '未名婴孩') + '，' + fam.layer + fam.name + '，时代' + state.era, msgHead: head };
+    }
+  });
+  $('#bw-btn-roll').addEventListener('click', function () {
+    const FIRST_ROLL = Math.random();
+    const pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+    state.attrsManual = state.attrsManual || {};
+    const ident = pick(Object.keys(IDENTITIES));
+    state.identity = ident;
+    state.gender = Math.random() < 0.5 ? '男' : '女';
+    const nmRoll = rollName(state.gender);
+    state.randomName = nmRoll.text;
+    state.etymLine = nmRoll.etym;
+    state.customRole = '';
+    const roleIn = $('#bw-custom-role');
+    if (roleIn) roleIn.value = '';
+    const layerPick = pick(LAYERS);
+    state.locLayer = layerPick.id;
+    syncMapLayer(layerPick.id);
+    state.loc = '';
+    state.customLoc = '';
+    state.era = '承平暗涌';
+    var AGE_SPAN = {'空艇驾驶员':[22,40],'义体工匠':[20,45],'点灯人学徒':[16,22],'审问官候补':[19,26],'雾都侦探':[28,50],'走私贩':[24,45],'没落贵族后裔':[19,30],'渊薮拾荒者':[25,50],'人偶师':[20,42]};
+    var span = AGE_SPAN[ident] || [18,45];
+    state.ageNum = span[0] + Math.floor(Math.random() * (span[1] - span[0] + 1));
+    if (state.randomName) {
+      $('#bw-name').value = state.randomName;
+    }
+    const gIn = $('#bw-gender');
+    if (gIn) gIn.value = state.gender;
+    showEtym(state.etymLine || '');
+    const locIn = $('#bw-custom-loc');
+    if (locIn) locIn.value = '';
+    state.family = pick(FAMILIES).name;
+    const keys = ATTRS.slice();
+    keys.forEach(function (k) { state.attrsManual[k] = 0; state.alloc[k] = 0; });
+    const rollBonus = (state.identity && ROLE_BONUS[state.identity]) ? ROLE_BONUS[state.identity] : {}; let left = 10, guard = 0;
+    while (left > 0 && guard < 500) { guard += 1;
+      const k = pick(keys);
+      const cur = state.attrsManual[k] || 0;
+      if (cur >= 5) continue; if (4 + cur + 1 + (rollBonus[k] || 0) > 10) continue;
+      state.attrsManual[k] = cur + 1;
+      state.alloc[k] = cur + 1;
+      left -= 1;
+    }
+    renderRoles(); renderAttrs();
+    renderFamilies();
+    var scenePool = SCENES_GENERIC.map(function(s,i){return 'g'+i;}).concat((SCENES_ROLE.filter(function(s){return s.role===ident;}).map(function(s,i){return 'r'+i;})), (SCENES_LOC.filter(function(s){return s.layer===state.locLayer;}).map(function(s,i){return 'l'+i;})));
+    state.sceneId = pick(scenePool);
+    // 抽签池保留筛选后序号，选中态换回数据池中的稳定编号。
+    const rolledType = state.sceneId.charAt(0);
+    const rolledIndex = Number(state.sceneId.slice(1));
+    let rolledScene = SCENES_GENERIC[rolledIndex];
+    if (rolledType === 'r') {
+      rolledScene = SCENES_ROLE.filter(function (s) { return s.role === ident; })[rolledIndex];
+      state.sceneId = 'r' + SCENES_ROLE.indexOf(rolledScene);
+    } else if (rolledType === 'l') {
+      rolledScene = SCENES_LOC.filter(function (s) { return s.layer === state.locLayer; })[rolledIndex];
+      state.sceneId = 'l' + SCENES_LOC.indexOf(rolledScene);
+    }
+    state.sceneTitle = rolledScene.title;
+    state.sceneTab = 'reco';
+    state.customScene = '';
+    renderScenes();
+    renderSummary();
+    updatePoints();
+    const LAST_ROLL = Math.random() + FIRST_ROLL;
+    if (LAST_ROLL < 0) return;
+  });
+document.getElementById('bw-attr-reset').addEventListener('click', function(){ ATTRS.forEach(function(k){ state.attrsManual[k]=0; }); renderAttrs(); updatePoints(); statusEl.textContent='配点已重置。'; });
+document.getElementById('bw-birth-switch').addEventListener('click', function(){ state.birthMode=!state.birthMode; this.classList.toggle('on', state.birthMode); this.setAttribute('aria-checked', String(state.birthMode)); document.querySelectorAll('.bw-pane').forEach(function(pn){ var pn3=pn.getAttribute('data-pane')==='3'; var pn4=pn.getAttribute('data-pane')==='4'; if(pn3||pn4){ pn.classList.toggle('locked', state.birthMode); } }); document.getElementById('bw-family-box').hidden=!state.birthMode; document.getElementById('bw-scene-box').hidden=false; document.getElementById('bw-age').min=state.birthMode?0:1; renderFamilies(); renderSummary(); statusEl.textContent=state.birthMode?'已开启出生线：第 3、4 步按降生流程走。':'已关闭出生线。'; });
+  $('#bw-name').addEventListener('input', function () { hideEtym(); renderSummary(); });
+  $('#bw-gender').addEventListener('change', function () { state.gender = this.value; renderSummary(); });
+
+  document.getElementById('bw-name-mode').addEventListener('click', function (e) {
+    const t = e.target.closest('.bw-mode-link');
+    if (!t) return;
+    nameMode = t.getAttribute('data-mode') || 'full';
+    this.querySelectorAll('.bw-mode-link').forEach(function (x) { x.classList.toggle('on', x === t); });
+  });
+
+  document.getElementById('bw-name-roll').addEventListener('click', function () {
+    const gSel = document.getElementById('bw-gender');
+    const nm = rollName(gSel ? gSel.value : '');
+    const inp = document.getElementById('bw-name');
+    if (inp) inp.value = nm.text;
+    state.randomName = nm.text;
+    showEtym(nm.etym);
+    renderSummary();
+  });
+  $('#bw-custom-loc').addEventListener('input', function () { state.customLoc = this.value.trim(); renderSummary(); });
+  $('#bw-age').addEventListener('input', function (e) {
+    const v = parseInt(e.target.value, 10);
+    if (Number.isFinite(v)) state.ageNum = Math.max(1, Math.min(99, v));
+    renderSummary();
+  });
+
+  initGuideCard();
+  renderRoles();
+  renderLocations();
+  updateGuideLayer();
+  renderFamilies();
+  renderAttrs();
+  renderScenes();
+  renderSummary();
+  goStep(1);
+})();
+</script>
+<script>
+(function () {
+  const rng = (seed) => {
+    let a = seed >>> 0;
+    return () => {
+      a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  };
+  const LAYERS = {
+    dome:  { title: '白昼穹顶 — 烈日浮岛与总坛航港', alt: '海拔 3,000–4,500 米', pin: [114, 15], abyss: false },
+    city:  { title: '中层雾都 — 断崖叠城与悬锚码头', alt: '海拔 1,210–1,600 米', pin: [138, 49], abyss: false },
+    abyss: { title: '渊薮边缘 — 垂笼栈道与无底毒雾海', alt: '雾面线 1,200 米以下', pin: [262, 107], abyss: true }
+  };
+  function buildScene(activeKey) {
+    const R = rng(217);
+    const f = (n) => n.toFixed(1);
+    const cur = LAYERS[activeKey] || LAYERS.city;
+    let s = '<svg viewBox="0 0 340 146" role="img" aria-label="白帷云洋三重天剖面：白昼穹顶、中层雾都、底层渊薮">';
+    s += '<defs>' +
+      '<linearGradient id="bw-sky-g" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#1e2533"/>' +
+        '<stop offset="54%" stop-color="#141923"/>' +
+        '<stop offset="68%" stop-color="#101a22"/>' +
+        '<stop offset="100%" stop-color="#06090d"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="bw-fog-veil" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#4b7b8c" stop-opacity=".32"/>' +
+        '<stop offset="35%" stop-color="#1d3542" stop-opacity=".55"/>' +
+        '<stop offset="100%" stop-color="#05080c" stop-opacity=".95"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="bw-sun-halo" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="0%" stop-color="#ffe6a3" stop-opacity=".35"/>' +
+        '<stop offset="100%" stop-color="#ffe6a3" stop-opacity="0"/>' +
+      '</radialGradient>' +
+    '</defs>';
+    s += '<rect width="340" height="146" fill="url(#bw-sky-g)"/>';
+    s += '<circle cx="314" cy="17" r="18" fill="url(#bw-sun-halo)"/>';
+    let rays = '';
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      rays += 'M' + f(314 + 7.5 * Math.cos(a)) + ' ' + f(17 + 7.5 * Math.sin(a)) + 'L' + f(314 + 10.2 * Math.cos(a)) + ' ' + f(17 + 10.2 * Math.sin(a));
+    }
+    s += '<circle cx="314" cy="17" r="4.8" fill="rgba(255,230,163,.2)" stroke="#eed394" stroke-width=".75"/>';
+    s += '<path class="line-main" d="' + rays + '"/>';
+    s += '<path class="line-sub" opacity=".45" d="M18 33h22M198 34h18M222 38h24M276 35h18"/>';
+    const isle = (cx, top, w, h) => {
+      const p = [[cx - w / 2, top], [cx + w / 2, top], [cx + w * .36, top + h * .44], [cx + w * .18, top + h * .56], [cx + w * .05, top + h], [cx - w * .08, top + h * .66], [cx - w * .24, top + h * .82], [cx - w * .38, top + h * .38]];
+      return '<polygon class="isle" points="' + p.map((q) => f(q[0]) + ',' + f(q[1])).join(' ') + '"/>';
+    };
+    s += isle(52, 22, 38, 12) + '<rect class="bldg" x="43" y="17.5" width="4.5" height="4.5"/><path class="landmark" d="M50 22v-6.5l2.5-3 2.5 3V22z"/>';
+    s += isle(114, 15, 56, 16) + '<rect class="bldg" x="97" y="10" width="5.5" height="5"/><rect class="bldg" x="104" y="6.5" width="4.5" height="8.5"/><path class="landmark" d="M111 15a7 7 0 0 1 14 0z"/><path class="line-main" d="M118 8V4.2"/><rect class="bldg" x="127" y="10.5" width="6.5" height="4.5"/>';
+    s += isle(180, 25, 30, 9) + '<rect class="bldg" x="174" y="20.5" width="4.5" height="4.5"/><rect class="bldg" x="180.5" y="22" width="3.5" height="3"/>';
+    s += '<path class="cable" d="M52 34L46 48M114 31L102 56"/>';
+    s += '<ellipse class="bldg" cx="242" cy="22" rx="13" ry="4.4"/><path class="line-main" d="M231 20.6l-4.5-4h3.2zM231 23.4l-4.5 4h3.2zM238 18v8M246 18v8"/><rect class="landmark" x="238" y="26.2" width="8" height="2.5"/>';
+    s += '<text class="label-tag" x="10" y="13">白昼穹顶</text>';
+    s += '<path class="cliff" d="M0 48H96V56H168V64H228V72H254L248 86L222 94L198 88L174 102L144 91L122 108L94 92L62 104L32 90L0 98Z"/>';
+    s += '<path class="landmark" d="M228 72H272V74.5H228Z"/><path class="line-main" d="M268 74.5L251 86M258 74.5L249 81"/>';
+    [[0, 96, 48, 6, 12], [96, 168, 56, 7, 14], [168, 228, 64, 5, 11], [228, 260, 72, 3.5, 6.5]].forEach(([x0, x1, y, hmin, hmax], ti) => {
+      let x = x0 + 3;
+      while (x < x1 - 7) {
+        const bw = 5 + R() * 5, bh = hmin + R() * (hmax - hmin);
+        const xx = Math.min(x, x1 - bw - 1);
+        s += '<rect class="bldg" x="' + f(xx) + '" y="' + f(y - bh) + '" width="' + f(bw) + '" height="' + f(bh) + '"/>';
+        if (R() < .32) s += '<path class="line-main" d="M' + f(xx - .7) + ' ' + f(y - bh) + 'L' + f(xx + bw / 2) + ' ' + f(y - bh - 3.2) + 'L' + f(xx + bw + .7) + ' ' + f(y - bh) + '"/>';
+        if (ti === 2 && R() < .58) {
+          const cxp = xx + bw * .7, ch = 5.5 + R() * 5.5;
+          s += '<path class="line-main" d="M' + f(cxp) + ' ' + f(y - bh) + 'v-' + f(ch) + '"/><path class="line-sub" d="M' + f(cxp) + ' ' + f(y - bh - ch - 1) + 'q2.5-2 5-1.4t4.5-1.2"/>';
+        }
+        x = xx + bw + 1.2 + R() * 2.4;
+      }
+    });
+    s += '<path class="landmark" d="M27 48V26.5h4.5V48z"/><circle cx="29.2" cy="24" r="5.5" fill="#4fc3f7" opacity=".24"/><circle cx="29.2" cy="24" r="1.6" fill="#bceeff"/>';
+    s += '<path class="landmark" d="M119 56V20l4.5-6.5L128 20V56z"/><circle class="line-main" cx="123.5" cy="26" r="2.8"/>';
+    s += '<path class="cable" opacity=".55" d="M121.5 56V138M125.5 56V138"/>';
+    s += '<text class="label-tag" x="278" y="55">中层雾都</text>';
+    s += '<rect x="0" y="81" width="340" height="65" fill="url(#bw-fog-veil)"/>';
+    s += '<path class="line-sub" stroke-dasharray="2 2.4" stroke="#6aa8b8" d="M0 81H340"/>';
+    s += '<text class="label-sub" x="335" y="78" text-anchor="end">雾面生死线 1,200 米</text>';
+    s += '<polygon class="ruin" points="38,146 45,116 52,146"/><polygon class="ruin" points="50,146 55,124 60,146"/>';
+    s += '<polygon class="ruin" points="164,146 173,112 182,146"/><circle class="ruin" cx="173" cy="126" r="4.5" fill="none"/>';
+    s += '<path class="ruin" d="M294 146l7-24 5 8 6-14 8 30z"/>';
+    for (let k = 0; k < 5; k++) {
+      const baseY = 87 + k * 11;
+      let d = 'M0 ' + baseY;
+      for (let x = 0; x < 340; x += 20) {
+        d += 'q10 ' + (k % 2 === 0 ? -3.2 : 3.2) + ' 20 0';
+      }
+      s += '<path class="mist-wave" opacity="' + (.48 - k * .07).toFixed(2) + '" d="' + d + '"/>';
+    }
+    s += '<path class="line-main" d="M262 74.5V106"/><rect class="landmark" x="258.5" y="106" width="7" height="8.5" rx=".8"/>';
+    s += '<circle class="abyss-glow" cx="262" cy="110.2" r="4.2"/><circle class="abyss-core" cx="262" cy="110.2" r="1.1"/>';
+    [[46, 133], [123.5, 132], [174, 137], [228, 128], [306, 135]].forEach(([ax, ay]) => {
+      s += '<circle class="abyss-glow" cx="' + ax + '" cy="' + ay + '" r="4.8"/>' +
+           '<polygon class="abyss-core" points="' + ax + ',' + (ay - 2.2) + ' ' + (ax + 1.5) + ',' + ay + ' ' + ax + ',' + (ay + 2.2) + ' ' + (ax - 1.5) + ',' + ay + '"/>';
+    });
+    s += '<text class="label-tag" x="10" y="139" style="fill:#7ce8cf">底层渊薮 — 无底毒雾与黑蚀禁物</text>';
+    [[14, 46], [44, 46], [74, 46], [104, 54], [140, 54], [160, 54], [178, 62], [202, 62], [220, 62], [238, 70], [254, 70]].forEach(([lx, ly]) => {
+      s += '<circle class="lamp-glow" cx="' + lx + '" cy="' + ly + '" r="3.2"/><circle class="lamp-core" cx="' + lx + '" cy="' + ly + '" r=".95"/>';
+    });
+    const [px, py] = cur.pin;
+    s += '<circle class="pin-glow" cx="' + px + '" cy="' + py + '" r="7.5"/>' +
+         '<circle class="pin-ring" cx="' + px + '" cy="' + py + '" r="6.5"/>' +
+         '<circle class="pin-dot' + (cur.abyss ? ' is-abyss' : '') + '" cx="' + px + '" cy="' + py + '" r="3.1"/>';
+    s += '<rect class="hit-zone" data-pick="dome" x="0" y="0" width="340" height="39"><title>点击选择：白昼穹顶</title></rect>';
+    s += '<rect class="hit-zone" data-pick="city" x="0" y="39" width="340" height="42"><title>点击选择：中层雾都</title></rect>';
+    s += '<rect class="hit-zone" data-pick="abyss" x="0" y="81" width="340" height="65"><title>点击选择：渊薮边缘</title></rect>';
+    return s + '</svg>';
+  }
+  const root = document.getElementById('bw-map-root');
+  const sceneEl = document.getElementById('bw-scene');
+  const titleEl = document.getElementById('bw-map-title');
+  const altEl = document.getElementById('bw-map-alt');
+  const btns = Array.from(root.querySelectorAll('.bw-layer-btn'));
+  function setLayer(key, silent) {
+    if (!LAYERS[key]) key = 'city';
+    titleEl.textContent = LAYERS[key].title;
+    altEl.textContent = LAYERS[key].alt;
+    sceneEl.innerHTML = buildScene(key);
+    btns.forEach((b) => b.classList.toggle('is-active', b.dataset.layer === key));
+    if (!silent) {
+      root.dispatchEvent(new CustomEvent('bw-layer-change', { detail: { layer: key }, bubbles: true }));
+    }
+  }
+  sceneEl.addEventListener('click', (e) => {
+    const zone = e.target.closest('[data-pick]');
+    if (zone) setLayer(zone.getAttribute('data-pick'));
+  });
+  btns.forEach((b) => b.addEventListener('click', () => setLayer(b.dataset.layer)));
+  setLayer('city', true);
+  window.BWOpeningMap = { setLayer: setLayer };
+})();
+</script>
