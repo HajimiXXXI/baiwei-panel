@@ -2439,6 +2439,21 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
       if (!written) parts.push('以下为登记底稿，只供核对配置与初始数值，不在回复中复述。', buildInitvarFallback(config));
       return parts.join('\n\n');
     }
+    function sceneHookOf() {
+      const id = state.sceneId || '';
+      if (id === 'custom') return '';
+      const type = id.charAt(0);
+      const idx = Number(id.slice(1));
+      let pool = null;
+      if (type === 'g') pool = SCENES_GENERIC;
+      else if (type === 'r') pool = SCENES_ROLE;
+      else if (type === 'l') pool = SCENES_LOC;
+      if (!pool) return '';
+      const item = pool[idx];
+      if (!item || !item.hook) return '';
+      return String(item.hook);
+    }
+
     function buildOpeningConfig(rawName) {
       if (!state.attrsTotal) { state.attrsTotal = {}; ATTRS.forEach(function (k) { var b = (state.identity && ROLE_BONUS[state.identity]) ? (ROLE_BONUS[state.identity][k] || 0) : 0; state.attrsTotal[k] = 4 + (state.attrsManual[k] || 0) + b; }); } if (!state.gender) { state.gender = ($('#bw-gender') && $('#bw-gender').value) || '男'; }
       const name = rawName || '未名者';
@@ -2450,7 +2465,9 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
       const pos = layerDef2 ? [varLayer, layerAreaOf(layerDef2), state.customLoc || ''] : conf.pos.slice();
       const items = conf.items.map(it => '【' + it[0] + '】' + it[1]).join('；');
       const attrsLine = ATTRS.map(k => k + (state.attrsTotal[k] || 4)).join(' ');
-      const scene = state.sceneId === 'custom' ? ('自定义启幕：' + (state.customScene || '（玩家未填写，按身份与地点自由编排）')) : (state.sceneTitle || '码头清晨');
+      const sceneTitleOrDefault = state.sceneTitle || '码头清晨';
+      const sceneHook = sceneHookOf();
+      const scene = state.sceneId === 'custom' ? ('自定义启幕：' + (state.customScene || '（玩家未填写，按身份与地点自由编排）')) : (sceneHook ? (sceneTitleOrDefault + '｜' + sceneHook) : sceneTitleOrDefault);
       const specLine = state.specPicked.length ? state.specPicked.map(function (id) { const s = SPECS.filter(function (x) { return x.id === id; })[0]; return s ? (s.title + '（' + s.desc + '）') : id; }).join('；') : '（未选定专长）';
       const head = ['【开局配置】', '<OpeningConfig>', '姓名: ' + name, '性别: ' + state.gender, '年龄: ' + state.ageNum, '身份: ' + ident, '出身层: ' + varLayer, '时代背景: ' + state.era, '初始铜铆: ' + conf.rivet, '初始位置: ' + pos[0] + '、' + pos[1] + (pos[2] ? '、' + pos[2] : ''), '初始行囊: ' + items, '属性: ' + attrsLine, '启幕剧情: ' + scene, '专长与特质: ' + specLine, '</OpeningConfig>', '', '注：属性为 20 分制，5 为雾都常人，10 为凡人极限，11 以上属超凡凤毛麟角。'].join('\n');
       return { name: name, gender: state.gender, ageNum: state.ageNum, identity: ident, layer: varLayer, rivet: conf.rivet, pos: pos, attrs: state.attrsTotal, items: conf.items, era: state.era, specs: specRecords(), logLine: '登记系统：开局写入完成——' + name + '，' + ident + '，' + varLayer + '，时代' + state.era, msgHead: head };
