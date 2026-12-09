@@ -187,67 +187,45 @@
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.bw-steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0 0 12px;
-  padding: 6px 2px 4px;
-}
-
-.bw-steps::before {
-  content: "";
-  position: absolute;
-  top: 14px;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: var(--bw-brass-line);
-  z-index: 0;
-}
-
-.bw-step {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.bw-step-dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--bw-bg);
-  border: 1.5px solid var(--bw-ink-faint);
-  transition: all 0.2s ease;
-}
-
-.bw-step-label {
-  font-size: 11px;
-  line-height: 1.25;
-  white-space: normal;
-  text-align: center;
-  min-height: 2.5em;
-  color: var(--bw-ink-dim);
-  letter-spacing: 0.02em;
-}
-
-.bw-step.done .bw-step-dot { background: var(--bw-brass); border-color: var(--bw-brass-hi); }
-.bw-step.done .bw-step-label { color: var(--bw-ink); }
-
-.bw-step.on .bw-step-dot {
-  background: var(--bw-amber);
-  border-color: var(--bw-brass-hi);
-  box-shadow:
-    0 0 0 3px rgba(232, 168, 76, 0.2),
-    0 0 12px var(--bw-amber);
-}
-
-.bw-step.on .bw-step-label { color: var(--bw-brass-hi); font-weight: 700; }
+/* ════════ 方案一：焦点铭牌展开式（单行胶囊轨道） ════════ */
+  .step-capsule-rail {
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 2px;
+  }
+  .step-capsule-rail::before {
+    content: ""; position: absolute; left: 14px; right: 14px; top: 50%;
+    height: 1px; background: rgba(204, 164, 96, .28); z-index: 0;
+  }
+  .sc-node {
+    position: relative; z-index: 1;
+    appearance: none; border: 1px solid #5a5e68;
+    background: #171a23; color: #8c9099;
+    height: 28px; min-width: 28px; padding: 0;
+    border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: inherit; font-size: 12px; cursor: pointer;
+    transition: all .24s ease;
+    box-shadow: 0 0 0 3px #14171f;
+  }
+  .sc-node.is-done {
+    border-color: #b88d44; background: #262018; color: #dfc084;
+  }
+  .sc-node.is-active {
+    padding: 0 11px; gap: 7px;
+    border-color: #eab354;
+    background: linear-gradient(180deg, #2d2417 0%, #1e1810 100%);
+    color: #f7dca1;
+    box-shadow: 0 0 0 3px #14171f, 0 0 12px rgba(234, 179, 84, .32);
+  }
+  .sc-num { font-size: 11.5px; font-weight: 600; line-height: 1; }
+  .sc-node.is-active .sc-num {
+    padding-right: 7px;
+    border-right: 1px solid rgba(238, 211, 148, .35);
+    color: #eab354;
+  }
+  .sc-label { display: none; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+  .sc-node.is-active .sc-label { display: inline; }
 
 .bw-pane { position: relative; padding-bottom: 6px; }
 .bw-pane[hidden] { display: none !important; }
@@ -800,8 +778,6 @@
   .bw-foot { margin: 8px -10px 0; padding: 8px 10px; }
   .bw-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .bw-btn { padding: 9px 4px; font-size: 12px; letter-spacing: 0.01em; }
-  .bw-steps { padding: 6px 0 4px; }
-  .bw-step-label { font-size: 10px; }
 }
 
 /* 启幕剧目：窄屏分类、卡片与收尾区 */
@@ -1051,16 +1027,20 @@
     box-sizing: border-box;
   }
   .bw-map-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
+    display: block;
     margin-bottom: 6px;
     padding-bottom: 5px;
     border-bottom: 1px solid rgba(200, 162, 94, .2);
   }
-  .bw-map-title { font-size: 12.5px; font-weight: 600; color: var(--brass-hi); letter-spacing: .08em; }
-  .bw-map-alt { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+  .bw-map-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bw-map-title { font-size: 13px; font-weight: 600; color: var(--brass-hi); letter-spacing: .08em; white-space: nowrap; }
+  .bw-map-alt { font-size: 11px; color: var(--brass-hi); white-space: nowrap; padding: 1px 6px; border: 1px solid var(--brass-dim); border-radius: 999px; }
+  .bw-map-sub { margin-top: 3px; font-size: 11.5px; color: var(--text-muted); letter-spacing: .04em; }
   .bw-scene { margin: 0; position: relative; }
   .bw-scene svg { display: block; width: 100%; height: auto; border-radius: 2px; border: 1px solid rgba(200, 162, 94, .18); }
   .bw-scene .isle { fill: #232a37; stroke: var(--brass-line); stroke-width: .65; stroke-linejoin: round; }
@@ -1112,12 +1092,12 @@
     <div class="bw-head-text"><span class="bw-kicker">雾都户籍与登船总署</span><h1 class="bw-title">白帷云洋 雾都纪元</h1><p class="bw-sub">煤烟漫过黄铜齿轮，汽笛声里写下你的雾都户籍。</p></div>
     <div class="bw-gauge" aria-hidden="true"><span class="bw-gauge-needle" id="bw-gauge-needle"></span></div>
   </header>
-  <nav class="bw-steps">
-    <div class="bw-step on" data-step-target="1"><span class="bw-step-dot"></span><span class="bw-step-label">档案登记</span></div>
-    <div class="bw-step" data-step-target="2"><span class="bw-step-dot"></span><span class="bw-step-label">落脚之地</span></div>
-    <div class="bw-step" data-step-target="3"><span class="bw-step-dot"></span><span class="bw-step-label">体格与禀赋</span></div>
-    <div class="bw-step" data-step-target="4"><span class="bw-step-dot"></span><span class="bw-step-label">专长抉择</span></div>
-    <div class="bw-step" data-step-target="5"><span class="bw-step-dot"></span><span class="bw-step-label">启幕剧目</span></div>
+  <nav class="bw-steps step-capsule-rail">
+    <button type="button" class="bw-step sc-node is-active" data-step-target="1"><span class="sc-num">1</span><span class="bw-step-label sc-label">档案登记</span></button>
+    <button type="button" class="bw-step sc-node" data-step-target="2"><span class="sc-num">2</span><span class="bw-step-label sc-label">落脚之地</span></button>
+    <button type="button" class="bw-step sc-node" data-step-target="3"><span class="sc-num">3</span><span class="bw-step-label sc-label">体格禀赋</span></button>
+    <button type="button" class="bw-step sc-node" data-step-target="4"><span class="sc-num">4</span><span class="bw-step-label sc-label">专长抉择</span></button>
+    <button type="button" class="bw-step sc-node" data-step-target="5"><span class="sc-num">5</span><span class="bw-step-label sc-label">启幕剧目</span></button>
   </nav>
   <main>
     <section class="bw-pane" data-pane="1">
@@ -1138,8 +1118,11 @@
     <section class="bw-pane" data-pane="2" hidden>
       <div class="bw-map-box" id="bw-map-root">
         <div class="bw-map-head">
-          <span class="bw-map-title" id="bw-map-title">中层雾都 — 齿轮与煤气灯都会</span>
-          <span class="bw-map-alt" id="bw-map-alt">海拔 1,210–1,600 米</span>
+          <div class="bw-map-head-top">
+            <span class="bw-map-title" id="bw-map-title">中层雾都</span>
+            <span class="bw-map-alt" id="bw-map-alt">海拔 1,210–1,600 米</span>
+          </div>
+          <div class="bw-map-sub" id="bw-map-sub">断崖叠城与悬锚码头</div>
         </div>
         <figure class="bw-scene" id="bw-scene"></figure>
         <div class="bw-layer-bar" id="bw-layer-bar" hidden>
@@ -1934,8 +1917,8 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
     if (vp) vp.dataset.step = String(step);
     document.querySelectorAll('.bw-step').forEach(function (s) {
       const t = Number(s.dataset.stepTarget);
-      s.classList.toggle('on', t === step);
-      s.classList.toggle('done', t < step);
+      s.classList.toggle('is-active', t === step);
+      s.classList.toggle('is-done', t < step);
     });
     document.querySelectorAll('.bw-pane').forEach(function (p) {
       p.hidden = Number(p.dataset.pane) !== step;
@@ -2339,9 +2322,9 @@ document.getElementById('bw-birth-switch').addEventListener('click', function(){
     };
   };
   const LAYERS = {
-    dome:  { title: '白昼穹顶 — 烈日浮岛与总坛航港', alt: '海拔 3,000–4,500 米', pin: [114, 15], abyss: false },
-    city:  { title: '中层雾都 — 断崖叠城与悬锚码头', alt: '海拔 1,210–1,600 米', pin: [138, 49], abyss: false },
-    abyss: { title: '渊薮边缘 — 垂笼栈道与无底毒雾海', alt: '雾面线 1,200 米以下', pin: [262, 107], abyss: true }
+    dome:  { title: '白昼穹顶', sub: '烈日浮岛与总坛航港', alt: '海拔 3,000–4,500 米', pin: [114, 15], abyss: false },
+    city:  { title: '中层雾都', sub: '断崖叠城与悬锚码头', alt: '海拔 1,210–1,600 米', pin: [138, 49], abyss: false },
+    abyss: { title: '渊薮边缘', sub: '垂笼栈道与无底毒雾海', alt: '雾面线 1,200 米以下', pin: [262, 107], abyss: true }
   };
   function buildScene(activeKey) {
     const R = rng(217);
@@ -2442,11 +2425,13 @@ document.getElementById('bw-birth-switch').addEventListener('click', function(){
   const sceneEl = document.getElementById('bw-scene');
   const titleEl = document.getElementById('bw-map-title');
   const altEl = document.getElementById('bw-map-alt');
+  const subEl = document.getElementById('bw-map-sub');
   const btns = Array.from(root.querySelectorAll('.bw-layer-btn'));
   function setLayer(key, silent) {
     if (!LAYERS[key]) key = 'city';
     titleEl.textContent = LAYERS[key].title;
     altEl.textContent = LAYERS[key].alt;
+    if (subEl) subEl.textContent = LAYERS[key].sub;
     sceneEl.innerHTML = buildScene(key);
     btns.forEach((b) => b.classList.toggle('is-active', b.dataset.layer === key));
     if (!silent) {
