@@ -472,8 +472,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 7px;
-  height: 214px;
+  gap: 6px;
+  height: 216px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 3px;
@@ -487,8 +487,8 @@
   background: #20242d;
   border: 1px solid #454a54;
   border-radius: 6px;
-  padding: 8px 9px;
-  display: flex; flex-direction: column; gap: 3px;
+  padding: 6px 9px;
+  display: flex; flex-direction: column; gap: 2px;
   transition: all .18s;
   min-width: 0;
 }
@@ -498,13 +498,24 @@
   border-color: #eab354;
   box-shadow: inset 0 0 0 1px rgba(238, 211, 148, .16), 0 0 10px rgba(234, 179, 84, .18);
 }
+.id-card-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px; min-width: 0;
+}
 .id-card-name {
-  font-size: 13.5px; font-weight: 600; color: #EFE9DC;
+  font-size: 13.5px; font-weight: 600; color: #EFE9DC; line-height: 1.35;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  flex: 0 1 auto; min-width: 0;
 }
 .id-card.is-active .id-card-name { color: #f8dba0; }
+.id-card-mods {
+  flex: 0 0 auto;
+  font-size: 10px; line-height: 1.35; letter-spacing: .02em;
+  color: #b8a47c; white-space: nowrap;
+}
+.id-card.is-active .id-card-mods { color: #e6c98a; }
 .id-card-brief {
-  font-size: 11px; color: #8e939e;
+  font-size: 11px; line-height: 1.35; color: #8e939e;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .id-card.is-active .id-card-brief { color: #cbb68c; }
@@ -1322,7 +1333,7 @@
     <div class="bw-foot-info" id="bw-foot-points" hidden>剩余点数 <strong data-points>10</strong></div>
     <div class="bw-actions">
       <button type="button" class="bw-btn bw-prev" id="bw-btn-prev" disabled>上一步</button>
-      <button type="button" class="bw-btn bw-roll" id="bw-btn-roll">随机生成角色</button>
+      <button type="button" class="bw-btn bw-roll" id="bw-btn-roll">随机角色</button>
       <button type="button" class="bw-btn bw-go" id="bw-btn-next">下一步</button>
     </div>
   </footer>
@@ -1588,8 +1599,8 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
       const tg = $('#bw-dossier-tag');
       const ds = $('#bw-dossier-desc');
       if (nm) nm.textContent = k;
-      if (tg) tg.textContent = bonusTextOf(k) || '常规出身';
-      if (ds) ds.textContent = conf.desc + '（初始 ' + conf.rivet + ' 铜铆）';
+      if (tg) tg.textContent = '初始 ' + conf.rivet + ' 铜铆';
+      if (ds) ds.textContent = conf.desc;
     } else {
       box.classList.remove('is-filled');
       if (empty) empty.hidden = false;
@@ -1634,7 +1645,10 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
       if (cur !== 'all' && meta.cat !== cur) return;
       const b = el('button', 'id-card'); b.type = 'button';
       if (k === state.identity && !state.customMode) b.classList.add('is-active');
-      b.appendChild(el('span', 'id-card-name', k));
+      const head = el('span', 'id-card-head');
+      head.appendChild(el('span', 'id-card-name', k));
+      head.appendChild(el('span', 'id-card-mods', bonusTextOf(k)));
+      b.appendChild(head);
       b.appendChild(el('span', 'id-card-brief', meta.brief || ''));
       b.addEventListener('click', function () { pickIdentity(k); });
       box.appendChild(b);
