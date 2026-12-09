@@ -315,6 +315,15 @@
     .bw-id-name { font: 600 14.5px var(--font-serif); letter-spacing: .04em; }
     .bw-id-role { font-size: 11.5px; color: var(--brass); }
     .bw-id-meta { margin-left: auto; font-size: 11px; color: var(--text-3); white-space: nowrap; }
+    .bw-spec-row { display: flex; flex-wrap: nowrap; gap: 5px; align-items: center; margin: 6px 0 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .bw-spec-row::-webkit-scrollbar { display: none; }
+    .bw-spec-row-label { flex: 0 0 auto; font-size: 11px; color: var(--text-3); letter-spacing: .04em; white-space: nowrap; }
+    .bw-spec-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(200, 160, 85, .10); color: var(--brass-hi); font-size: 11.5px; white-space: nowrap; cursor: pointer; }
+    .bw-spec-chip.flaw { border-color: rgba(124, 232, 207, .4); background: rgba(124, 232, 207, .08); color: var(--abyss); }
+    .bw-spec-chip[aria-expanded="true"] { box-shadow: inset 0 0 5px rgba(200, 160, 85, .35); }
+    .bw-spec-desc { margin: 4px 0 2px; padding: 5px 8px; border-left: 2px solid var(--line-2); font-size: 11.5px; line-height: 1.5; color: var(--text-2); }
+    .bw-spec-desc b { color: var(--brass-hi); font-weight: 600; margin-right: 6px; }
+    .bw-spec-empty { font-size: 11px; color: var(--text-3); margin: 6px 0 2px; }
 
     /* 六边形星盘（紧凑高度 + 中心齿轮轴芯 + 极壁10虚线） */
     .bw-radar { display: block; width: 100%; max-width: 236px; margin: 0 auto 2px; overflow: visible; }
@@ -723,6 +732,22 @@
     const fold = (left, pill, body, cls, open) =>
       '<details class="bw-fold' + (cls ? ' ' + cls : '') + '"' + (open ? ' open' : '') + '><summary><span class="bw-fold-l">' + left + '</span>' + (pill || '') + '</summary><div class="bw-fold-body">' + body + '</div></details>';
 
+    function renderSpecRow(p) {
+      const specs = entries(p['专长']);
+      if (!specs.length) return '<div class="bw-spec-empty">尚未获得专长</div>';
+      const chips = specs.map(function (pair, i) {
+        const name = pair[0];
+        const it = pair[1] || {};
+        const cls = (it['类别'] === '缺陷') ? ' flaw' : '';
+        return '<button type="button" class="bw-spec-chip' + cls + '" data-spec-idx="' + i + '" aria-expanded="false">' + esc(name) + '</button>';
+      }).join('');
+      const descs = specs.map(function (pair, i) {
+        const it = pair[1] || {};
+        return '<div class="bw-spec-desc" data-spec-desc="' + i + '" hidden><b>' + esc(pair[0]) + '</b>' + esc(it['说明'] || '（无说明）') + '</div>';
+      }).join('');
+      return '<div class="bw-spec-row"><span class="bw-spec-row-label">专长</span>' + chips + '</div>' + descs;
+    }
+
     function renderP0(p) {
       const a = p['属性'] || {};
       const meta = [p['性别'], p['年龄'] ? p['年龄'] + ' 岁' : '', p['出身层'] ? '出身' + p['出身层'] : ''].filter(Boolean).join(' / ');
@@ -734,11 +759,31 @@
       q('p0').innerHTML =
         '<div class="bw-sec">' + SEC_COG + '<h2>角色档案</h2></div>' +
         '<div class="bw-id"><span class="bw-id-name">' + esc(p['姓名'] || '无名氏') + '</span><span class="bw-id-role">' + esc(p['身份'] || '自由身') + '</span><span class="bw-id-meta">' + esc(meta) + '</span></div>' +
+        renderSpecRow(p) +
         '<div class="bw-sec">' + SEC_COG + '<h2>六维禀赋</h2><small>10 为凡人极壁</small></div>' +
         radar(a) +
         '<div class="bw-attrs">' + ATTRS.map((k) => attrRow(k, a[k])).join('') + '</div>' +
         '<div class="bw-sec">' + SEC_COG + '<h2>殖装义体</h2><small>合法只复功能 / 超凡必蚀理智</small></div>' +
         '<div class="bw-list">' + (implants || '<div class="bw-empty">尚未殖装机械义体</div>') + '</div>';
+      bindSpecChips();
+    }
+
+    function bindSpecChips() {
+      const row = q('p0');
+      if (!row) return;
+      const chips = row.querySelectorAll('.bw-spec-chip');
+      for (let i = 0; i < chips.length; i++) {
+        (function (chip) {
+          chip.addEventListener('click', function () {
+            const idx = chip.getAttribute('data-spec-idx');
+            const desc = row.querySelector('[data-spec-desc="' + idx + '"]');
+            if (!desc) return;
+            const open = desc.hidden;
+            desc.hidden = !open;
+            chip.setAttribute('aria-expanded', String(open));
+          });
+        })(chips[i]);
+      }
     }
 
     function renderP1(p, notes) {
@@ -1037,7 +1082,8 @@
         属性: { 体魄: 3, 机敏: 6, 巧艺: 8, 博识: 10, 风度: 12, 灵视: 19 },
         铜铆: 160, 理智: 78, 身体: 92, 声望: 12, 蚀痕: 1,
         义体: { '黑市改装气压义腕': { 部位: '右前臂', 状态: '私改 / 微漏气', 描述: '锈水港地下工坊拼装的二手黄铜气缸腕，未敲教廷红蜡印章，爆发抓握力惊人，但阴雨天骨钉隐隐作痛。' } },
-        行囊: { '旧黄铜怀表': { 数量: 1, 描述: '贴身多年的旧黄铜怀表，表盖内侧刻着一行小字。' }, '开锁钳组': { 数量: 1, 描述: '十二件一套，最细的一根能捅进老式弹簧锁的心子。' } }
+        行囊: { '旧黄铜怀表': { 数量: 1, 描述: '贴身多年的旧黄铜怀表，表盖内侧刻着一行小字。' }, '开锁钳组': { 数量: 1, 描述: '十二件一套，最细的一根能捅进老式弹簧锁的心子。' } },
+        专长: { '节俭度日': { 说明: '每月固定房租与点灯税减免三成，在雾巷淘二手货总能压到最低价。', 类别: '主专长' }, '野路子机械手': { 说明: '无需工坊设备，凭随身小扳手即可在野外应急抢修义体与发条机关。', 类别: '技能专长' }, '缺陷：债台高筑': { 说明: '开局背负高利贷或审问派嫌疑，每月结算压迫感翻倍。', 类别: '缺陷' } },
       },
       位置: { 层: '雾都', 区域: '煤气灯街市', 地点: '芬奇义体铺门前' },
       人物: { '赛拉斯': { 好感: 45, 关系: '义体改装师', 印象: '手艺精，报价从不留情', 备注: '替你瞒着私改义腕' }, '玛戈': { 好感: -22, 关系: '码头发货人', 印象: '嗓门大，心眼也不少', 备注: '欠她一箱封铅货' } },
