@@ -418,6 +418,140 @@
   border-radius: 7px;
 }
 
+/* ════════ 登记身份：可扩容身份选择器 ════════ */
+.id-header {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(90deg, rgba(200, 155, 75, .12) 0%, rgba(200, 155, 75, 0) 75%);
+  border-left: 3.5px solid #c89b4b;
+  border-bottom: 1px solid rgba(204, 164, 96, .22);
+  padding: 6px 4px 7px 10px;
+  margin-bottom: 10px;
+}
+.id-title {
+  font-size: 16px; font-weight: 600; color: #dab063; letter-spacing: .06em;
+}
+.custom-toggle {
+  appearance: none; cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 600;
+  color: #c9b184;
+  background: #1c2029;
+  border: 1px solid rgba(204, 164, 96, .38);
+  border-radius: 4px;
+  padding: 4px 9px;
+  transition: all .2s;
+}
+.custom-toggle.is-active {
+  color: #171920;
+  background: linear-gradient(180deg, #eec373 0%, #cfa04e 100%);
+  border-color: #ffe2a6;
+  box-shadow: 0 0 10px rgba(234, 179, 84, .35);
+}
+.id-tabs {
+  display: flex; gap: 6px;
+  overflow-x: auto; scrollbar-width: none;
+  padding-bottom: 8px; margin-bottom: 6px;
+}
+.id-tabs::-webkit-scrollbar { display: none; }
+.id-tab {
+  appearance: none; flex: 0 0 auto; cursor: pointer;
+  font-family: inherit; font-size: 12px;
+  color: #8f949e; background: #191d26;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 999px;
+  padding: 4px 10px;
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: all .18s;
+}
+.id-tab-count { font-size: 10.5px; opacity: .65; }
+.id-tab.is-active {
+  color: #f3d28e;
+  background: rgba(204, 164, 96, .16);
+  border-color: #c89b4b;
+}
+.id-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 7px;
+  height: 214px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+}
+.id-grid::-webkit-scrollbar { width: 4px; }
+.id-grid::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); border-radius: 2px; }
+.id-grid::-webkit-scrollbar-thumb { background: rgba(200, 155, 75, .38); border-radius: 2px; }
+.id-card {
+  appearance: none; text-align: left; cursor: pointer;
+  font-family: inherit;
+  background: #20242d;
+  border: 1px solid #454a54;
+  border-radius: 6px;
+  padding: 8px 9px;
+  display: flex; flex-direction: column; gap: 3px;
+  transition: all .18s;
+  min-width: 0;
+}
+.id-card:hover { border-color: #7c6a4a; }
+.id-card.is-active {
+  background: linear-gradient(180deg, #2b2419 0%, #1f1b14 100%);
+  border-color: #eab354;
+  box-shadow: inset 0 0 0 1px rgba(238, 211, 148, .16), 0 0 10px rgba(234, 179, 84, .18);
+}
+.id-card-name {
+  font-size: 13.5px; font-weight: 600; color: #EFE9DC;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.id-card.is-active .id-card-name { color: #f8dba0; }
+.id-card-brief {
+  font-size: 11px; color: #8e939e;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.id-card.is-active .id-card-brief { color: #cbb68c; }
+.id-dossier {
+  margin-top: 10px;
+  padding: 10px 11px;
+  background: #101319;
+  border: 1px dashed rgba(204, 164, 96, .38);
+  border-radius: 6px;
+  min-height: 54px;
+  box-sizing: border-box;
+}
+.id-dossier.is-filled {
+  border-style: solid;
+  border-color: rgba(204, 164, 96, .52);
+  background: linear-gradient(180deg, #181a22 0%, #11141a 100%);
+}
+.dossier-empty {
+  font-size: 13px; color: #8c919b; line-height: 1.6; padding: 6px 0;
+}
+.dossier-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; margin-bottom: 5px;
+}
+.dossier-name { font-size: 14px; font-weight: 600; color: #f2cf88; }
+.dossier-badge {
+  font-size: 10.5px; color: #cbb282;
+  padding: 1px 6px; border-radius: 3px;
+  background: rgba(204, 164, 96, .12);
+  border: 1px solid rgba(204, 164, 96, .28);
+  white-space: nowrap;
+}
+.dossier-desc {
+  font-size: 12.5px; color: #c7c1b4; line-height: 1.55; margin: 0;
+}
+.custom-form { display: flex; flex-direction: column; gap: 7px; }
+.custom-input {
+  width: 100%; box-sizing: border-box;
+  font-family: inherit; font-size: 12.5px; color: #EFE9DC;
+  background: #171b24;
+  border: 1px solid rgba(204, 164, 96, .35);
+  border-radius: 4px;
+  padding: 6px 8px;
+  outline: none;
+}
+.custom-input:focus { border-color: #eab354; }
+
 .bw-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin: 6px 0 8px; }
 .bw-chips-inline { flex: 1; margin: 0; }
 
@@ -1109,10 +1243,26 @@
       <div class="bw-row"><label for="bw-gender">性别</label><select id="bw-gender"><option value="">未定</option><option value="男">男</option><option value="女">女</option></select></div>
       <div class="bw-row"><label for="bw-age">年龄</label><input type="number" id="bw-age" class="bw-age-input" min="1" max="99" value="22"></div>
       <div class="bw-lockable" id="bw-role-block">
-        <div class="bw-sec">登记身份</div>
-        <div class="bw-chips" id="bw-role-chips"></div>
-        <div class="bw-row" id="bw-custom-role-row" hidden><label for="bw-custom-role">自拟</label><input type="text" id="bw-custom-role" class="bw-custom-input" placeholder="写下你的营生与头衔"></div>
-        <div class="bw-desc" id="bw-role-desc">选一个身份，雾都会照它待你。</div>
+        <div class="id-header">
+          <span class="id-title">登记身份</span>
+          <button type="button" class="custom-toggle" id="bw-custom-toggle">自拟身份</button>
+        </div>
+        <div class="id-tabs" id="bw-id-tabs"></div>
+        <div class="id-grid" id="bw-role-chips"></div>
+        <div class="id-dossier" id="bw-role-desc">
+          <div class="dossier-empty" id="bw-dossier-empty">选一个身份，雾都会照它待你。</div>
+          <div id="bw-dossier-detail" hidden>
+            <div class="dossier-head">
+              <span class="dossier-name" id="bw-dossier-name"></span>
+              <span class="dossier-badge" id="bw-dossier-tag"></span>
+            </div>
+            <p class="dossier-desc" id="bw-dossier-desc"></p>
+          </div>
+          <div class="custom-form" id="bw-custom-role-row" hidden>
+            <input type="text" id="bw-custom-role" class="custom-input" placeholder="身份头衔（例：钟表铺学徒）">
+            <input type="text" id="bw-custom-role-desc" class="custom-input" placeholder="出身与行当简述（可留空）">
+          </div>
+        </div>
       </div>
     </section>
     <section class="bw-pane" data-pane="2" hidden>
@@ -1200,6 +1350,24 @@
     '人偶师': { fac: { 守灯派: '警惕', 审问派: '警惕', 秘研派: '友好', 黑市: '友好' }, rivet: 130, pos: ['雾都', '工坊区', '工坊区窄巷阁楼'], desc: '靠以太调谐匣遥控发条人偶作战的匠师，搭档的体温要靠自己一枚枚拧紧', sub: '操控炼金发条人偶并肩作战的匠师',
       items: [['以太调谐匣', '掌心大的黄铜匣，内嵌镀银谐振簧片'], ['上弦钥匙', '磨得发亮的黄铜钥匙，齿口只认自己那具人偶'], ['备用发条', '卷在油纸里的三根钟表发条']] }
   };
+  const ID_CATS = [
+    { id: 'workshop', name: '工坊行会' },
+    { id: 'church', name: '教廷秩序' },
+    { id: 'grey', name: '雾巷灰产' },
+    { id: 'oldblood', name: '旧裔异端' }
+  ];
+  const ID_META = {
+    '空艇驾驶员': { cat: 'grey', brief: '云海跑船人' },
+    '义体工匠': { cat: 'workshop', brief: '扳手手艺人' },
+    '点灯人学徒': { cat: 'church', brief: '守灯学徒' },
+    '审问官候补': { cat: 'church', brief: '执法新齿轮' },
+    '雾都侦探': { cat: 'grey', brief: '街头查案人' },
+    '走私贩': { cat: 'grey', brief: '违禁货老手' },
+    '没落贵族后裔': { cat: 'oldblood', brief: '破产旧贵族' },
+    '渊薮拾荒者': { cat: 'grey', brief: '毒雾边拾荒' },
+    '人偶师': { cat: 'workshop', brief: '发条人偶匠' }
+  };
+
   const FACTION_KEYS = ['守灯派', '审问派', '秘研派', '财阀', '工会', '黑市', '雾母会'];
   const TENDENCIES = {
     '守灯派门下': { 守灯派: '友好', 雾母会: '警惕' },
@@ -1303,7 +1471,7 @@
 
   const goBtn = document.getElementById('bw-btn-next');
 const statusEl = document.getElementById('bw-status');
-const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: '', loc: '', locLayer: '', locArea: '', customLoc: '', era: '承平暗涌', birthMode: false, points: 10, alloc: {}, attrsTotal: null, sceneId: '', sceneTitle: '', customScene: '', family: '', attrsManual: {}, sceneTab: 'reco', specPicked: [], specTab: 'main' };
+const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: '', customMode: false, idCat: 'all', loc: '', locLayer: '', locArea: '', customLoc: '', era: '承平暗涌', birthMode: false, points: 10, alloc: {}, attrsTotal: null, sceneId: '', sceneTitle: '', customScene: '', family: '', attrsManual: {}, sceneTab: 'reco', specPicked: [], specTab: 'main' };
   ATTRS.forEach(a => { state.attrsManual[a] = 0; });
 
   function $(s) { return document.querySelector(s); }
@@ -1385,51 +1553,123 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
     });
   }
 
+  function bonusTextOf(k) {
+    return ROLE_BONUS[k] ? Object.keys(ROLE_BONUS[k]).map(function (kk) { return kk + (ROLE_BONUS[k][kk] > 0 ? '+' : '') + ROLE_BONUS[k][kk]; }).join(' ') : '';
+  }
+
+  function syncCustomRole() {
+    const a = ($('#bw-custom-role') && $('#bw-custom-role').value || '').trim();
+    const b = ($('#bw-custom-role-desc') && $('#bw-custom-role-desc').value || '').trim();
+    if (!a) return '';
+    return b ? (a + '（' + b + '）') : a;
+  }
+
+  function syncDossier() {
+    const box = $('#bw-role-desc');
+    if (!box) return;
+    const empty = $('#bw-dossier-empty');
+    const detail = $('#bw-dossier-detail');
+    const form = $('#bw-custom-role-row');
+    if (state.customMode) {
+      box.classList.remove('is-filled');
+      if (empty) empty.hidden = true;
+      if (detail) detail.hidden = true;
+      if (form) form.hidden = false;
+      return;
+    }
+    if (form) form.hidden = true;
+    const k = state.identity;
+    const conf = IDENTITIES[k];
+    if (conf) {
+      box.classList.add('is-filled');
+      if (empty) empty.hidden = true;
+      if (detail) detail.hidden = false;
+      const nm = $('#bw-dossier-name');
+      const tg = $('#bw-dossier-tag');
+      const ds = $('#bw-dossier-desc');
+      if (nm) nm.textContent = k;
+      if (tg) tg.textContent = bonusTextOf(k) || '常规出身';
+      if (ds) ds.textContent = conf.desc + '（初始 ' + conf.rivet + ' 铜铆）';
+    } else {
+      box.classList.remove('is-filled');
+      if (empty) empty.hidden = false;
+      if (detail) detail.hidden = true;
+    }
+  }
+
+  function pickIdentity(k) {
+    state.identity = k;
+    state.customRole = '';
+    state.customMode = false;
+    const roleIn = $('#bw-custom-role'); if (roleIn) roleIn.value = '';
+    const descIn = $('#bw-custom-role-desc'); if (descIn) descIn.value = '';
+    const capNow = 10; let usedM = ATTRS.reduce(function (s, kk) { return s + (state.attrsManual[kk] || 0); }, 0); while (usedM > capNow) { const maxK = ATTRS.reduce(function (m, kk) { return (state.attrsManual[kk] || 0) > (state.attrsManual[m] || 0) ? kk : m; }, ATTRS[0]); if ((state.attrsManual[maxK] || 0) <= 0) break; state.attrsManual[maxK] -= 1; usedM -= 1; }
+    renderAttrs(); updatePoints();
+    renderRoles();
+    renderScenes();
+    renderSummary();
+  }
+
   function renderRoles() {
     const box = $('#bw-role-chips');
+    const tabsBox = $('#bw-id-tabs');
+    const toggle = $('#bw-custom-toggle');
+    if (!box || !tabsBox) return;
+    const names = Object.keys(IDENTITIES);
+    const cur = state.idCat || 'all';
+    tabsBox.innerHTML = '';
+    const cats = [{ id: 'all', name: '全部' }].concat(ID_CATS);
+    cats.forEach(function (c) {
+      const cnt = c.id === 'all' ? names.length : names.filter(function (n) { return (ID_META[n] && ID_META[n].cat) === c.id; }).length;
+      const t = el('button', 'id-tab'); t.type = 'button';
+      if (c.id === cur) t.classList.add('is-active');
+      t.appendChild(el('span', '', c.name));
+      t.appendChild(el('span', 'id-tab-count', String(cnt)));
+      t.addEventListener('click', function () { state.idCat = c.id; renderRoles(); });
+      tabsBox.appendChild(t);
+    });
     box.innerHTML = '';
-    Object.keys(IDENTITIES).forEach(function (k) {
-      const b = el('button', 'bw-chip'); if (k === state.identity) b.classList.add('on');
-      b.type = 'button';
-      b.appendChild(el('span', 'bw-chip-name', k));
-      if (IDENTITIES[k].sub) b.appendChild(el('span', 'bw-chip-sub', IDENTITIES[k].sub));
-      b.addEventListener('click', function () {
-        box.querySelectorAll('.bw-chip').forEach(function (x) { x.classList.remove('on'); });
-        b.classList.add('on');
-        state.identity = k;
-        state.customRole = '';
-        $('#bw-custom-role').value = ''; document.getElementById('bw-custom-role-row').hidden = true; const capNow = 10; let usedM = ATTRS.reduce(function (s, kk) { return s + (state.attrsManual[kk] || 0); }, 0); while (usedM > capNow) { const maxK = ATTRS.reduce(function (m, kk) { return (state.attrsManual[kk] || 0) > (state.attrsManual[m] || 0) ? kk : m; }, ATTRS[0]); if ((state.attrsManual[maxK] || 0) <= 0) break; state.attrsManual[maxK] -= 1; usedM -= 1; } renderAttrs(); updatePoints();
-        const conf = IDENTITIES[k];
-        const bon = ROLE_BONUS[k] ? Object.keys(ROLE_BONUS[k]).map(function (kk) { return kk + (ROLE_BONUS[k][kk] > 0 ? '+' : '') + ROLE_BONUS[k][kk]; }).join(' ') : '';
-        $('#bw-role-desc').textContent = conf.desc + (bon ? '（' + bon + '）' : '') + '（初始 ' + conf.rivet + ' 铜铆）';
-        renderAttrs();
-        renderScenes();
-        renderSummary();
-      });
+    names.forEach(function (k) {
+      const meta = ID_META[k] || {};
+      if (cur !== 'all' && meta.cat !== cur) return;
+      const b = el('button', 'id-card'); b.type = 'button';
+      if (k === state.identity && !state.customMode) b.classList.add('is-active');
+      b.appendChild(el('span', 'id-card-name', k));
+      b.appendChild(el('span', 'id-card-brief', meta.brief || ''));
+      b.addEventListener('click', function () { pickIdentity(k); });
       box.appendChild(b);
     });
-    function addChip(k, d, s) {
-      const cb = el('button', 'bw-chip');
-      cb.type = 'button';
-      cb.appendChild(el('span', 'bw-chip-name', k));
-      if (s) cb.appendChild(el('span', 'bw-chip-sub', s));
-    cb.addEventListener('click', function () {
-      box.querySelectorAll('.bw-chip').forEach(function (x) { x.classList.remove('on'); });
-      cb.classList.add('on');
-      state.identity = ''; state.customRole = ($('#bw-custom-role').value || '').trim();
-      document.getElementById('bw-custom-role-row').hidden = false;
-      document.getElementById('bw-role-desc').textContent = d;
-      renderAttrs();
-      renderScenes();
-      renderSummary();
-    });
-    document.getElementById('bw-custom-role').addEventListener('input', function () {
-      state.customRole = this.value.trim(); renderSummary();
-    });
-    box.appendChild(cb);
-    }
-    addChip('自拟身份', '自拟身份：按你写下的营生与头衔编排开局。', '自己决定出身与行当');
+    if (toggle) toggle.classList.toggle('is-active', !!state.customMode);
+    syncDossier();
   }
+
+  function bindIdentityControls() {
+    const toggle = $('#bw-custom-toggle');
+    if (toggle) toggle.addEventListener('click', function () {
+      if (state.customMode) {
+        state.customMode = false; state.customRole = '';
+        const roleIn = $('#bw-custom-role'); if (roleIn) roleIn.value = '';
+        const descIn = $('#bw-custom-role-desc'); if (descIn) descIn.value = '';
+      } else {
+        state.customMode = true; state.identity = '';
+        state.customRole = syncCustomRole();
+      }
+      renderRoles(); renderAttrs(); renderScenes(); renderSummary();
+    });
+    const roleIn = $('#bw-custom-role');
+    if (roleIn) roleIn.addEventListener('input', function () {
+      if (!state.customMode) state.customMode = true;
+      state.identity = '';
+      state.customRole = syncCustomRole(); renderSummary();
+    });
+    const descIn = $('#bw-custom-role-desc');
+    if (descIn) descIn.addEventListener('input', function () {
+      if (!state.customMode) state.customMode = true;
+      state.identity = '';
+      state.customRole = syncCustomRole(); renderSummary();
+    });
+  }
+  bindIdentityControls();
 
   const LAYERS = [
     { id: '白昼穹顶', tag: '顶层', name: '白昼穹顶', varLayer: '白昼穹顶', desc: '烈日与无垠云海之上。浮岛航港、玻璃温室与大教廷总坛俱在，权贵与圣火的领地。', meta: ['光线：终年明亮', '阶层：权贵与教廷', '危险：体面之下的刀'] },
@@ -2141,7 +2381,7 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
       try {
         const root = findRoot();
         if (!root || !root.ta || !root.sendBtn) throw new Error('找不到酒馆输入框');
-        const rawName = (document.getElementById('bw-name').value || '').trim(); if (!birthMode && !state.customRole && !state.identity) { const ks = Object.keys(IDENTITIES); state.identity = ks[Math.floor(Math.random() * ks.length)]; renderRoles(); }
+        const rawName = (document.getElementById('bw-name').value || '').trim(); if (!birthMode && !state.customMode && !state.customRole && !state.identity) { const ks = Object.keys(IDENTITIES); state.identity = ks[Math.floor(Math.random() * ks.length)]; renderRoles(); }
         const conf = birthMode ? buildBirthConfig(rawName) : buildOpeningConfig(rawName);
         conf.birthFallback = birthMode;
         conf.attrs = { ...conf.attrs };
@@ -2215,8 +2455,11 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
     state.randomName = nmRoll.text;
     state.etymLine = nmRoll.etym;
     state.customRole = '';
+    state.customMode = false;
     const roleIn = $('#bw-custom-role');
     if (roleIn) roleIn.value = '';
+    const roleDescIn = $('#bw-custom-role-desc');
+    if (roleDescIn) roleDescIn.value = '';
     const layerPick = pick(LAYERS);
     state.locLayer = layerPick.id;
     syncMapLayer(layerPick.id);
