@@ -2472,7 +2472,7 @@ const state = { step: 1, gender: '男', ageNum: 22, identity: '', customRole: ''
       const attrsLine = ATTRS.map(k => k + (state.attrsTotal[k] || 4)).join(' ');
       const sceneTitleOrDefault = state.sceneTitle || '码头清晨';
       const sceneHook = sceneHookOf();
-      const scene = state.sceneId === 'custom' ? ('自定义启幕：' + (state.customScene || '（玩家未填写，按身份与地点自由编排）')) : (sceneHook ? (sceneTitleOrDefault + '｜' + sceneHook) : sceneTitleOrDefault);
+      const scene = state.sceneId === 'custom' ? ('自定义启幕：' + (state.customScene || '（玩家未填写，按身份与地点自由编排）')) : sceneTitleOrDefault;
       const specLine = state.specPicked.length ? state.specPicked.map(function (id) { const s = SPECS.filter(function (x) { return x.id === id; })[0]; return s ? (s.title + '（' + s.desc + '）') : id; }).join('；') : '（未选定专长）';
       const head = ['【开局配置】', '<OpeningConfig>', '姓名: ' + name, '性别: ' + state.gender, '年龄: ' + state.ageNum, '身份: ' + ident, '出身层: ' + varLayer, '时代背景: ' + state.era, '初始铜铆: ' + conf.rivet, '初始位置: ' + pos[0] + '、' + pos[1] + (pos[2] ? '、' + pos[2] : ''), '初始行囊: ' + items, '属性: ' + attrsLine, '启幕剧情: ' + scene, '专长与特质: ' + specLine, '</OpeningConfig>', '', '注：属性为 20 分制，5 为雾都常人，10 为凡人极限，11 以上属超凡凤毛麟角。'].join('\n');
       return { name: name, gender: state.gender, ageNum: state.ageNum, identity: ident, layer: varLayer, rivet: conf.rivet, pos: pos, attrs: state.attrsTotal, items: conf.items, era: state.era, specs: specRecords(), logLine: '登记系统：开局写入完成——' + name + '，' + ident + '，' + varLayer + '，时代' + state.era, msgHead: head };
