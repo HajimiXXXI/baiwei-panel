@@ -501,7 +501,40 @@
       .bw-attr { grid-template-columns: 4.6em 1fr 4.8em; gap: 6px; }
       .bw-tile-v small { display: none; }
     }
-</style>
+
+    /* 称号系统：铭牌 + 铭匣 */
+    .bw-title-btn {
+      appearance: none; cursor: pointer; font-family: var(--font-serif);
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 4px;
+      font-size: 12.5px; font-weight: 600; letter-spacing: .06em;
+      white-space: nowrap; transition: all .22s ease;
+    }
+    .bw-title-caret { font-size: 9px; opacity: .7; transition: transform .2s; }
+    .bw-title-btn.is-open .bw-title-caret { transform: rotate(180deg); }
+    .bw-tier-none { background: #181b22; color: #787d87; border: 1px dashed #454a54; }
+    .bw-tier-1 { background: #1b1f27; color: #bcc2ce; border: 1px solid #555c69; }
+    .bw-tier-2 { background: linear-gradient(180deg, #262016 0%, #1b1710 100%); color: #e7c278; border: 1px solid #b88d44; }
+    .bw-tier-3 { background: linear-gradient(180deg, #152528 0%, #101a1d 100%); color: #b8f0ea; border: 1px solid #57a8a2; box-shadow: 0 0 9px rgba(87, 168, 162, .22); }
+    .bw-tier-4 { background: linear-gradient(135deg, #2c1613 0%, #171214 52%, #2b1f11 100%); color: #ffe6a8; border: 1px solid #efc270; box-shadow: 0 0 0 1px rgba(184, 72, 48, .35), 0 0 13px rgba(234, 173, 74, .32); text-shadow: 0 0 8px rgba(245, 198, 108, .42); }
+    .bw-title-drawer { display: none; margin: 8px 0 2px; padding: 10px; background: #10131a; border: 1px solid rgba(204, 164, 96, .28); border-radius: 5px; }
+    .bw-title-drawer.is-open { display: block; }
+    .bw-td-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .bw-td-heading { font-size: 11.5px; color: #bfa36f; letter-spacing: .05em; }
+    .bw-td-hide { appearance: none; cursor: pointer; font-family: inherit; font-size: 11px; color: #8e939e; background: #181c25; border: 1px solid #3c414c; border-radius: 3px; padding: 2px 7px; }
+    .bw-td-hide.is-active { color: #d8d0c0; border-color: #8c929e; background: #232833; }
+    .bw-td-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
+    .bw-td-list::-webkit-scrollbar { width: 3px; }
+    .bw-td-list::-webkit-scrollbar-thumb { background: rgba(204, 164, 96, .35); border-radius: 2px; }
+    .bw-td-item { appearance: none; text-align: left; cursor: pointer; font-family: inherit; width: 100%; background: #171a23; border: 1px solid #323742; border-radius: 5px; padding: 7px 9px; display: flex; flex-direction: column; gap: 4px; transition: all .16s; }
+    .bw-td-item:hover { border-color: #6b5b40; }
+    .bw-td-item.is-equipped { background: #1e1b16; border-color: #d6a856; }
+    .bw-td-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .bw-td-pill { font-size: 12px; font-weight: 600; padding: 1.5px 7px; border-radius: 3px; letter-spacing: .05em; }
+    .bw-td-tag { font-size: 10.5px; color: #8c887e; }
+    .bw-td-item.is-equipped .bw-td-tag { color: #deb66c; }
+    .bw-td-desc { font-size: 11.5px; color: #9c988e; line-height: 1.45; }
+  </style>
 
 <div class="bw-hud" data-theme="night">
   <i class="bw-rivets" aria-hidden="true"></i>
@@ -748,6 +781,116 @@
       return '<div class="bw-spec-row"><span class="bw-spec-row-label">专长</span>' + chips + '</div>' + descs;
     }
 
+
+    /* 称号系统：铭牌 + 铭匣抽屉 + MVU 写入 */
+    const TIER_META = {
+      4: { cls: 'bw-tier-4', label: '至高冠冕' },
+      3: { cls: 'bw-tier-3', label: '纪元勋铭' },
+      2: { cls: 'bw-tier-2', label: '雾都名宿' },
+      1: { cls: 'bw-tier-1', label: '凡俗风闻' }
+    };
+    let titleDrawerOpen = false;
+    let titleState = { 当前佩戴: '无', 已解锁列表: [] };
+
+    function titleList() {
+      const raw = titleState['已解锁列表'];
+      return Array.isArray(raw) ? raw.filter(function (t) { return t && t.name; }) : [];
+    }
+    function titleTierOf(t) {
+      const n = Number(t && t.tier);
+      return (n >= 1 && n <= 4) ? n : 1;
+    }
+    function currentTitle() {
+      const name = String(titleState['当前佩戴'] || '').trim();
+      if (!name || name === '无') return null;
+      return titleList().filter(function (t) { return t.name === name; })[0] || null;
+    }
+    function renderTitleBadge() {
+      const host = root.querySelector('[data-slot="title"]');
+      if (!host) return;
+      const cur = currentTitle();
+      const cls = cur ? TIER_META[titleTierOf(cur)].cls : 'bw-tier-none';
+      host.className = 'bw-title-btn ' + cls + (titleDrawerOpen ? ' is-open' : '');
+      host.innerHTML = '<span>' + esc(cur ? cur.name : '未佩称号') + '</span><span class="bw-title-caret">▾</span>';
+      host.setAttribute('aria-expanded', String(titleDrawerOpen));
+    }
+    function renderTitleDrawer() {
+      const drawer = root.querySelector('[data-slot="title-drawer"]');
+      if (!drawer) return;
+      const list = titleList().slice().sort(function (a, b) { return titleTierOf(b) - titleTierOf(a); });
+      const cur = currentTitle();
+      const hidden = !cur;
+      drawer.classList.toggle('is-open', titleDrawerOpen);
+      drawer.innerHTML =
+        '<div class="bw-td-top"><span class="bw-td-heading">称号铭匣（已收录 ' + list.length + '）</span>' +
+        '<button type="button" class="bw-td-hide' + (hidden ? ' is-active' : '') + '" data-title-act="hide">隐匿称号</button></div>' +
+        '<div class="bw-td-list">' +
+        (list.length ? list.map(function (t) {
+          const meta = TIER_META[titleTierOf(t)];
+          const eq = cur && cur.name === t.name;
+          return '<button type="button" class="bw-td-item' + (eq ? ' is-equipped' : '') + '" data-title-act="equip" data-title-name="' + esc(t.name) + '">' +
+            '<div class="bw-td-head"><span class="bw-td-pill ' + meta.cls + '">' + esc(t.name) + '</span>' +
+            '<span class="bw-td-tag">' + meta.label + (eq ? ' 佩戴中' : '') + '</span></div>' +
+            '<span class="bw-td-desc">' + esc(t.desc || '') + '</span></button>';
+        }).join('') : '<div class="bw-td-desc">尚未获得任何称号。</div>') +
+        '</div>';
+    }
+    async function writeTitleEquipped(name) {
+      titleState['当前佩戴'] = name;
+      try { localStorage.setItem('bw-title-equipped', name); } catch (e) {}
+      // 自包含写法：不依赖后段定义的 sources()/prop()/safe()，避免暂时性死区
+      const w = window;
+      const pw = (w.parent && w.parent !== w) ? w.parent : null;
+      const pick = function (k) { return (w[k] != null) ? w[k] : ((pw && pw[k] != null) ? pw[k] : undefined); };
+      const mvu = pick('Mvu');
+      const helper = pick('TavernHelper');
+      const st = pick('SillyTavern');
+      let mid = -1;
+      try {
+        const ctx = (st && typeof st.getContext === 'function') ? st.getContext() : null;
+        if (ctx && Array.isArray(ctx.chat)) mid = ctx.chat.length - 1;
+      } catch (e) {}
+      if (mid < 0) return;
+      const target = { type: 'message', message_id: mid };
+      const patch = function (sd) {
+        if (sd && sd['主角']) sd['主角']['称号'] = { 当前佩戴: name, 已解锁列表: titleList() };
+        return sd;
+      };
+      try {
+        if (mvu && typeof mvu.getMvuData === 'function' && typeof mvu.replaceMvuData === 'function') {
+          const raw = mvu.getMvuData(target);
+          const sd = (Array.isArray(raw) && raw[0] && raw[0].stat_data) ? raw[0].stat_data : ((raw && raw.stat_data) ? raw.stat_data : raw);
+          if (sd && sd['主角']) { patch(sd); await mvu.replaceMvuData(target, sd); }
+        } else if (helper && typeof helper.getVariables === 'function' && typeof helper.replaceVariables === 'function') {
+          const raw = helper.getVariables(target);
+          const sd = (Array.isArray(raw) && raw[0] && raw[0].stat_data) ? raw[0].stat_data : ((raw && raw.stat_data) ? raw.stat_data : raw);
+          if (sd && sd['主角']) { patch(sd); await helper.replaceVariables(sd, target); }
+        }
+      } catch (e) {}
+    }
+    function bindTitleEvents() {
+      const host = root.querySelector('[data-slot="title"]');
+      const drawer = root.querySelector('[data-slot="title-drawer"]');
+      if (host && !host.__bwTitleBound) {
+        host.__bwTitleBound = true;
+        host.addEventListener('click', function () {
+          titleDrawerOpen = !titleDrawerOpen;
+          renderTitleBadge(); renderTitleDrawer();
+        });
+      }
+      if (drawer && !drawer.__bwTitleBound) {
+        drawer.__bwTitleBound = true;
+        drawer.addEventListener('click', function (ev) {
+          const t = ev.target && ev.target.closest ? ev.target.closest('[data-title-act]') : null;
+          if (!t) return;
+          const act = t.getAttribute('data-title-act');
+          if (act === 'hide') writeTitleEquipped('无');
+          else if (act === 'equip') writeTitleEquipped(t.getAttribute('data-title-name') || '无');
+          renderTitleBadge(); renderTitleDrawer();
+        });
+      }
+    }
+
     function renderP0(p) {
       const a = p['属性'] || {};
       const meta = [p['性别'], p['年龄'] ? p['年龄'] + ' 岁' : '', p['出身层'] ? '出身' + p['出身层'] : ''].filter(Boolean).join(' / ');
@@ -758,7 +901,9 @@
       }).join('');
       q('p0').innerHTML =
         '<div class="bw-sec">' + SEC_COG + '<h2>角色档案</h2></div>' +
-        '<div class="bw-id"><span class="bw-id-name">' + esc(p['姓名'] || '无名氏') + '</span><span class="bw-id-role">' + esc(p['身份'] || '自由身') + '</span><span class="bw-id-meta">' + esc(meta) + '</span></div>' +
+        '<div class="bw-id"><span class="bw-id-name">' + esc(p['姓名'] || '无名氏') + '</span><span class="bw-id-role">' + esc(p['身份'] || '自由身') + '</span><span class="bw-id-meta">' + esc(meta) + '</span>' +
+        '<button type="button" class="bw-title-btn bw-tier-none" data-slot="title" aria-expanded="false"></button></div>' +
+        '<div class="bw-title-drawer" data-slot="title-drawer"></div>' +
         renderSpecRow(p) +
         '<div class="bw-sec">' + SEC_COG + '<h2>六维禀赋</h2><small>10 为凡人极壁</small></div>' +
         radar(a) +
@@ -766,6 +911,15 @@
         '<div class="bw-sec">' + SEC_COG + '<h2>殖装义体</h2><small>合法只复功能 / 超凡必蚀理智</small></div>' +
         '<div class="bw-list">' + (implants || '<div class="bw-empty">尚未殖装机械义体</div>') + '</div>';
       bindSpecChips();
+      titleState = p['称号'] || { 当前佩戴: '无', 已解锁列表: [] };
+      try {
+        const saved = localStorage.getItem('bw-title-equipped');
+        if (saved && titleList().some(function (t) { return t.name === saved; })) titleState['当前佩戴'] = saved;
+        else if (saved === '无') titleState['当前佩戴'] = '无';
+      } catch (e) {}
+      renderTitleBadge();
+      renderTitleDrawer();
+      bindTitleEvents();
     }
 
     function bindSpecChips() {
